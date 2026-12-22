@@ -564,25 +564,25 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - Exact switch sets from Prover_Settings for both Tools; forbidden switches never appear; core count passed to `-j` and `--num-threads`; Z3_Only for Verus rejected; Mariposa-style splitting on a synthetic multi-`check-sat` log
     - _Requirements: 6.7, 6.8, 7.12, 27.4_
 
-- [ ] 19. Implement Runner containers, network isolation, hardware checks, and preconditions
-  - [ ] 19.1 Implement the Podman executor
+- [x] 19. Implement Runner containers, network isolation, hardware checks, and preconditions
+  - [x] 19.1 Implement the Podman executor
     - `src/harness/runner/podman.py`: references images only as `name@sha256:…`; `image_present(digest)`; `run(image, argv, mounts, cpuset=None)` always with `--network=none`; `exec` in a running container; container cgroup path discovery; rootful mode on measurement hosts
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.15_
 
-  - [ ] 19.2 Implement network-isolation verification
+  - [x] 19.2 Implement network-isolation verification
     - `src/harness/runner/network.py::verify_isolation(container)`: before the first process of any run, including Reproduction_Runs, check there is no default route and no reachable non-loopback address; on failure refuse with "network could not be disabled" and start no process
     - _Requirements: 5.15, 5.16_
 
-  - [ ] 19.3 Implement Hardware_Class checks
+  - [x] 19.3 Implement Hardware_Class checks
     - `src/harness/runner/hardware.py::check_host(cfg)`: Hardware_ID on the declared list; CPU model, core count, frequency governor, and SMT state from `/proc` and `/sys` equal to the declared values; returns a result that the precondition step uses to refuse ordinary runs and to record for Reproduction_Runs; not called for Participant invocations
     - _Requirements: 5.7, 5.8, 5.9, 5.10, 5.11_
 
-  - [ ] 19.4 Implement preconditions and refusals
+  - [x] 19.4 Implement preconditions and refusals
     - `src/harness/runner/preconditions.py::check(request, cfg, corpus) -> list[RefusalReason]`: image digest available and pinned; exactly one Hardware_Class; hardware checks; run-level limit declared; no uncommitted Corpus or config changes; no Prover_Settings supplied in the request (including from the Reproducer); declared Prover_Settings and Solver set present; Z3_Only Solver set is Z3 alone; exactly one Study_Phase for the Participant or period; Participant invocation limit and digest
     - `refuse(request, reasons)` appends a RefusalEntry (request, time, every reason) and returns it; no Tool, Solver, or compiler runs
     - _Requirements: 5.6, 5.9, 5.12, 6.3, 6.9, 7.10, 7.11, 8.5, 8.14, 8.17, 8.18, 9.6, 9.7, 9.14, 16.7_
 
-  - [ ] 19.5 Write unit tests for preconditions
+  - [x] 19.5 Write unit tests for preconditions
     - Refusal-reason assembly with mocked digest, hardware, Git, and network probes, one test per reason, and a multi-reason refusal
     - _Requirements: 5.6, 5.9, 5.16, 6.3, 16.7_
 
