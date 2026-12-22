@@ -11,7 +11,7 @@ The design goal that shapes every component is the single-write Run_Record (Requ
 The experiment runs as a pipeline of record-producing stages. Each arrow is a reference in the Results_Store, not a mutation. The Scheduler (below) owns the ordering of every run so that timed measurements never share a host.
 
 1. **Participant work → invocations and commits.** A Participant works in the remote Participant_Environment. Every Tool call passes through the Runner, which writes an Invocation_Record (uncommitted work) or refuses and writes a Refusal_Log entry (Requirement 9). A commit enqueues a scored Verification_Run.
-2. **Scored Verification_Runs.** The Runner executes each committed Solution_Version in the pinned Container_Image on the measurement Hardware_Class under the Primary_Condition (and, for SPARK commits in a Task Work_Period, a paired Z3_Only_Condition re-run; Requirement 7, Decision 75), with network access disabled (Requirement 5 criteria 15–16, Decision 233).
+2. **Scored Verification_Runs.** The Runner executes each committed Solution_Version in a platform-locked native `linux/arm64` Container_Image inside the approved Podman/libkrun guest under the Primary_Condition (and, for SPARK commits in a Task Work_Period, a paired Z3_Only_Condition re-run; Requirement 7, Decision 75), after exact controller/guest manifest checks and with network access disabled (Requirement 5 criteria 7–17, Decisions 233 and 236).
 3. **Metric collection and archiving.** The Metric_Collector parses Tool output into Goal_Outcomes, categories, times, line counts, the Escape_Hatch inventory (including the analysis-coverage check), the Entry_Point call-graph result, and the Test_Vector outcomes; the Artifact_Archive stores the Raw_Artifacts content-addressed. Incompleteness_Markers are decided here.
 4. **Run_Record written once.** The Runner assembles applied values (settings, commit) and collected values (versions, metrics, markers) into one Run_Record and appends it through the Results_Store service (Requirement 8 criteria 12–13, Decision 81).
 5. **Protocol_Gate.** On write, the Gate evaluates the Run_Record (deferring a Verification_Run until its Test_Vector execution is gated; Requirement 22 criterion 2) and appends a Gate_Decision listing every exclusion reason with its class. Eligibility is read from the newest Gate_Decision (Requirement 26 criterion 7).
@@ -22,7 +22,7 @@ The experiment runs as a pipeline of record-producing stages. Each arrow is a re
 
 The requirements deliberately leave parsing, storage, scheduling, and tool-output specifics to design. This document fixes: the technology stack; the component boundaries and interfaces (including a Scheduler and a single-writer Results_Store service); the on-disk Corpus layout and every record schema with its hash chaining; the per-element specification-freeze, analysis-coverage, Entry_Point call-graph, line-classification, goal-matching, scope-aware mutation, effort, statistics, and reproduction algorithms; and the resolution (by current documentation plus a required confirmation experiment) of every item in the Introduction's "Tool behavior to confirm in design" list. Provisional values stay in configuration with stated defaults; unconfirmed tool details live in versioned configuration so the pipeline needs no code change when the pilot settles them.
 
-Decision 235 adds a second, deliberately non-comparable execution path for Task 23 development. A macOS controller may provision a Podman Linux ARM64 guest and dispatch fixture acceptance, parser suites, image builds and probes, confirmation-harness development, and functional integration checks to that guest. The same interface may dispatch to a remote Linux worker. This path records useful functional evidence but can neither create benchmark evidence nor confirm a Tool Adapter. Final confirmations and all study execution remain on independently built `linux/amd64` images on the approved dedicated x86-64 Linux Hardware_Class.
+Decision 235 introduced the Development_Confirmation_Profile for unscored fixture work. Decision 236 promotes the macOS controller plus Podman/libkrun native Linux ARM64 guest architecture to the official scored path. The macOS process plans, probes, and dispatches; every Tool, Solver, compiler, parser helper, Test_Driver, baseline, performance kernel, R/lme4 process, and confirmation experiment executes in a platform-locked native `linux/arm64` image inside the guest. A reviewed, content-hashed Scored_Hardware_Identity_Manifest defines the complete controller, guest, allocation, cgroup, cpuset, platform, and image identity. Ordinary runs are comparable only on an exact manifest match. Development locks remain separate, development runs remain unscored, and emulated `linux/amd64` remains `development-noncomparable`.
 
 ## Technology Choices
 
@@ -34,7 +34,7 @@ Each choice is a design decision (DD) the user can override. None is implied by 
 
 **DD2 — Property-based testing: Hypothesis.** Mature stateful testing (`RuleBasedStateMachine`) fits the append-only store and gate state; `@example` pins regressions; shrinking is strong. Minimum 100 iterations per property (configurable up), per the testing strategy.
 
-**DD3 — Containers and execution profiles: OCI images pinned by platform-manifest digest, run under Podman.** Ordinary benchmark runs use rootful Podman on the approved dedicated `linux/amd64` Hardware_Class. The Development_Confirmation_Profile may use a macOS controller with a Podman Linux `arm64` guest, or a remote Linux worker, for Task 23 development and functional checks only. Every Tool, Solver, compiler, parser helper, Test_Driver, fixture program, and confirmation-harness process still runs inside a pinned Linux OCI image with `--network=none`; the macOS controller only plans, dispatches, and retains evidence. The execution profile selects a separate platform-aware image lock. A selected platform-manifest digest is the execution identity; an OCI config image ID is recorded separately and is never accepted as a manifest digest. Measurement hosts that must pin CPU sets run rootful Podman on dedicated hosts. *Change trigger:* site policy mandating a different OCI runtime behind the same provider interface.
+**DD3 — Containers and execution profiles: OCI images pinned by platform-manifest digest, run in a Podman/libkrun Linux ARM64 guest.** Ordinary benchmark runs use the approved Apple Silicon macOS controller class and a pinned native Linux ARM64 Podman VM. The scored worker runs rootful Podman inside the VM; a delegated-cgroup mode is allowed only after a confirmation proves equivalent cgroup v2 and cpuset control. Every scientific process runs inside a native `linux/arm64` OCI image with `--network=none`; no benchmark process executes natively on macOS. The ordinary and Development_Confirmation profiles select separate platform-aware locks even though both may use `linux/arm64`. A selected platform-manifest digest is the execution identity; an OCI config image ID is recorded separately and is never accepted as a manifest digest. Emulated `linux/amd64` remains development-only and noncomparable. *Change trigger:* site policy mandating another VM or OCI provider behind the same provider and provenance interfaces.
 
 **DD4 — Corpus and Harness_Configuration: one Git repository, two top-level directories.** Decision 70 fixes this: `corpus/` and `config/` in one repo; each Run_Record records the repo commit plus a tree hash of each directory (Requirement 16 criterion 4). Git gives immutable content-addressed history, tree hashes for free, and signed tags for the Approved_Configuration_Log and the chain-head checkpoints (DD5). Solutions live in per-Participant Git repositories so commits, timestamps, and diffs are first-class (Requirements 9, 14, 17, 31). Offline dependencies are vendored into the Corpus (item on offline runs below). *Change trigger:* none expected; Git is load-bearing for reproduction.
 
@@ -70,7 +70,7 @@ flowchart TB
   SolRepos["Solution repos (Git, per Participant/Task/Tool)"]
 
   Loader["Corpus loader / validator\n(+ parser helpers DD10)"]
-  Sched["Scheduler\n(durable job queue; one timed job per host)"]
+  Sched["Scheduler\n(durable job queue; one timed job in scored VM)"]
   Runner["Runner + Tool adapters\n(GNATprove, Verus, baseline builders,\nquery capture/replay, --network=none)"]
   Mut["Mutation engine\n(scope-aware source / query / solver-version)"]
   CRA["Change-Request applier"]
@@ -113,24 +113,26 @@ flowchart TB
   RS --> MC
 ```
 
-### macOS controller and Linux worker boundary
+### macOS controller and native Linux ARM64 worker boundary
 
-The Development_Confirmation_Profile adds a controller/worker boundary without changing the ordinary benchmark path. The project-local modules are analogous to the reusable patterns in sibling repository paths `src/scbench/worker/provider.py`, `src/scbench/worker/platforms.py`, and `src/scbench/worker/comparability.py`; the Harness does not import sibling code. The sibling repository's real-tool phase is also blocked on external Tool inputs and therefore supplies design patterns only, never confirmation evidence.
+The controller/worker boundary is primary for scored execution and also supports the Development_Confirmation_Profile. Project-local modules in `src/harness/worker/` own the scored path; the existing `src/harness/development/` modules remain the restricted development adapter. The scored provider creates, inspects, starts, and connects to one Podman/libkrun VM. The controller probes use `system_profiler`, `sw_vers`, `pmset`, and explicit thermal and load probes. Guest probes execute inside Linux and inspect `/proc`, `/sys`, `/etc/os-release`, `/etc/machine-id`, cgroup v2, CPU/RAM allocation, and the effective fixed cpuset. No scientific process runs in the macOS process namespace.
 
 ```mermaid
 flowchart LR
-  Mac["macOS controller\nplan, dispatch, retain evidence"] --> Provider["harness.development.provider\nPodman machine or remote Linux worker"]
-  Provider --> Probe["harness.development.guest_probe\nLinux guest/provider/resource facts"]
-  Probe --> Platform["harness.development.platforms\nplatform lock + manifest identity"]
-  Platform --> Classify["harness.development.comparability\nfail-closed profile classification"]
-  Classify --> Guest["Linux worker/guest\npinned OCI image, network none"]
-  Guest --> Processes["Tool, Solver, compiler, parser helper,\nTest_Driver, fixture, confirmation harness"]
-  Processes --> Evidence["Run_Record + Raw_Artifacts\ndevelopment-noncomparable"]
+  Mac["Apple Silicon macOS controller\nAC power, power mode, thermal/load probes"] --> Provider["harness.worker.provider\ncreate/inspect/start Podman/libkrun VM"]
+  Provider --> GuestProbe["harness.worker.guest_probe\n/proc, /sys, machine-id, cgroup v2, CPU/RAM"]
+  Mac --> HostProbe["harness.worker.controller_probe\nsystem_profiler, sw_vers, pmset, thermal/load"]
+  HostProbe --> Manifest["Scored_Hardware_Identity_Manifest\nreviewed + content-hashed"]
+  GuestProbe --> Manifest
+  Manifest --> Compare["harness.worker.comparability\nexact-match, fail closed"]
+  Compare --> Guest["native Linux ARM64 guest\nrootful Podman, fixed cpuset, network none"]
+  Guest --> Processes["Tool, Solver, compiler, parser helper,\nTest_Driver, baseline, performance, R/lme4, confirmations"]
+  Processes --> Evidence["ordinary Run_Record + Raw_Artifacts\nbenchmark-comparable only on exact match"]
 ```
 
-The controller may inspect Podman and request work, but no scientific or confirmation process executes in the macOS process namespace. `DevelopmentWorkerProvider` exposes `inspect()`, `connect()`, and `execute_in_image(profile, image_lock, argv)` for a Podman machine and a remote-worker implementation. `GuestProbe` runs inside the Linux guest, not against macOS `/proc` or `/sys`, and returns the guest kernel and OS, architecture, cgroup version, CPU and RAM allocation, virtualization and emulation modes, provider identity, and supported OCI platforms. `PlatformLockLoader` resolves one exact Tool/profile/platform record. `ComparabilityClassifier` fails closed: missing or contradictory facts make the record invalid; every valid development-profile result is still `development-noncomparable` and unscored. Emulated `linux/amd64` on Apple Silicon is accepted only as development evidence.
+`ScoredWorkerProvider` exposes `inspect_controller()`, `inspect_vm()`, `create_or_update_vm(spec)`, `start_vm()`, and `execute_in_image(profile, image_lock, argv, cpuset)`. VM configuration changes are explicit and reversible; the provider preserves existing images where possible. `ControllerProbe` records Mac model/SoC, architecture, macOS version/build, AC-power state, power mode, thermal state, and load. `GuestProbe` records Podman client/server and provider/libkrun versions, VM and guest machine identities, kernel/OS/architecture, virtualization and emulation mode, allocated CPUs/RAM, cgroup version, rootful/delegated-cgroup mode, effective cpuset, and supported OCI platforms. `HardwareManifestBuilder` emits a canonical, content-hashed manifest for review and approval. `ComparabilityClassifier` requires every observed field to match that approved manifest and the scored image lock; missing or contradictory facts refuse a scored run. Frequency-governor and SMT fields are explicitly not applicable on Apple Silicon rather than inferred.
 
-The profile allowlist contains fixture acceptance, parser suites, image construction and probes, confirmation-harness development, and functional integration checks. The dispatcher rejects participant work, scored Verification_Runs, Mutated_Runs, Performance_Runs, maintenance runs, and benchmark Reproduction_Runs before a container starts. Libadalang runs in the pinned SPARK Linux image. Host-native macOS Libadalang may speed an optional developer test path but can neither satisfy Task 23 nor create evidence.
+Scored execution requires native `linux/arm64`, rootful Podman inside the VM by default, the declared fixed guest cpuset, one measurement job in the VM, AC power, the declared power mode, and passing controller thermal/load checks. A delegated-cgroup mode is acceptable only when a scored confirmation verifies cgroup v2 CPU accounting and cpuset enforcement. Track 7 uses the declared multi-core guest cpuset; all other Performance_Runs use one declared guest core. Emulated `linux/amd64` is never scored. The Development_Confirmation_Profile follows the separate development lock and allowlist, remains unscored, and can retain evidence for incomplete image closures.
 
 ### Responsibilities and interfaces
 
@@ -141,15 +143,16 @@ Interfaces are given as Python-ish signatures; they are contracts, not final typ
 - `validate_task(defn) -> list[FieldError]` (empty ⇒ acceptable)
 - `spec_elements(task_version, tool) -> list[SpecElement]` and `spec_hash(task_version, tool) -> sha256`
 
-**Scheduler.** Turns every pending unit of work into exactly one scheduled job (Scheduling algorithm). The live queue (each job's state: pending, reserved, running, done, or abandoned) is mutable operational state that the Results_Store service holds outside the evidence hash chain. Each transition of a job is also appended as an immutable `JobEvent` record (enqueued, reserved on host H, started, finished, abandoned) that references the job, so the queue history is auditable while the queue itself can change. It enforces the capacity rules (one timed job per measurement host at a time; Performance_Batches exclusive on a host), job kinds and priorities, the retry policy, and backpressure. It is the only component that tells the Runner to start a non-interactive run; Participant invocations bypass the Scheduler (they are interactive and not timed on the Hardware_Class, Requirement 5 criterion 11).
+**Scheduler.** Turns every pending unit of work into exactly one scheduled job (Scheduling algorithm). The live queue (each job's state: pending, reserved, running, done, or abandoned) is mutable operational state that the Results_Store service holds outside the evidence hash chain. Each transition of a job is also appended as an immutable `JobEvent` record (enqueued, reserved on the scored VM, started, finished, abandoned) that references the job. It enforces one timed measurement job in the VM, Performance_Batch exclusivity, the fixed-cpuset reservation, job priorities, retry policy, and backpressure. It is the only component that tells the Runner to start a non-interactive run; Participant invocations use the same native ARM64 guest and image locks but bypass timed-job scheduling and do not contribute benchmark timing.
 - `enqueue(job) -> job_id`; `next_for_host(host) -> Job | None`; `start(job_id) -> None`; `complete(job_id, outcome) -> None`; `abandon(job_id, reason) -> None` (each call updates the live queue row and appends one `JobEvent`)
 
-**Development-profile provider and probes.** `src/harness/development/provider.py`, `platforms.py`, `comparability.py`, and `guest_probe.py` are project-local interfaces modeled after the sibling paths named above. The provider manages or connects to a Linux worker; the probe emits strict, secret-free JSON from inside that worker; the platform loader selects a lock by `(Execution_Profile, Tool, image role, OCI platform)`; and the classifier returns either an invalid result with exact missing/contradictory facts or `development-noncomparable`. No classifier outcome can make a development run Eligible or set a confirmation to `confirmed`.
-- `provider.inspect() -> WorkerInspection`; `provider.execute_in_image(lock, argv) -> RawRun`
-- `guest_probe(provider) -> GuestObservation`; `select_image_lock(profile, tool, role, platform) -> OCIPlatformIdentity`
-- `classify(profile, observation, lock) -> DevelopmentNonComparable | Invalid`
+**Scored worker, development provider, and probes.** `src/harness/worker/provider.py`, `controller_probe.py`, `guest_probe.py`, `hardware_manifest.py`, `platforms.py`, and `comparability.py` implement ordinary scored execution. The provider creates, inspects, starts, and connects to the Podman/libkrun VM; controller and guest probes observe the fields listed above; the manifest module generates and verifies the reviewed content-hashed hardware identity; the platform loader selects a native `linux/arm64` scored lock; and the classifier returns either an exact scored match or an invalid result with every mismatch. Existing `src/harness/development/` provider paths retain the Development_Confirmation_Profile allowlist and always return `development-noncomparable`. No development result can become Eligible or set a confirmation to `confirmed`.
+- `scored_provider.inspect_controller() -> ControllerObservation`; `inspect_guest() -> GuestObservation`; `create_or_update_vm(spec) -> ReversibleChangeSet`; `execute_in_image(lock, argv, cpuset) -> RawRun`
+- `build_hardware_manifest(controller, guest, policy) -> ScoredHardwareIdentityManifest`; `approve_hardware_manifest(manifest, reviewers) -> ApprovedManifestRef`
+- `select_image_lock(profile, tool, role, platform="linux/arm64") -> OCIPlatformIdentity`; `classify_scored(observation, manifest, lock) -> ExactMatch | Invalid`
+- `classify_development(observation, lock) -> DevelopmentNonComparable | Invalid`
 
-**Runner + Tool adapters.** The only component that launches a Tool, Solver, compiler, parser helper, Test_Driver, fixture program, or confirmation-harness process. It enforces the pinned image/profile/hardware/commit-cleanliness preconditions (Requirements 5, 6, 16), verifies network isolation before the first process (Requirement 5 criterion 16, Offline algorithm), applies declared Prover_Settings read from the Corpus commit (never from the request; Requirement 6 criteria 1–3), runs in a clean object directory (Requirement 6 criterion 8), imposes run-level and invocation wall-clock limits (Requirement 8 criterion 4, Requirement 9 criterion 4), records termination cause and exit-status class, records the Execution_Profile, Timing_Comparability, Study_Phase, and platform provenance, and assembles and appends the single Run_Record. The ordinary profile passes each Tool its declared core count. The development profile goes through the provider boundary and its activity allowlist, not through the scored Hardware_Class dispatcher.
+**Runner + Tool adapters.** The only component that launches a Tool, Solver, compiler, parser helper, Test_Driver, baseline, performance kernel, R/lme4 process, or confirmation experiment. Before an ordinary run it verifies the approved scored hardware manifest against controller probes (`system_profiler`, `sw_vers`, `pmset`, thermal/load) and guest probes (`/proc`, `/sys`, machine-id, cgroup v2, allocation, cpuset); checks native `linux/arm64`, AC power, power mode, VM exclusivity, rootful or confirmed delegated cgroups, image locks, and commit cleanliness; and refuses on any missing or mismatched fact. It verifies network isolation before the first process (Requirement 5 criterion 17), applies commit-pinned settings, imposes limits, records full provenance, and assembles the single Run_Record. Development requests go through the restricted development provider and remain unscored.
 - `run_verification(task_v, tool, condition, solution_commit, corpus_commit, cfg_commit, study_phase) -> RunRecord`
 - `run_participant_invocation(participant, task_v, tool, workdir) -> InvocationRecord | Refusal`
 - `run_test_vectors(ref_run_or_baseline) -> RunRecord`
@@ -179,7 +182,7 @@ Interfaces are given as Python-ish signatures; they are contracts, not final typ
 - `evaluate(run_id) -> GateDecision | NotGated | None`; `reevaluate(trigger, scope) -> list[GateDecision]`
 - `record_reference_solution(work_period) -> ReferenceSolutionVersion | None`
 
-**Reproducer.** Re-runs a recorded run from inputs taken only from the Run_Record and the referenced commits/artifacts (Requirement 39), compares by run-kind-specific match rules, and stores a Reproduction_Run Run_Record plus a comparison record. Reproduction_Runs are never gated (Decision 197) — the Gate reports them "not gated" (Requirement 26 criterion 9).
+**Reproducer.** Re-runs a recorded run from recorded inputs. It performs the scored hardware-manifest check but may continue off-class; functional comparisons remain valid while timing is explicitly noncomparable unless the controller, guest, allocation, cgroup, cpuset, platform, and image identities exactly match the original approved manifest. It stores a Reproduction_Run and comparison record; Reproduction_Runs remain Not_Gated (Decision 197).
 - `reproduce(run_id) -> (ReproRunRecord, ComparisonRecord) | CannotReproduce`
 
 **Report_Generator.** Produces Track_Reports and CSV/JSON exports from Eligible ordinary-profile Run_Records and derived records, with distributions, the pre-registered primary analysis (mixed-effects/GLMM, fitted by lme4 through `Rscript`; DD1) and secondary paired tests, effect sizes, Holm correction, sensitivity tables, pilot exclusion, and determinism (Requirements 36–38). Development-profile records never enter these selections. A separate `development_confirmation_report()` lists their functional outcomes, provenance, artifact references, and retained timings labelled `development-noncomparable`; it is distinct from both Track_Reports and the pilot report. Pins one Metric_Collector version per report (Requirement 40 criterion 10).
@@ -209,7 +212,7 @@ Derived load per Reference_Solution_Version:
 - **Performance (Tracks 1–4, and expressible Track 7).** Per Performance_Batch: launches = `configurations × inputs × (warm-ups + N)`, where one launch is one warm-up or timed repetition (Performance_Batch algorithm). `configurations` = the 2 Tool configurations of Requirement 32 criterion 4 plus one Unverified_Baseline per baseline language (C for every Track, plus Rust for Tracks 1–3; Decision 175), so 3–4; `inputs` up to 3 sizes (Requirement 1 criterion 4); `N = 30`, `warm-ups = 5` (Decision 176). So `4 × 3 × 35 = 420` launches for a Track 1–3 batch and `3 × 3 × 35 = 315` otherwise; the timed repetition inside each launch lasts at least about 100 ms (Decision 176).
 - **Maintenance (Track 6).** Per selected Task and Solution: `|Change_Request_Series|` Pre_Repair_Verification_Runs plus the Repair Work_Period commits (same per-commit cost as above).
 
-Host-hours: multiply the run counts by stated per-run time assumptions held in configuration — a provisional mean Verification_Run wall-clock `t_v`, Z3_Only `t_z`, Test_Vector `t_tv`, and the per-launch performance time (process start-up, input loading, in-process warm-up, and the timed repetition) — and divide by the number of measurement hosts. Because exactly one timed job runs per host at a time (Decision 64) and Performance_Batches are host-exclusive, host-hours are additive, not parallel within a host. **The pilot measures `c`, `t_v`, `t_z`, `t_tv`, the per-launch performance time, the mutation discard rates, and `R`, replacing every provisional term above; the Scheduler reads the resulting figures to set queue depth and backpressure.** (provisional)
+VM-hours: multiply the run counts by the per-run assumptions held in configuration and divide by one approved scored VM. Exactly one timed measurement job runs in the VM at a time, and a Performance_Batch reserves the VM, so VM-hours are additive. The controller may do non-scientific orchestration concurrently only within the declared low-load threshold. The pilot measures commit counts, ARM64 guest run times, VM/container startup, thermal-policy refusals, mutation discard rates, and reference-solution counts, then replaces every provisional term and sets Scheduler backpressure. Capacity planning also reserves time for cooling or load-policy pauses; it does not assume bare-metal x86 throughput.
 
 #### Worked example (provisional; to be replaced by pilot measurements)
 
@@ -226,9 +229,9 @@ Every number in this example is a labelled assumption, not a measurement.
 - **A9 Mutations.** Per Track 5 Solution: 10 Source_Mutations, 30 Query_Mutations, 1 default-seed re-run, and 2 Solver_Version_Change runs per Solver (3 SPARK Solvers, 1 Verus Solver), so 47 runs for SPARK and 43 for Verus. Each Mutated_Run takes `t_v`, including the compile and Test_Vector step of a Source_Mutation. No discards.
 - **A10 Performance.** Every Reference_Solution_Version gets a batch (all Track 7 Tasks assumed expressible in both Tools): 74 batches with 4 configurations for Tracks 1–3 and 14 batches with 3 configurations for Tracks 4 and 7. 3 Performance_Inputs per Task, 5 warm-up and 30 timed launches per Performance_Run (Decision 176), 0.5 s per launch including process start-up, and 1 min per configuration build.
 - **A11 Maintenance.** Track 6 is 2 Tasks from each of Tracks 1–4 (Decision 47), so 8 Tasks with 3 Change_Requests each. With `R/T` ≈ 2 Reference_Solution_Versions per Task, that is 16 Solutions and 48 Change_Request applications. Each Repair has 5 commits. The extra Verification_Runs of Requirement 31 criterion 12 (restarts) are left out.
-- **A12 Calendar.** 12 weeks × 7 days × 20 h/day = 1,680 host-hours per measurement host. No reproductions run on the Hardware_Class during the main study.
+- **A12 Calendar.** 12 weeks × 7 days × 20 h/day = 1,680 available scored-VM hours, before thermal/load-policy pauses. No reproductions run in the scored VM during the main study.
 
-| Job kind | Count | Runs | Time per run | Host-hours |
+| Job kind | Count | Runs | Time per run | VM-hours |
 |---|---|---:|---:|---:|
 | Primary Verification_Run, Task commits | 176 × 20 | 3,520 | 5 min | 293.3 |
 | Z3_Only re-run, SPARK Task commits | 88 × 20 | 1,760 | 5 min | 146.7 |
@@ -242,7 +245,7 @@ Every number in this example is a labelled assumption, not a measurement.
 | Test_Vector execution, Pre_Repair and Repair versions | 48 + 240 | 288 | 1 min | 4.8 |
 | **Total** | | 12,794 runs + 1,014 Performance_Runs | | **≈ 823** |
 
-Under A1–A4 and A6–A11 the load is linear in the run times: host-hours = `(7,226·t_v + 1,760·t_z + 3,808·t_tv) / 60 + 10.6`, with times in minutes. With A5 this gives about 823 host-hours, so **one measurement host** covers the A12 calendar at about 49% mean utilization. If `t_v = t_z = 15 min`, the total is about 2,320 host-hours and **two hosts** are needed. About 61% of the load is the per-commit work (the first three rows), which arrives at Participant commit rates. Peak commit rates, which the pilot measures, therefore set queue depth and backpressure, not the mean.
+Under A1–A4 and A6–A11 the load is linear in the run times: VM-hours = `(7,226·t_v + 1,760·t_z + 3,808·t_tv) / 60 + 10.6`, with times in minutes. With A5 this gives about 823 VM-hours, so one scored VM covers the A12 calendar at about 49% mean utilization before thermal/load pauses. If `t_v = t_z = 15 min`, the total is about 2,320 VM-hours and the study needs a longer calendar or a second separately approved controller/guest identity whose results are reported as a distinct Hardware_Class unless the analysis plan permits pooling exact-equivalent classes. About 61% of the load is per-commit work, so peak commit rates set queue depth and backpressure.
 
 ### Single-write Run_Record assembly
 
@@ -257,7 +260,7 @@ sequenceDiagram
   participant AA as Artifact_Archive
   participant RS as Results_Store service
   participant G as Protocol_Gate
-  Sc->>R: dispatch job (host reserved; one timed job at a time)
+  Sc->>R: dispatch job (scored VM reserved; one timed job at a time)
   R->>R: preconditions (image, hardware, clean commit, network off) else refuse→Refusal_Log
   R->>R: assign Run_Record id, start timestamp, Study_Phase
   R->>T: invoke Tool in clean objdir, --network=none, declared settings + core count
@@ -329,32 +332,38 @@ The SPARK Build_Files apply `pragma SPARK_Mode (On)` to every project unit as a 
 
 ### Harness_Configuration
 
-A versioned tree under `config/`, approved as a unit into the Approved_Configuration_Log. Holds: a required `images_lock_file` and SHA-256 reference from `config/harness.toml` to the active validated `config/images.toml`; the single Hardware_Class (declared Hardware_IDs + attribute expectations: CPU model, core count, governor, SMT state; Decision 64/65); the **pinned core count** for Verification_Runs and the **pinned single core** for non-Track-7 Performance_Runs plus the **Track 7 core set** (Requirement 6 criterion 7, Requirement 32 criteria 13–14, Decision 231); the Solver set per Tool and Condition; the goal-status mapping; the Goal_Category set and label map per Tool and the **check-kind→Goal_Category map** per Tool (per-goal categorization, Key Algorithms); the Line_Classification_Rules per Tool; the Escape_Hatch_List per Tool with version; the In_Source_Limit kinds per Tool; run-level wall-clock limits per run kind; the Participant invocation limit; the **Study_Phase declaration** (pilot/main per Participant, and per time period for ownerless runs; Decision 230); the counterbalancing scheme (the 4 Tool-order × Task-set cells crossed with the full list of balanced-Latin-square Task orders, in a fixed entry sequence, each entry naming the matched Task-set pair; Counterbalancing algorithm); training budget and tolerance; idle-gap threshold; mutation/seed counts; alternate Solver versions; Performance_Configuration flags and interleaving scheme (with its seed); N and warm-up launch counts; the in-process warm-up iteration count of the performance driver harness; per-repetition, performance, and timing tolerances; retention period; query-archiving scope; the **call-graph extraction version**; the **pre-registered analysis plan** (below); the Prover_Settings schema per Tool; the Manual_Record field-definition schema; the exit-status→class map per Tool; the expected Raw_Artifact kinds per Tool/run kind; and the **tool-behavior confirmations block**. Values tagged provisional in the Decisions are defaults here; confirm-in-design items are keys in the confirmations block.
+A versioned tree under `config/`, approved as a unit into the Approved_Configuration_Log. It holds: the active image-lock file and hash; one approved Scored_Hardware_Identity_Manifest reference and content hash; the Apple Silicon controller expectations (Mac model/SoC, host architecture, macOS version/build, AC-power requirement, power mode, thermal/load policy); the Podman/libkrun guest expectations (client/server/provider versions, VM and guest identities, kernel/OS/architecture, virtualization mode, CPU/RAM allocation, cgroup version, rootful or confirmed delegated-cgroup mode, and fixed cpusets); native `linux/arm64` as the scored OCI platform; the pinned Verification_Run cpuset, one performance core, and Track 7 multi-core cpuset; and all Solver, mapping, line, escape-hatch, run-limit, Study_Phase, counterbalancing, mutation, performance, analysis, artifact, and confirmation configuration described elsewhere in this design. Frequency-governor and SMT expectations are explicit `not applicable` values for Apple Silicon. The manifest is generated from strict controller and guest probes, reviewed, content-hashed, and approved before an ordinary run can start.
 
-The **image-lock configuration** makes `config/images.toml` active rather than an orphaned file. `config/harness.toml` names that file and records its SHA-256; loading configuration validates both the reference and the lock schema. The lock key is `(Execution_Profile, Tool, image_role, OCI platform)`. It contains distinct entries for development `linux/arm64` and scored `linux/amd64`; alternate-Solver entries are per Tool, never one shared alternate image. Each entry records the selected platform-manifest digest, optional multi-architecture index digest, local image ID as a non-execution diagnostic, base-image platform-manifest digest, input-closure hash, observed Tool/compiler/parser/Solver versions, and platform. The build command requires `profile` and `--platform`; raw registry descriptors, `skopeo inspect --raw`, or an equivalent descriptor API derive manifest identity. The loader rejects any fallback from an absent manifest digest to Podman's local config image ID. Development builds cannot overwrite scored locks, and Tasks 24–26 select only independently built scored `linux/amd64` entries.
+The **image-lock configuration** makes `config/images.toml` active rather than an orphaned file. `config/harness.toml` names that file and records its SHA-256; loading configuration validates both the reference and the lock schema. The lock key is `(Execution_Profile, Tool, image_role, OCI platform)`. Development and scored locks are separate records even when both target `linux/arm64`; alternate-Solver entries are per Tool. Every scored entry must be an independently built native `linux/arm64` closure and records the selected platform-manifest digest, optional index digest, local image ID as a non-execution diagnostic, base-image platform-manifest digest, input-closure hash, observed versions, and platform. The build command requires `profile` and `--platform`; raw OCI descriptors derive manifest identity, and no missing manifest may fall back to a local config image ID. A development build cannot overwrite a scored lock. Tasks 24–26 select only scored native `linux/arm64` entries and also require the approved hardware manifest.
 
 The **pre-registered analysis plan** declares, per metric: the primary model (a mixed-effects model with crossed random effects for Participant and Task and Tool as a fixed effect, fitted with lme4 `lmer`; a logit-link GLMM fitted with `glmer` for binary outcomes; DD1) and the secondary paired test; for McNemar, the single binary per Task per Tool (for example "verified by the majority of Participants" or "verified by at least one Participant"); the Wilcoxon per-Task aggregation (median for continuous, proportion for binary across Participants); the effect-size estimator (Cliff's delta or Hodges–Lehmann); the bootstrap confidence level and resample count; and the Holm family (Statistics algorithm; Requirement 37 criteria 18–22).
 
 ### Run_Record (all run kinds)
 
-One schema with a `run_kind` discriminator and per-kind fields recorded `not applicable` when they do not apply (Requirement 8 criterion 2). `Execution_Profile` and `Timing_Comparability` are never inferred from `Hardware_ID`: the requested profile, the worker probe, and the selected image lock jointly determine them. Development records require every provenance field below; an absent or contradictory value sets environment-incomplete and makes the gate invalid before the mandatory unscored reason is added.
+One schema with a `run_kind` discriminator and per-kind fields recorded `not applicable` when they do not apply (Requirement 8 criterion 2). `Execution_Profile` and `Timing_Comparability` are never inferred from a short Hardware_ID. Ordinary records require the approved manifest reference plus every controller, guest, power, thermal/load, allocation, cgroup, cpuset, platform, and image observation of Requirement 8 criterion 21; exact match is required for benchmark comparability. Development records require their separate provenance and always remain `development-noncomparable`. An absent or contradictory required value sets environment-incomplete and makes the gate invalid.
 
 The validated image-lock model is `ImageLockSet { schema_version, locks[] }`, where each `ImageLock` holds `execution_profile`, `tool`, `image_role`, `platform`, `platform_manifest_digest`, optional `index_digest`, `local_image_id_non_execution`, `base_platform_manifest_digest`, `input_closure_hash`, observed versions, and an immutable image reference. The composite key is unique. A schema rule rejects `local_image_id_non_execution == platform_manifest_digest` unless independent raw-descriptor evidence proves they happen to have equal bytes; no code path substitutes one for the other.
+
+The scored hardware model is `ScoredHardwareIdentityManifest { schema_version, manifest_id, controller, podman, guest, allocation, cgroup, cpusets, power_thermal_load_policy, oci_platform="linux/arm64", reviewed_by[], content_hash }`. `controller` identifies the Mac model/SoC, architecture, and macOS version/build. `podman` identifies client/server and provider/libkrun versions. `guest` identifies the VM, machine-id, kernel, OS, architecture, and virtualization/emulation mode. `allocation` fixes CPU count and RAM. `cgroup` fixes version and rootful/delegated mode. `cpusets` fixes Verification_Run, single-core performance, and Track 7 sets. Approval canonicalizes the manifest, computes SHA-256, requires researcher review, and records the approved reference in Harness_Configuration. Run startup compares observed values to the approved manifest field by field and fails closed.
 
 ```
 RunRecord {
   record_id, record_type="run_record", created_at, record_hash, prev_hash
   run_record_id                      # = record_id, assigned at run start (Req 8.2)
   run_kind                           # verification | test_vector | mutated | performance | reproduction
-  execution_profile                   # ordinary | development_confirmation (Req 8.2, 8.19)
+  execution_profile                   # ordinary | development_confirmation (Req 8.2)
   timing_comparability                # benchmark-comparable | development-noncomparable
-  controller{os, architecture}        # required for development; otherwise n/a
-  worker{provider, provider_version, guest_kernel, guest_os, guest_architecture,
+  hardware_manifest{manifest_id, content_hash, review_ids[]} | n/a
+  controller{mac_model, soc, architecture, macos_version, macos_build,
+             ac_power, power_mode, thermal_state, load_observation,
+             frequency_governor:not_applicable, smt:not_applicable}
+  worker{podman_client_version, podman_server_version, provider, provider_version,
+         vm_id, guest_machine_id, guest_kernel, guest_os, guest_architecture,
          virtualization_mode, emulation_mode, allocated_cpu_count, allocated_memory_bytes,
-         cgroup_version, hardware_id?}
+         cgroup_version, cgroup_mode, fixed_cpuset, measurement_job_exclusive}
   oci_platform_identity{platform, platform_manifest_digest, index_digest|n/a,
          local_image_id_non_execution, base_platform_manifest_digest, input_closure_hash,
-         observed_versions{tool?, compilers{}, parsers{}, solvers{}}}
+         observed_versions{tool?, compilers{}, parsers{}, solvers{}, baselines{}, r_lme4?}}
   task_id, task_version
   tool                               # spark | verus | n/a (baseline-only test vectors)
   property_level                     # aorte | functional | n/a (Track 3 per-level Solution; Dec 54)
@@ -366,8 +375,8 @@ RunRecord {
   condition                          # primary | z3_only | n/a (perf, test_vector; Dec 90)
   referenced_run_record              # → base/original/verification run (Req 8.2)
   run_level_wall_clock_limit
-  network_disabled_confirmed         # bool: isolation verified before first process (Req 5.15–16)
-  core_count | core_set              # pinned cores applied (Req 6.7 / Req 32.13–14)
+  network_disabled_confirmed         # bool: isolation verified before first process (Req 5.16–17)
+  core_count | core_set              # fixed guest cpuset applied through cgroup v2 (Req 6.7 / Req 32.13–14)
   start_timestamp, end_timestamp     # end = "not available" after Runner crash (Req 8.9)
   termination_cause                  # completed | wall_clock_exceeded | abnormal | runner_interruption (Req 8.3)
   abnormal_detail                    # signal or exit status (Req 8.8)
@@ -388,7 +397,7 @@ RunRecord {
   entry_points{ declared, fully_proved, per_entry[ {qualified_name, fully_proved} ],
                 call_graph_version } | not_available{reasons[]}   # Req 11.22–24, 27
   times{wall_clock_ms, container_startup_ms, total_cpu_ms, solver_cpu_ms|na,
-        per_solver_reported_ms{}, cpu_accounting_method, cores}   # Req 13
+        per_solver_reported_ms{}, cpu_accounting_method, guest_cgroup_id, fixed_cpuset, cores}   # Req 13
   line_counts{total, by_category{5}, tokens_by_category, added_by_category}, line_rules_version # Req 14
   escape_hatch_occurrences[ Occurrence ], escape_hatch_counts{kind:n}, escape_hatch_list_version,
   coverage_check{result: performed|not_performed(cause)|incomplete(units[]) }           # Req 15
@@ -515,7 +524,7 @@ EffortProxyRecord { type, hash-chain, participant_id, task_id, tool, property_le
   invocations_counted, iterations|not_reached, calendar_time, active_time,
   post_verification_invocations[], work_period_end{time,cause}, metric_collector_version }  # Req 17
 CorrectionRecord { type, hash-chain, supersedes→, content, reason, steward_name }   # Req 34.4
-SupersessionRecord { type, hash-chain, earlier_run→, new_run→ }                      # Req 5.14
+SupersessionRecord { type, hash-chain, earlier_run→, new_run→ }                      # Req 5.15
 ReEvaluationRecord { type, hash-chain, researcher_name, reason, time, run_ids[] }    # Req 26.17
 ComparisonRecord { type, hash-chain, repro_run→, original_run→, match_result, details }  # Req 39.14
 AuditRecord { type, hash-chain, requester_name, target_id, operation(modify|delete|reject|rederive),
@@ -808,9 +817,9 @@ JOB KINDS and PRIORITY (highest first):
   2. paired Z3_Only re-run of a scored SPARK Task commit                              # Req 7.3
   3. query-archiving Verification_Run (Req 35.4), Mutated_Run (Query/Source), then
      Solver_Version_Change re-runs                                                    # Req 27
-  4. Performance_Batch (host-EXCLUSIVE)                                               # Req 32
+  4. Performance_Batch (scored-VM-EXCLUSIVE)                                          # Req 32
   5. Change_Request fan-out: "apply the next Change_Request" (Req 30.4, 30.7–8). UNTIMED; needs no
-     measurement host. It records the application and enqueues the Pre_Repair_Verification_Run at priority 1.
+     scored-VM reservation until it enqueues the Pre_Repair_Verification_Run at priority 1.
   6. reproductions (off the Hardware_Class allowed; Decision 197)
 
 REPAIR ORDERING (Req 31.1):
@@ -826,9 +835,11 @@ QUEUE STATE AND AUDIT:
   - on service restart, each job's queue state is checked against its newest JobEvent.
 
 CAPACITY:
-  - exactly one TIMED job runs per measurement host at a time (Decision 64, "no other load");
-  - a Performance_Batch holds its host exclusively for the whole batch so interleaving is undisturbed (Req 32.6);
-  - Participant invocations are NOT scheduled here (interactive, not timed on the Hardware_Class; Req 5.11).
+  - exactly one TIMED measurement job runs in the scored VM at a time (Decision 236);
+  - a Performance_Batch holds the scored VM exclusively for the whole batch so interleaving is undisturbed;
+  - Participant invocations use the same native ARM64 guest and platform locks but are not timed measurements;
+  - dispatch requires the approved manifest match, AC power, power mode, thermal/load checks, guest exclusivity,
+    cgroup v2, and the declared fixed cpuset.
 
 RETRY:
   - scored runs (priority 1, incl Pre_Repair and Repair commit runs), Z3_Only re-runs, Mutated_Runs,
@@ -859,6 +870,10 @@ def evaluate(run):
         reasons += [unscored("development-noncomparable")]
         if prohibited_development_activity(run):
             reasons += [invalid("development-profile-prohibited-activity")]
+    else:
+        reasons += scored_hardware_exact_match(run)    # manifest hash + controller/guest/allocation/cgroup/
+                                                       # cpuset/power/thermal/load/platform/image fields;
+                                                       # native linux/arm64 and no emulation (Req 23.7,11,16–17)
     if run.run_kind in {verification, mutated}:
         if not test_vector_execution_gated(run):
             defer(); return None                       # Req 22.2 defer until TV execution has a Gate_Decision
@@ -866,9 +881,8 @@ def evaluate(run):
         reasons += test_vector_check(run)              # Req 22
         reasons += escape_hatch_check(run)             # Req 24 (incl unpermitted unanalyzed-unit occurrences)
     if run.run_kind in {verification, mutated}:
-        reasons += environment_and_settings_check(run)        # profile-aware image lock; ordinary runs also get
-                                                              # Hardware_Class checks. Development skips only the
-                                                              # scored Hardware_ID check and remains unscored.
+        reasons += environment_and_settings_check(run)        # profile-aware image lock; ordinary runs require
+                                                              # exact scored hardware-manifest and native ARM64 match.
     if run.run_kind in {test_vector, performance}:
         reasons += environment_and_settings_check_flags(run)  # profile-aware image lock + compiler flags;
                                                               # development Performance_Runs are prohibited above
@@ -981,17 +995,17 @@ schedule (Req 32.6–7, Dec 184):
    launches per batch = configurations × inputs × (warmup + N)
    launches run inside a container per image, started once per batch, so container start-up is outside every
      launch.
-pinning (Req 32.13–14, Dec 231):
-   non-Track-7 run -> pin every process/thread to the single declared core;
-   Track 7 run      -> pin to the declared core SET (size = the Verification_Run core count, Req 6.7), the same
-                       set for every run of the batch, so verified concurrent code runs its threads in parallel.
-   mechanism: cgroup v2 cpuset. Rootless Podman needs systemd delegation of the cpuset controller on the
-   measurement hosts ("Delegate=cpu cpuset io memory pids" in a user@.service drop-in; systemd 244+); the
-   design REQUIRES EITHER that delegation OR running the Runner's measurement containers rootful on dedicated
-   measurement hosts. We choose rootful Podman on the dedicated measurement hosts (they run no other load,
-   Decision 64), and keep delegated-rootless as the documented alternative. A repetition whose pinning cannot
-   be applied is failed with cause "pinning failed" (Req 32.19). Every warm-up and timed launch starts inside
-   the cpuset, so pinning covers every repetition (Req 32.13–14).
+pinning (Req 32.13–14, Dec 231, 236):
+   non-Track-7 run -> pin every process/thread to the one fixed guest core in the approved manifest;
+   Track 7 run      -> pin to the approved fixed multi-core guest cpuset (size = the Verification_Run core count,
+                       Req 6.7), the same set for every run of the batch.
+   mechanism: cgroup v2 cpusets inside the native Linux ARM64 Podman VM. Scored mode uses rootful Podman inside
+   the VM by default. Delegated rootless cgroups are permitted only when a confirmation records equivalent
+   controller delegation, accounting, and cpuset enforcement. Before each batch the provider verifies the
+   effective cpuset, guest cgroup identity, VM exclusivity, controller AC power and power mode, and passing
+   thermal/load policy. Any mismatch refuses the batch; loss of a condition during a batch stops it. A
+   repetition whose pinning cannot be applied is failed with cause "pinning failed" (Req 32.19). Every warm-up
+   and timed launch starts inside the cgroup, so pinning covers every repetition.
 per repetition (= per launch): per-repetition time limit (Req 32.15) and output-checksum check (Req 32.16–17).
    The Runner kills a launch that exceeds the per-repetition limit plus a declared allowance for start-up,
    input loading, and in-process warm-up; a launch whose own timed repetition exceeds the limit is also
@@ -1003,10 +1017,11 @@ Statistics: median and spread (IQR, min, max) over normally-completed repetition
 ### CPU time accounting (Req 13.1–8, 13.12)
 
 ```
-total CPU of a run (Req 13.3):  read cgroup v2 `cpu.stat` field `usage_usec` of the run's container BEFORE and
-    AFTER the Tool invocation; total_cpu = (after - before) usec -> ms. This sums user+system CPU over every
-    process the invocation starts directly or indirectly, including all Solver processes, with no reliance on a
-    parent collecting children.
+total CPU of a run (Req 13.3,13): inside the guest, read cgroup v2 `cpu.stat` field `usage_usec` for the
+    run's cgroup immediately BEFORE and AFTER the Tool invocation; record the guest cgroup identity and effective
+    fixed cpuset with the samples. total_cpu = (after - before) usec -> ms. This sums user+system CPU over every
+    process the invocation starts directly or indirectly, including all Solver processes. Controller-native
+    process CPU is never included because no benchmark process may execute on macOS.
 per-Solver CPU (Req 13.5 SPARK, 13.6 Verus):
     - a wrapper around GNATprove's bundled provers is impossible (GNATprove spawns them itself), so per-Solver
       CPU is attributed by executable identity using Linux process accounting over the run's container:
@@ -1027,7 +1042,7 @@ With GNATprove parallelism above one core and several provers, provers may race 
 
 ### Development-confirmation report selection (Req 37.30–32)
 
-Track_Report selection begins with `execution_profile == ordinary`; this filter applies before eligibility, exclusion counts, plots, descriptive summaries, effect sizes, confidence intervals, paired tests, and mixed-effects models. Pilot filtering is a separate later predicate over `Study_Phase`, so development evidence is never mislabeled as pilot data. `development_confirmation_report()` selects only the development profile and displays functional outcomes, the exact controller/guest/platform/image-lock provenance, artifact hashes, prerequisite failures, and raw timing values with a `development-noncomparable` label. It computes no cross-Tool benchmark statistic and cannot be included in a publication Headline_Results table.
+Track_Report selection begins with `execution_profile == ordinary`, `timing_comparability == benchmark-comparable`, and a Gate_Decision that records an exact approved hardware-manifest and native `linux/arm64` scored-lock match. This filter applies before eligibility, exclusion counts, plots, descriptive summaries, effect sizes, confidence intervals, paired tests, and mixed-effects models. Pilot filtering is a separate later predicate over `Study_Phase`. Development evidence is never mislabeled as pilot data; `development_confirmation_report()` selects only the development profile and presents no benchmark comparison.
 
 ### Statistics: unit of analysis (Req 37.18–22; Decision 191)
 
@@ -1055,11 +1070,11 @@ All of these choices — the per-Task aggregation, the McNemar binary, and wheth
 
 ### Reproduction matching and the pilot acceptance rule (Req 39; Decisions 196, 230)
 
-Inputs come only from the Run_Record and referenced commits/artifacts (39.2,5); Prover_Settings are read from the recorded Corpus commit, not supplied (39.3, Decision 80). Match rules: Verification_Run matches iff same Proof_Goal set, same Goal_Outcome per goal, same Task_Outcome (39.6); Mutated_Run/Test_Vector matches iff pass/fail (or every vector/stress outcome) equal (39.7); Performance_Run matches iff reproduced median within tolerance (39.8). Times reported as recorded/reproduced/delta with match-within-tolerance and a flag when run off the Hardware_Class (39.10–12). Result stored as a comparison record; the Reproduction_Run Run_Record references the original and is never gated (39.13–14).
+Inputs come only from the Run_Record and referenced commits/artifacts (39.2,5); Prover_Settings are read from the recorded Corpus commit. Functional match rules are unchanged. Timing is comparable only when the Reproduction_Run exactly matches the recorded approved Scored_Hardware_Identity_Manifest and native `linux/arm64` scored image lock; otherwise the Reproducer reports the values but labels every timing comparison off-class and noncomparable. The comparison record stores both manifest identities and all mismatch details. Reproduction_Runs are never gated.
 
 Pilot acceptance (Testing Strategy) does **not** require every reproduction to match. The deterministic components must match exactly — metric re-derivation, mutant regeneration, report/export regeneration, and the hash/artifact integrity checks. Verification_Run reproduction, which depends on Solver timing and scheduling, must meet a **declared match-rate threshold** across the pilot's Eligible fully-verified runs, and **every mismatch is investigated** and recorded; a mismatch rate above the threshold blocks acceptance. Pilot records are kept out of Headline_Results by the Study_Phase rule (Decision 230).
 
-### Development-profile dispatch and fail-closed classification (Req 5.17–24, 8.19–20, 16.11–15, 23.12–15; Decision 235)
+### Development-profile dispatch and fail-closed classification (Req 5.18–24, 8.19–20, 16.11–15, 23.12–15; Decisions 235 and 236)
 
 ```
 def prepare_development(request, controller, provider, lock_set):
@@ -1081,21 +1096,21 @@ def prepare_development(request, controller, provider, lock_set):
                   provenance={controller, inspection, guest, lock, observed})
 ```
 
-Classification is fail-closed. Unknown provider version, guest architecture, cgroup version, emulation mode, platform descriptor, input closure, or observed version is an explicit missing fact, not a guessed default. A native `linux/arm64` guest and an emulated `linux/amd64` container on Apple Silicon receive the same non-comparable timing classification. Valid development records receive an unscored `development-noncomparable` Gate_Decision; provenance defects add invalid reasons. The confirmation writer refuses to change `status` to `confirmed` when evidence carries the development profile. Tasks 24–26 bypass this path and require the scored `linux/amd64` lock plus an approved Hardware_Class observation.
+Classification is fail-closed. Unknown provider version, guest architecture, cgroup version, emulation mode, platform descriptor, input closure, or observed version is an explicit missing fact. Every development-profile result, whether native `linux/arm64` or emulated `linux/amd64`, is `development-noncomparable` and unscored. The confirmation writer refuses development-profile evidence. Tasks 24–26 use the separate scored path: independently built native `linux/arm64` locks plus an exact match to the approved Scored_Hardware_Identity_Manifest.
 
 ### Platform-aware image construction and proprietary inputs
 
-The image builder accepts `(profile, platform, image_role, tool)` and always passes an explicit `--platform`. Development `linux/arm64` and scored `linux/amd64` builds write different lock entries. After building or pulling, the builder reads the raw OCI descriptor through registry APIs, `skopeo inspect --raw`, or an equivalent source. For an index it hashes the raw index and selects exactly one descriptor matching the requested OS, architecture, and optional variant; for a single manifest it hashes that manifest. Podman's local image/config ID is recorded separately and cannot fill a missing descriptor field. Base-image identity uses the same selected-platform rule. `input_closure_hash` is the canonical hash of every verified build input identity, Containerfile, vendored dependency tree, build argument that affects bytes, and helper source revision.
+The image builder accepts `(profile, platform, image_role, tool)` and always passes an explicit `--platform`. Development and scored native `linux/arm64` builds write separate lock entries, and emulated `linux/amd64` may write only a development lock. After building or pulling, the builder reads the raw OCI descriptor through registry APIs, `skopeo inspect --raw`, or an equivalent source. For an index it hashes the raw index and selects exactly one `linux/arm64` descriptor; for a single manifest it hashes that manifest. Podman's local image/config ID is recorded separately and cannot fill a missing descriptor field. Base-image identity uses the same selected-platform rule. `input_closure_hash` is the canonical hash of every verified build input identity, Containerfile, vendored dependency tree, byte-affecting build argument, and helper source revision. Promotion to scored status requires an independent build, complete runtime closure, approved scored hardware manifest, and review; copying a development lock is not promotion.
 
-Proprietary SPARK distributions and Libadalang inputs enter through secret mounts or equivalent ephemeral file descriptors, never command arguments, environment values written to manifests, build layers, logs, or checked files. Each input has a predeclared SHA-256 verified before a build starts. Archive validation rejects absolute member paths, `..` traversal, symbolic and hard links, devices, FIFOs, sockets, unexpected members, duplicate normalized paths, and any runtime-closure file absent from or different from the declared closure. Extraction occurs into an empty staging directory with no credential copied into the build context. The built image is probed for the complete expected runtime closure and for unexpected Tool/Solver/parser executables or libraries before its lock can be written. Missing proprietary inputs produce a recorded external-prerequisite result for the affected Task 23 image case; they never create an image lock or successful Tool confirmation.
+Proprietary SPARK distributions and Libadalang inputs enter through secret mounts or equivalent ephemeral file descriptors, never command arguments, environment values written to manifests, build layers, logs, or checked files. Each input has a predeclared SHA-256 verified before a build starts. Archive validation rejects absolute member paths, `..` traversal, symbolic and hard links, devices, FIFOs, sockets, unexpected members, duplicate normalized paths, and any runtime-closure file absent from or different from the declared closure. Extraction occurs into an empty staging directory with no credential copied into the build context. The built image is probed for the complete expected runtime closure and for unexpected Tool/Solver/parser executables or libraries before its lock can be written. Missing proprietary SPARK/Libadalang, Verus, alternate-Solver, baseline, or R/lme4 inputs produce structured external-prerequisite results for the affected image closure; architecture promotion never fabricates an input, image lock, successful Tool run, or confirmation.
 
-### Offline runs and network isolation (Req 5.15–16, 1.14; Decision 233)
+### Offline runs and network isolation (Req 5.16–17, 1.14; Decision 233)
 
 ```
 before the FIRST process of ANY run (incl Reproduction_Runs):
    start the container with --network=none and verify isolation (no default route / no reachable address);
    if isolation cannot be established -> refuse the run, start no process, report "network could not be disabled"
-                                                                                   # Req 5.16
+                                                                                   # Req 5.17
 dependencies:
    Verus/Rust: `cargo vendor` output under corpus/.../vendor/<tool>/ + a .cargo/config.toml source replacement,
                built with --offline (and --frozen in CI) so Cargo reads only vendored crates;              # Req 1.14
@@ -1488,7 +1503,7 @@ The Harness treats "something went wrong" as data to record, not an exception to
 
 ### Refusals (preconditions fail before any Tool runs)
 
-When a run or invocation cannot start under the rules — missing/mismatched Container_Image digest (Req 5.6), host off the Hardware_Class or attribute mismatch (Req 5.9), missing Hardware_Class or run-level limit (Req 5.12, 8.5), network isolation could not be established (Req 5.16), uncommitted Corpus/config changes (Req 16.7), supplied Prover_Settings (Req 6.3), no declared Solver set/settings (Req 6.9, 7.10), or no single declared Study_Phase for the Participant or period (Req 8.17–18, 9.14) — the Runner refuses, executes no Tool/Solver/compiler, and appends a Refusal_Log entry with the request, time, and each reason (Req 8.14, 9.7). A refusal is not a run: no Run_Record, no Invocation_Record, no effort counted (Decision 88). This keeps the data set free of environment noise masquerading as results.
+When a run or invocation cannot start because a scored manifest or native ARM64 image is missing or mismatched, controller power/thermal/load policy fails, the guest is not native ARM64, VM exclusivity or cgroup/cpuset enforcement fails, network isolation cannot be established (Req 5.17), configuration is dirty, or another declared precondition fails, the Runner refuses before executing a scientific process and appends a Refusal_Log entry. A refusal is not a run and does not count as effort.
 
 ### Incompleteness markers (the run ran but some datum is missing)
 
@@ -1511,7 +1526,7 @@ The Gate records, never deletes: **invalid** (freeze/environment/settings violat
 
 ### Development-profile refusals and invalid evidence
 
-A request outside the development activity allowlist, without a Linux guest or remote Linux worker, without an exact platform lock, without network isolation, or with an unsupported OCI platform is refused before any process starts. A process that started but produced incomplete or contradictory controller/guest/platform provenance yields an immutable Run_Record marked environment-incomplete; the Gate records both the specific invalid reason and the mandatory `development-noncomparable` unscored reason. Missing proprietary image inputs are recorded as external prerequisites for the affected image-specific Task 23 case. They do not become successful runs, image locks, or confirmed adapter facts. The scored `linux/amd64` lock is never modified as recovery from a development build failure.
+A request outside the development activity allowlist, without a Linux guest or remote Linux worker, without an exact development platform lock, without network isolation, or with an unsupported OCI platform is refused before any process starts. A process that started but produced incomplete or contradictory provenance yields an immutable Run_Record marked environment-incomplete and the mandatory `development-noncomparable` reason. Missing image inputs are structured external prerequisites, not successful runs or confirmations. Development build failure never modifies the separate scored native `linux/arm64` lock or the approved hardware manifest.
 
 ### Runner crash recovery
 
@@ -1535,7 +1550,7 @@ The 35 properties above are each implemented by one Hypothesis test, minimum 100
 
 ### Integration tests against pinned Tool containers (small fixtures)
 
-A handful of tiny fixture Tasks (one trivially provable, one with a known unproved goal, one with a deliberate runtime-error/panic, one Track 7 with a stress test, one with each candidate Escape_Hatch, one with an unanalyzed subprogram/`verus!`-external item, one with an overloaded Ada subprogram) run through the real pinned GNATprove, Verus, and baseline images on a Hardware_Class host. These tests (1–3 examples each, not property tests, because they exercise external tools and configuration) validate every Tool Adapter item: explicit GNATprove/Verus invocation and effective settings; `gnatprove.out`/`.spark`/SARIF and `--output-json` parsing against golden output; the default-prover-set and parallel-prover behavior (C); the Why3-Z3 experiment (D); Verus function granularity and goal attribution (E); the data/flow category split (F); separate-process Verus Solver CPU and cgroup `cpu.stat`/eBPF per-Solver accounting (G, CPU-time algorithm); per-assertion availability (H); the parsers and qualified-name/overload handling (L); analysis-coverage reading (M); Verus query capture, splitting, and replay (N); SPARK per-prover query replay and the Alt-Ergo format/seed facts (O, P); exit-status probing (K); and the semantics-preservation compile+Test_Vector path and scope-aware renaming for Source_Mutations (Req 28). Their outputs populate the confirmations block that the WHERE-clause requirements read. Golden fixtures are re-captured whenever a Tool version is re-pinned.
+A handful of tiny fixture Tasks run through the real pinned GNATprove, Verus, baseline, and R/lme4 native `linux/arm64` images in the approved scored Podman VM. Before adapter assertions, integration tests validate the controller probes, guest probes, reviewed hardware-manifest hash, exact-match gate, AC-power/power-mode policy, thermal/load refusal, VM exclusivity, rootful or confirmed delegated cgroups, fixed cpusets, and guest cgroup CPU accounting. The adapter fixtures then validate invocation, output parsing, solver sets, query capture/replay, parser helpers, coverage, escape hatches, exit statuses, and Source_Mutation semantics. These are 1–3 examples each rather than property tests because they exercise external tools and the scored environment. Golden fixtures are re-captured whenever a Tool version, scored image lock, or approved hardware manifest changes.
 
 ### Development-profile Task 23 functional suite
 
@@ -1545,7 +1560,7 @@ Host-native Libadalang testing is optional. The required Libadalang suite runs i
 
 ### Confirmation experiments as a gate on configuration
 
-The Tool Adapter experiments run as a scripted suite against independently built scored `linux/amd64` images on the approved dedicated x86-64 Linux Hardware_Class; their results are committed into the Harness_Configuration confirmations block and reviewed by one reviewer per Tool_Community for the Escape_Hatch_List (Req 15.23). Development-profile artifacts may be reused only as fixture inputs or expected-data templates. The confirmation writer rejects evidence whose profile is development, whose platform-manifest digest is absent, or whose Hardware_Class evidence is absent. A Harness_Configuration version cannot enter the Approved_Configuration_Log while a required confirmation is missing or a required review is absent (Req 15.22–23).
+The Tool Adapter experiments run as a scripted suite against independently built, platform-locked scored native `linux/arm64` images inside the approved Podman/libkrun guest, after an exact match to the reviewed Scored_Hardware_Identity_Manifest. Their results populate the confirmations block and receive the required Tool_Community review. Development-profile artifacts may be fixture inputs or expected-data templates only. The confirmation writer rejects development-profile evidence, emulation, absent manifest digests, missing hardware-manifest evidence, incomplete image closures, failed AC/power/thermal/load checks, or unverified cgroup/cpuset control. Missing SPARK/Libadalang, Verus, Solver, baseline, or R/lme4 inputs remain structured external prerequisites and block only the affected confirmation; the ARM64 architecture does not fabricate those inputs.
 
 ### The pilot as an acceptance step
 
@@ -1557,18 +1572,18 @@ The study handles human-subject data under ethics approval and informed consent 
 
 - **The Results_Store service is the write boundary, not a file (DD5).** One process owns the database file and is the only writer; every component appends through an authenticated API over mutual TLS or signed per-component and per-person tokens. The service refuses any write that is not an append, a correction by a Data_Steward, or one of the specific appends a given component is authorized to make. The database engine (SQLite or PostgreSQL) sits behind the service and is never opened directly by any other component, so "append-only" and the hash chain are enforced in one place rather than by convention (Req 34).
 - **Chain-head anchoring.** The service periodically signs the current chain-head hash with a researcher-held key and publishes the signed checkpoint outside the store (a signed tag in the Corpus repository, and in the published archive). An attacker with direct storage access who rewrites and re-chains records to hide an edit moves the head; the next checkpoint comparison detects it, so integrity does not rest on access control alone (Req 34.6, Decision 206; Property 10).
-- **Least privilege for the Participant_Environment.** Participants work in a remote environment that can only call the Runner inside the pinned image (Req 9.2, Decision 67). Its token's sole Results_Store capability is an **append-only invocation/commit endpoint**; it cannot write any other record type, cannot read or write another Participant's Solution repository, and cannot reach the Artifact_Archive. Runs execute with `--network=none` (Req 5.15, Decision 233) so a compromised Solution cannot exfiltrate or reach the store. Work attempted outside the provided environment produces no Harness records and is recorded as a Protocol_Deviation when detected (Decision 96, 105).
+- **Least privilege for the Participant_Environment.** Participants can call only the Runner, which dispatches Tool processes into the scored native Linux ARM64 guest. The Participant token can append only invocation/commit records and cannot reach other repositories or the Artifact_Archive. Runs execute with `--network=none` (Req 5.16, Decision 233), so a compromised Solution cannot reach the store or external network.
 - **Pseudonymity by construction.** Every Run_Record, Invocation_Record, Manual_Record, Gate_Decision, Enrollment, and Protocol_Deviation refers to a Participant only by anonymized ID (Req 19.14). The identity→pseudonym mapping is kept entirely outside every Harness component (Req 19.15, Decision 9); the Harness has no table, file, or config that can re-identify a Participant. Reviewer IDs are likewise pseudonymous in the researcher-held Reviewer_Registry (Decision 18).
 - **Consent and ethics data outside the Harness.** Consent-form and training-materials versions are recorded as opaque version strings in the Participant_Record (Req 19.7); the documents and the ethics file live outside the Harness. The only free text the Harness stores about anything is the rationale of an Expressibility_Judgment, which concerns a Task, not a person (Req 19.9).
 - **Authenticated requesters for the Audit_Log and corrections.** Every rejected modify/delete attempt and every correction is logged with the authenticated name of the requesting person or component (Req 34.3, 34.8, Decision 204). Corrections are accepted only from a Data_Steward; others are rejected and logged (Req 34.4, 34.6, Decision 205). Manual re-evaluation records the authenticated researcher and a required reason (Req 26.17).
-- **Development controller is not an execution host.** The macOS process may plan, inspect Podman, and dispatch. Every executable that can affect functional evidence runs in the pinned Linux image through the provider. The guest probe reads Linux facts inside the Podman guest or remote worker. Provider output is strict, secret-free structured data, and missing facts fail closed.
+- **Controller/guest separation is enforced.** The macOS controller may plan, probe, inspect Podman, and dispatch, but every scientific and confirmation executable runs in the pinned native Linux ARM64 image. Controller probes use `system_profiler`, `sw_vers`, `pmset`, and thermal/load sources; guest probes use Linux `/proc`, `/sys`, machine-id, and cgroups. Probe output is strict, secret-free structured data, and missing facts fail closed.
 - **Proprietary build inputs remain secret and verified.** SPARK distributions and related proprietary archives are supplied through secret mounts or equivalent ephemeral descriptors after SHA-256 verification. Credentials and payload paths do not appear in command lines, checked manifests, image metadata, or logs. Archive inspection rejects traversal, absolute paths, links, devices, special files, duplicates, and unexpected runtime-closure content before extraction. Development and scored build locks contain hashes and observed versions only.
-- **Platform identity cannot be forged from local state.** Raw registry or OCI descriptors establish selected platform-manifest and optional index digests. The local image/config ID is diagnostic only. The image-lock loader rejects a missing manifest digest rather than substituting the local ID, and keeps development `linux/arm64`, emulated development `linux/amd64`, and scored `linux/amd64` identities separate.
+- **Platform and hardware identity cannot be forged from local state.** Raw OCI descriptors establish selected platform-manifest and optional index digests; local config IDs are diagnostic only. The scored lock requires native `linux/arm64` and remains separate from development and emulated locks. The reviewed Scored_Hardware_Identity_Manifest is canonical and content-hashed; the gate compares every controller, guest, allocation, cgroup, cpuset, power, thermal/load, platform, and image field. A mismatched manifest, active emulation, or macOS-native benchmark process invalidates the run.
 - **Publication hygiene.** The publication package holds Raw_Artifacts, record identifiers, hashes, and the signed chain-head checkpoints (Req 35.11); because records are already pseudonymous and carry no identity mapping, the public archive cannot re-identify Participants. Development-confirmation evidence is labelled non-comparable and packaged separately from benchmark results.
 
 ## Requirements Issues Found During Design
 
-These notes capture residual interpretations and the mismatches resolved by this design revision. Requirements 5, 8, 16, 23, 26, and 37 now explicitly define the development profile; the remaining items below do not block implementation.
+These notes capture residual interpretations after Decision 236 made the Apple Silicon controller plus native Linux ARM64 Podman guest the scored architecture. The former x86-only confirmation issue is resolved. The remaining items do not block implementation.
 
 1. **Condition recorded `not applicable` vs Requirement 39 criterion 2.** Requirement 8 criterion 2 and Decision 90 record the Condition as not applicable for Performance_Runs and Test_Vector executions, while Requirement 39 criterion 2 lists "the Condition" among the inputs the Reproducer takes from the Run_Record for *all* run kinds. This is consistent only if "not applicable" is itself the recorded value the Reproducer reads; the design treats `condition = n/a` as a first-class recorded value, so reproducing a Performance_Run reads it without contradiction. Flagged in case the requirements intend to scope criterion 2's Condition to Verification/Mutated runs explicitly.
 2. **Reduced query-archiving scope: the archiving re-run is a separate run from the scored commit run (Requirement 35 criterion 4 and Requirement 27 criteria 1–2).** Under the reduced scope the SMT-LIB-saving Verification_Run on the Reference_Solution_Version is a *separate* run from the commit's scored Verification_Run, so the two can differ if the environment drifted between them. The amended Requirement 27 now resolves the handling the earlier design flagged: criterion 2 runs mutations only when the candidate base run is Eligible and fully verified, and criterion 18 records "mutation not run" with a reason otherwise. The residual note is only that, under the reduced scope, the base run used for stability is the archiving re-run rather than the scored commit run; the design requires both to be on the same approved commits, and this is now consistent with the requirements.
@@ -1578,6 +1593,6 @@ These notes capture residual interpretations and the mismatches resolved by this
 
 6. **Package elaboration as an implicit call-graph node (Requirement 11 criteria 22 and 24).** Requirement 11 criterion 22 asks for a call graph with "one node for each subprogram (SPARK) or function (Verus)". GNATprove reports some checks outside any subprogram, in package elaboration code, library-level object initialization, and library-level declarations, and attributes them to the package. Read literally, criterion 24 would then record the Entry_Point metric as not available for most SPARK Solutions, because such a goal "is not a node of the call graph". The design interprets each package's elaboration as an implicit subprogram node, named `P'Elab_Spec` and `P'Elab_Body` after GNAT's elaboration procedures, with edges to whatever the elaboration calls (Entry_Point algorithm). No Entry_Point reaches a library-level elaboration node, so those goals do not affect Entry_Point results; they still count in the Proof_Goal counts and the Task_Outcome. Verus gets an implicit module-level node only if experiment E finds an obligation outside every function. Confirm that this interpretation is intended, or amend criterion 22 to name these nodes.
 7. **`config/images.toml` ownership and digest semantics.** The earlier design said the Harness_Configuration held image digests while Task 16 wrote `config/images.toml`, but did not state whether that file was loaded or distinguish a platform manifest from Podman's config image ID. This revision resolves the mismatch: `config/harness.toml` references and hashes the active validated image-lock file; raw OCI descriptors establish manifest identity; local image IDs are non-execution diagnostics; development and scored platforms have separate locks; and alternate-Solver images are per Tool.
-8. **Local development versus benchmark confirmation.** The earlier design made Task 23 depend on the final x86-64 Hardware_Class and therefore prevented fixture and harness work on the available macOS/ARM64 machine. Decision 235 resolves the workflow gap without changing the protocol: Task 23 may produce retained, unscored development evidence in a Podman Linux guest, while Tasks 24–26 and every benchmark phase still require independent `linux/amd64` builds and the approved dedicated Hardware_Class. The sibling repository paths informed the provider/platform/comparability interfaces, but that repository's blocked real-tool phase is not evidence.
+8. **Scored VM identity and controlled VM reconfiguration.** Decision 236 resolves the former x86-only final-confirmation restriction. The scored identity is now the reviewed content hash of the controller-plus-guest manifest, not merely a Mac serial, Podman machine name, or image digest. Task 24 may adjust the local Podman VM CPU, RAM, rootful/delegated-cgroup mode, and cpuset before approval, but the change must be reversible and preserve existing images where possible. Any later change to a scored manifest field creates a new Hardware_Class version and triggers the re-run and supersession rules. External SPARK/Libadalang, Verus, Solver, baseline, and R/lme4 closures remain prerequisites; promoting the architecture does not promote incomplete development images.
 
 No contradictions were found that block the design; each item above is resolved by a stated design choice and is listed so the requirements authors can confirm the intent.
