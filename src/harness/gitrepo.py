@@ -75,6 +75,47 @@ class GitRepository:
         assert isinstance(result.stdout, str)
         return tuple(line for line in result.stdout.splitlines() if line)
 
+    def list_tags(self, pattern: str = "*") -> tuple[str, ...]:
+        """List tag names matching a non-option Git pattern."""
+        if not pattern or pattern.startswith("-"):
+            raise ValueError("tag pattern must be non-empty and must not be an option")
+        result = self._run("tag", "--list", pattern, text=True)
+        assert isinstance(result.stdout, str)
+        return tuple(line for line in result.stdout.splitlines() if line)
+
+    def tag_message(self, tag: str) -> str:
+        """Read the annotation body of an annotated tag."""
+        if not tag or tag.startswith("-"):
+            raise ValueError("tag must be a non-option name")
+        result = self._run(
+            "for-each-ref",
+            "--format=%(contents:subject)%0a%(contents:body)",
+            f"refs/tags/{tag}",
+            text=True,
+        )
+        assert isinstance(result.stdout, str)
+        message = result.stdout.strip()
+        if not message:
+            raise GitError(f"annotated tag {tag!r} has no acceptance manifest")
+        return message
+
+    def resolve(self, revision: str) -> str:
+        """Resolve a revision to its peeled commit identifier."""
+        result = self._run("rev-parse", f"{revision}^{{commit}}", text=True)
+        assert isinstance(result.stdout, str)
+        return result.stdout.strip()
+
+    def is_ancestor(self, ancestor: str, descendant: str) -> bool:
+        """Return whether *ancestor* is reachable from *descendant*."""
+        result = subprocess.run(
+            ["git", "-C", str(self.root), "merge-base", "--is-ancestor", ancestor, descendant],
+            check=False,
+            capture_output=True,
+        )
+        if result.returncode not in {0, 1}:
+            raise GitError(result.stderr.decode(errors="replace").strip())
+        return result.returncode == 0
+
     def create_signed_tag(self, tag: str, commit: str, message: str) -> None:
         """Create a GPG-signed annotated tag."""
         if not tag or tag.startswith("-"):

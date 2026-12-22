@@ -116,4 +116,53 @@ class ChangeRequestDefinition:
     reference_repaired_versions: dict[str, str]
 
 
+@dataclass(frozen=True, slots=True)
+class RecordedSpecElement:
+    qualified_name: str
+    kind: str
+    element_hash: str
+    file: str
+    first_line: int
+    last_line: int
+
+
+@dataclass(frozen=True, slots=True)
+class AcceptedTaskVersion:
+    task_id: str
+    version: int
+    version_id: str
+    repository_commit: str
+    definition: TaskDefinition
+    neutral_spec_hash: str
+    translation_hashes: dict[str, str]
+    specification_elements: dict[str, tuple[RecordedSpecElement, ...]]
+    kloc: dict[str, str]
+    needs_new_equivalence_sign_off: bool
+    manifest: dict[str, Any]
+
+    def neutral_specification_part(self) -> tuple[str, ...]:
+        return self.definition.neutral_specification
+
+    def translation_part(self, tool: str) -> tuple[str, ...] | None:
+        return self.definition.translations.get(tool)
+
+
+@dataclass(frozen=True, slots=True)
+class Corpus:
+    versions: dict[str, tuple[AcceptedTaskVersion, ...]]
+
+    @property
+    def current(self) -> dict[str, AcceptedTaskVersion]:
+        return {task_id: versions[-1] for task_id, versions in self.versions.items() if versions}
+
+    def task(self, task_id: str, version: int | None = None) -> AcceptedTaskVersion:
+        candidates = self.versions[task_id]
+        if version is None:
+            return candidates[-1]
+        for candidate in candidates:
+            if candidate.version == version:
+                return candidate
+        raise KeyError((task_id, version))
+
+
 TomlTable = dict[str, Any]

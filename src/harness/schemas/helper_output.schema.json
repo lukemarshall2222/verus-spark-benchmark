@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verus-spark-benchmark.invalid/schemas/helper-output.json",
+  "title": "Parser helper output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["parser", "parser_version", "elements"],
+  "properties": {
+    "parser": {"type": "string", "minLength": 1},
+    "parser_version": {"type": "string", "minLength": 1},
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["qualified_name", "kind", "tokens", "span"],
+        "properties": {
+          "qualified_name": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["signature", "contract", "spec_function", "predicate", "type_invariant"]},
+          "tokens": {"type": "array", "items": {"type": "string"}},
+          "span": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["file", "first_line", "last_line"],
+            "properties": {
+              "file": {"type": "string", "minLength": 1},
+              "first_line": {"type": "integer", "minimum": 1},
+              "last_line": {"type": "integer", "minimum": 1}
+            }
+          }
+        }
+      }
+    }
+  }
+}
