@@ -1,0 +1,5 @@
+{
+  "checks": [
+    {"status": "invalid", "file": "src/q.adb", "line": 9, "subprogram": "Q.G", "kind": "assertion", "prover": "z3", "steps": 99, "time_ms": 4}
+  ]
+}

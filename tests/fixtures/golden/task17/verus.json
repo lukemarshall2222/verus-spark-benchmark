@@ -1,0 +1,22 @@
+{
+  "verification-results": {"verified": 2, "errors": 1, "success": false},
+  "func-details": {
+    "crate::bad": {
+      "verified": 0,
+      "errors": 1,
+      "times-ms": {"smt": 11},
+      "obligations": [
+        {"status": "error", "file": "src/main.rs", "line": 22, "check_kind": "assertion", "time_ms": 7}
+      ]
+    },
+    "crate::good": {
+      "verified": 2,
+      "errors": 0,
+      "times-ms": {"smt": 5},
+      "obligations": [
+        {"status": "verified", "file": "src/main.rs", "line": 8, "check_kind": "overflow", "time_ms": 5}
+      ]
+    }
+  },
+  "times-ms": {"total": 30}
+}

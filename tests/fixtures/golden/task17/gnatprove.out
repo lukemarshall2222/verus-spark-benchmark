@@ -1,0 +1,8 @@
+GNATprove synthetic golden output (schema pending confirmation A)
+Command line: gnatprove -P p.gpr --report=statistics --output-header
+| Run-time Checks | 1 |
+| Flow Dependencies | 1 |
+| Initialization | 1 |
+| Functional Contracts | 1 |
+unit P: complete
+analyzed subprogram P.F

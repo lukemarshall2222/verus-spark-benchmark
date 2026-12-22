@@ -1,0 +1,33 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "results": [
+        {
+          "ruleId": "range_check",
+          "level": "valid",
+          "locations": [{"physicalLocation": {"artifactLocation": {"uri": "src/p.adb"}, "region": {"startLine": 12}}}],
+          "properties": {"status": "valid", "enclosing_unit": "P.F", "prover": "z3", "steps": 120, "time_ms": 7}
+        },
+        {
+          "ruleId": "flow_dependency",
+          "level": "valid",
+          "locations": [{"physicalLocation": {"artifactLocation": {"uri": "src/p.adb"}, "region": {"startLine": 8}}}],
+          "properties": {"status": "valid", "enclosing_unit": "P.F", "steps": 0, "time_ms": 0}
+        },
+        {
+          "ruleId": "initialization",
+          "level": "valid",
+          "locations": [{"physicalLocation": {"artifactLocation": {"uri": "src/p.ads"}, "region": {"startLine": 3}}}],
+          "properties": {"status": "valid", "enclosing_unit": "P", "prover": "cvc5", "steps": 42, "time_ms": 2}
+        },
+        {
+          "ruleId": "postcondition",
+          "level": "future-status",
+          "locations": [{"physicalLocation": {"artifactLocation": {"uri": "src/p.adb"}, "region": {"startLine": 20}}}],
+          "properties": {"status": "future-status", "enclosing_unit": "P.F", "prover": "altergo", "steps": 80, "time_ms": 5}
+        }
+      ]
+    }
+  ]
+}
