@@ -9,3 +9,4 @@ build/
 target/
 *.egg-info/
 .coverage
+.kiro/specs/*/requirements.md.bak-*
