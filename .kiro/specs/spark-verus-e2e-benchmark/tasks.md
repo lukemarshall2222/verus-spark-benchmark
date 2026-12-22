@@ -9,7 +9,7 @@ The plan builds bottom-up so that each step uses pieces that are already tested:
 1. Scaffolding, Git helpers, and the schemas for Task definitions and the Harness_Configuration.
 2. Pure core logic: canonical encoding; record schemas and the Results_Store service; the Artifact_Archive; the Corpus loader and validator; the Metric_Collector algorithms; Manual_Records and enrollment; the Protocol_Gate.
 3. Tool side: parser-helper code and Containerfile/pinning-script definitions; Tool output parsers, `collect_metrics`, and re-derivation; Tool adapters; the Runner with containers and network isolation; CPU time accounting.
-4. Integration fixtures, actual OCI image builds and digest pinning, native Libadalang/container parser execution, and the confirmation experiments (Tool Adapters items A–P plus the GNATprove and Verus invocation items) against the pinned images.
+4. Development-profile integration fixtures, platform-aware native `linux/arm64` image locks, parser execution inside pinned Linux images, and functional confirmation-harness checks; then final Tool Adapter confirmation experiments against independently built `linux/amd64` images on the approved Hardware_Class.
 5. The Scheduler, mutation engine, Change-Request applier, performance harness, Reproducer, Report_Generator (with the R/lme4 bridge), exports, and the Participant_Environment proxy.
 6. Wiring in a composition root and event layer, then a scripted mini-pilot over the fixture Tasks.
 
@@ -641,27 +641,40 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - Experiment-specific fixtures: a two-unit SPARK project with an ownership error in one unit (M), data and flow contracts (F), Verus overflow, bounds, and unwrap obligations (H), Verus module-level items such as exec `const`/`static` initializers, trait impls, type invariants, and `broadcast` groups (E), and a Tool-error case for each Tool (K)
     - _Requirements: 1.5, 1.6, 10.13, 15.7, 15.19, 15.20, 15.21_
 
-  - [ ] 23.2 Implement the confirmation harness
-    - `src/harness/confirm/runner.py`: `run_experiment(item)` refuses on a host outside the Hardware_Class or when an image digest is missing, runs the experiment's fixtures through the Runner and adapters, archives evidence, and writes `config/confirmations/<item>.toml` with `status = "confirmed"`, Tool version, image digest, evidence hashes, and values; `python -m harness.confirm <item>|all`; golden outputs written under `tests/fixtures/golden/<item>/`
-    - _Requirements: 7.6, 11.21, 12.5, 13.6, 15.21, 18.12, 27.7, 27.8_
+  - [ ] 23.2 Implement the development-profile controller, Linux worker boundary, platform locks, and restricted confirmation harness
+    - Add project-local modules `src/harness/development/provider.py`, `platforms.py`, `comparability.py`, and `guest_probe.py`, following the interface patterns of sibling `src/scbench/worker/provider.py`, `platforms.py`, and `comparability.py` without importing sibling code. Support a macOS controller with a Podman Linux guest and a remote Linux worker; run guest probes inside Linux, not against macOS `/proc` or `/sys`.
+    - Make `config/images.toml` active validated configuration referenced with a SHA-256 from `config/harness.toml`. Load locks by `(Execution_Profile, Tool, image role, OCI platform)`; keep development `linux/arm64` and scored `linux/amd64` locks separate; define alternate-Solver locks per Tool. Record selected platform-manifest digest, optional index digest, local image ID as a non-execution identifier, base-image platform-manifest digest, input-closure hash, observed versions, and platform. Reject fallback from an absent manifest digest to a local config image ID.
+    - Extend `src/harness/confirm/runner.py` and the necessary Runner/config/image-lock paths so `run_experiment(item, profile)` permits only fixture acceptance, parser suites, image construction/probes, confirmation-harness development, and functional integration checks under the Development_Confirmation_Profile. Refuse participant, scored, mutation, performance, maintenance, and benchmark-reproduction activity. Archive evidence and golden output, but keep confirmation status `unconfirmed`.
+    - Record controller OS/architecture, provider/version, guest kernel/OS/architecture, virtualization and emulation mode, CPU/RAM allocation, cgroup version, OCI platform identity, versions, and `development-noncomparable`; fail closed on missing or contradictory facts.
+    - _Requirements: 5.17, 5.18, 5.19, 5.20, 5.21, 5.22, 5.23, 8.19, 8.20, 16.11, 16.12, 16.13, 16.14, 23.12, 23.13, 23.14, 23.15_
 
-  - [ ] 23.3 Write integration tests for fixture acceptance and basic runs
-    - Markers `container`, `hardware_class`: every fixture Task passes Corpus acceptance with the real parser helpers and formatters; the trivially provable and known-unproved fixtures produce fully verified and partially verified Run_Records in both Tools with the expected goal counts
-    - Include complete-semantics freeze regressions in both Tool containers: Verus `{ 1 }` versus `{ 2 }` and equivalent SPARK expression-function, predicate, contract, and type-invariant changes must change the applicable hashes, while comment and whitespace changes must not
-    - _Requirements: 1.16, 1.17, 1.26, 11.16, 11.18, 21.2_
+  - [ ] 23.3 Write development-profile integration tests for fixture acceptance and basic functional runs
+    - Under the Development_Confirmation_Profile, run every fixture Task through Corpus acceptance with the real parser helpers and formatters in pinned Linux images. On macOS, dispatch through the Podman Linux guest; a remote Linux worker uses the same provider interface. The trivially provable and known-unproved fixtures produce the expected functional outcomes and goal counts.
+    - Include complete-semantics freeze regressions in both Tool images: Verus `{ 1 }` versus `{ 2 }` and equivalent SPARK expression-function, predicate, contract, and type-invariant changes must change the applicable hashes, while comment and whitespace changes must not.
+    - Assert every resulting Run_Record carries complete development provenance, `development-noncomparable`, an unscored `development-noncomparable` Gate_Decision, and not-Eligible status. Assert retained timing never enters a Track_Report, Headline_Results, statistical test, or pilot report and appears only in the development-confirmation report or appendix.
+    - _Requirements: 1.16, 1.17, 1.26, 11.16, 11.18, 21.2, 23.12, 23.13, 26.21, 37.30, 37.31, 37.32_
 
-  - [ ] 23.4 Build and pin the OCI images from the Task 16 definitions
-    - Run `scripts/pin_images.py` against the Containerfiles written in Task 16.3; build the SPARK, Verus, alternate-Solver, baseline, and R images; inspect each OCI digest; write only verified `name@sha256:` references into `config/images.toml`; archive build and version evidence for the confirmation harness
-    - This sub-task is environment-gated. Missing registries, Tool distributions, Podman support, or other external image resources block Task 23 and all later confirmations, but do not make Task 16 incomplete.
-    - _Requirements: 5.1, 5.2, 5.3, 5.4_
+  - [ ] 23.4 Build and lock native `linux/arm64` development images
+    - Extend `scripts/pin_images.py` with explicit `profile` and `--platform` selection. Build the SPARK, Verus, per-Tool alternate-Solver, baseline, and R images for native development `linux/arm64` inside the Podman Linux guest or a remote Linux ARM64 worker. Do not create, replace, or approve scored `linux/amd64` locks.
+    - Obtain image identity from raw registry/OCI descriptors with `skopeo inspect --raw` or an equivalent API. Record the selected platform-manifest digest and optional index digest separately from the local image ID, plus the base-image platform-manifest digest, input-closure hash, observed Tool/compiler/parser/Solver versions, and OCI platform. Round-trip the validated lock through the active `config/images.toml` reference.
+    - Supply proprietary SPARK and Libadalang inputs through secret mounts or equivalent ephemeral descriptors after SHA-256 verification. Keep credentials outside commands and manifests. Reject archives with traversal, absolute paths, links, devices or special files, duplicate normalized paths, undeclared members, missing closure files, or an unexpected runtime closure before building or locking the image.
+    - Missing registries or proprietary inputs may block only the affected image-specific case with a recorded external-prerequisite result. Such a result is not a successful image build, Tool run, or Tool Adapter confirmation; platform/provider/lock tests that do not require the missing input remain required.
+    - _Requirements: 5.17, 5.19, 5.21, 5.22, 8.19, 16.11, 16.13, 16.14_
 
-  - [ ] 23.5 Run native Libadalang and container parser suites
-    - With the images from 23.4, run the `libadalang`, `verus_helper`, and `container` parser tests, including Properties 6 and 7, helper-output schema validation, full-body/expression/contract extraction, the `{ 1 }` versus `{ 2 }` regression, and rejection of `incomplete_semantics`
-    - Record actual native versions and evidence as test artifacts without marking any Tool Adapter confirmation as confirmed; Tasks 24–26 remain the only confirmation experiments. Unavailable native or container resources block Task 23, not Task 16.
-    - _Requirements: 1.16, 1.26, 21.2, 21.16_
+  - [ ] 23.5 Run Libadalang and `verus_syn` parser suites inside pinned Linux images
+    - With the available development images from 23.4, run the `libadalang`, `verus_helper`, and container parser tests inside the pinned SPARK and Verus Linux images, including Properties 6 and 7, helper-output schema validation, full-body/expression/contract extraction, the `{ 1 }` versus `{ 2 }` regression, and rejection of `incomplete_semantics`.
+    - Host-native macOS Libadalang tests are optional developer conveniences and cannot satisfy this sub-task. Record actual guest, image, parser, and Tool versions and evidence as development-profile artifacts without changing any Tool Adapter confirmation status; Tasks 24–26 remain the only confirmation experiments.
+    - Where a proprietary image input is unavailable, record the exact external prerequisite for that image-specific parser case and leave the case blocked; do not report the case as passed or confirmed.
+    - _Requirements: 1.16, 1.26, 5.19, 8.19, 16.11, 16.14, 21.2, 21.16_
+
+  - [ ] 23.6 Validate development-profile provenance, timing exclusion, image locks, and failure behavior
+    - Add unit and integration tests for controller/guest/provider/resource/cgroup/platform provenance; native ARM64 and emulated amd64 classification; mandatory unscored and not-Eligible gate behavior; development-report-only selection; and exclusion from every benchmark statistic.
+    - Round-trip development and scored lock entries without field aliasing. Verify separate per-Tool alternate-Solver locks; raw-descriptor platform selection; optional index digest handling; local image ID separation; base digest and input-closure retention; profile/platform mismatch rejection; and that a development build cannot replace a scored `linux/amd64` lock.
+    - Test failures for a macOS-local scientific process, prohibited run kind, unsupported platform, missing guest fact, malformed descriptor, absent platform manifest, attempted config-ID fallback, missing or hash-mismatched secret input, unsafe archive member, and unexpected runtime closure. External-prerequisite results remain blocked and cannot set confirmation status to `confirmed`.
+    - _Requirements: 5.20, 5.21, 5.23, 5.24, 8.19, 8.20, 16.12, 16.13, 16.14, 16.15, 23.12, 23.13, 23.14, 23.15, 26.21, 37.30, 37.31, 37.32_
 
 - [ ] 24. Run the confirmation experiments for the GNATprove adapter
-  - All sub-tasks need the pinned SPARK images and a Hardware_Class host (markers `container`, `hardware_class`) and write their results to `config/confirmations/<item>.toml`.
+  - All sub-tasks require an independently built and locked SPARK `linux/amd64` image selected by platform-manifest digest and the approved dedicated x86-64 Linux Hardware_Class host (markers `container`, `hardware_class`). Development-profile artifacts from Task 23 may be fixture inputs only and cannot set a confirmation to `confirmed`; accepted results write `config/confirmations/<item>.toml`.
   - [ ] 24.1 Confirm the GNATprove invocation
     - `src/harness/confirm/exp_gnatprove_invocation.py`: run a fixture with the explicit switch set, record the effective settings from `--report=provers` and the `--output-header` command line, and record whether `--checks-as-errors=on` changes the exit status on the unproved fixture
     - _Requirements: 1.11, 6.4, 6.7, 6.8_
@@ -691,7 +704,7 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - _Requirements: 27.6, 27.7, 29.16_
 
 - [ ] 25. Run the confirmation experiments for the Verus adapter
-  - All sub-tasks need the pinned Verus images and a Hardware_Class host (markers `container`, `hardware_class`) and write their results to `config/confirmations/<item>.toml`.
+  - All sub-tasks require an independently built and locked Verus `linux/amd64` image selected by platform-manifest digest and the approved dedicated x86-64 Linux Hardware_Class host (markers `container`, `hardware_class`). Development-profile artifacts from Task 23 may be fixture inputs only and cannot set a confirmation to `confirmed`; accepted results write `config/confirmations/<item>.toml`.
   - [ ] 25.1 Confirm the Verus invocation
     - `src/harness/confirm/exp_verus_invocation.py`: record the effective settings, the rlimit scaling constant, and the `--output-json` schema from a fixture, and whether `--num-threads 1` is needed for reproducible per-Solver timing
     - _Requirements: 6.4, 6.7_
@@ -713,7 +726,7 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - _Requirements: 27.4, 27.5, 35.3_
 
 - [ ] 26. Run the cross-Tool confirmation experiments
-  - All sub-tasks need the pinned images and a Hardware_Class host (markers `container`, `hardware_class`) and write their results to `config/confirmations/<item>.toml`.
+  - All sub-tasks require independently built and locked SPARK and Verus `linux/amd64` images selected by platform-manifest digest and the approved dedicated x86-64 Linux Hardware_Class host (markers `container`, `hardware_class`). Development-profile artifacts from Task 23 may be fixture inputs only and cannot set a confirmation to `confirmed`; accepted results write `config/confirmations/<item>.toml`.
   - [ ] 26.1 Confirm item I: formatter determinism, with the Corpus_Freeze check
     - `src/harness/corpus/freeze_check.py::formatter_freeze_check(corpus, formatters)`: assert `format(format(x)) == format(x)` and byte-identical repeat output for every fixture and every accepted Translation using `--check`/`--pipe`; any failing file blocks Corpus_Freeze and is reported; `src/harness/confirm/exp_i.py` records the pinned formatter choice
     - _Requirements: 14.5_
@@ -738,8 +751,8 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - `src/harness/confirm/exp_p.py`: for each Solver in the SPARK Primary set and for Verus's Z3, record the query format and whether it accepts a seed, using the results of 24.7 and 25.5
     - _Requirements: 27.7, 27.8, 27.13, 29.16_
 
-- [ ] 27. Checkpoint - Ensure all tests pass, including the container and Hardware_Class suites
-  - Ensure all tests pass, ask the user if questions arise. This checkpoint requires Task 23 to have built and pinned the OCI images and run the native parser suites, then Tasks 24–26 to have completed on a Hardware_Class host; afterwards every required confirmations file should have `status = "confirmed"` so the configuration can be approved (6.6).
+- [ ] 27. Checkpoint - Ensure all tests pass, including the final `linux/amd64` and Hardware_Class suites
+  - Ensure all tests pass, ask the user if questions arise. Task 23 must have completed the Development_Confirmation_Profile fixture, parser, image-lock, provenance, and failure suites; Task 23 evidence remains unscored and unconfirmed. Separately, Tasks 24–26 must have completed with independently built final `linux/amd64` image locks and the approved dedicated x86-64 Linux Hardware_Class. Only those final results may set every required confirmations file to `status = "confirmed"` for configuration approval (6.6).
 
 - [ ] 28. Implement the Scheduler
   - [ ] 28.1 Implement jobs, priorities, and the live queue
@@ -981,7 +994,7 @@ Out of scope for this coding plan: real human participants, recruitment, consent
 ## Notes
 
 - All tasks and sub-tasks are required, including every unit test, property test, and integration test; none may be skipped.
-- The confirmation experiments (tasks 24–26) and the mini-pilot (task 39) must run: their results populate the confirmations block, and the Approved_Configuration_Log refuses a configuration with a required confirmation missing (6.6). Task 16 writes parser code, Containerfiles, and the pinning script without requiring unavailable external images. Task 23 builds and pins those images and runs the native/container parser suites; unavailable external resources block Task 23 and all later confirmation work, not Task 16. Tasks 24–26 and 39 then use the images pinned by Task 23 and require a Hardware_Class host.
+- The confirmation experiments (Tasks 24–26) and the mini-pilot (Task 39) must run: their results populate the confirmations block, and the Approved_Configuration_Log refuses a configuration with a required confirmation missing (6.6). Task 16 writes parser code, Containerfiles, and the initial pinning script. Task 23 adds and exercises the Development_Confirmation_Profile locally with separate native `linux/arm64` locks; its records are retained but unscored, not Eligible, timing-noncomparable, and unable to confirm an adapter. Missing proprietary inputs block only the affected Task 23 image-specific cases and must be recorded as external prerequisites, never passes. Tasks 24–26 require independent final `linux/amd64` locks and the approved dedicated x86-64 Linux Hardware_Class; Task 39 uses only those final confirmed images.
 - Each of Correctness Properties 1–35 has exactly one property-test sub-task, placed next to the code it checks; each runs at least 100 Hypothesis examples.
 - Formatter idempotence is a Corpus_Freeze check (26.1), not a property test.
 - Each task references specific requirement criteria for traceability; checkpoints sit after the storage layer (5), the Metric_Collector (12), the Protocol_Gate (15), the Runner (22), the confirmations (27), the derived-run components (32), the reporting layer (37), and at the end (40).
@@ -1003,13 +1016,13 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     { "id": 9, "tasks": ["4.2", "4.3", "6.4", "10.3", "10.4", "10.5", "13.2", "13.3", "13.6", "14.2", "14.4", "14.5", "14.6", "17.3", "19.5"] },
     { "id": 10, "tasks": ["4.4", "6.5", "13.7", "13.8", "14.8", "17.4", "18.1"] },
     { "id": 11, "tasks": ["6.7", "6.8", "14.3", "17.5", "18.2", "18.3", "18.4", "18.5", "23.1"] },
-    { "id": 12, "tasks": ["14.7", "16.5", "18.6", "21.3", "23.4"] },
+    { "id": 12, "tasks": ["14.7", "16.5", "18.6", "21.3"] },
     { "id": 13, "tasks": ["14.9", "18.7", "18.8", "21.1"] },
     { "id": 14, "tasks": ["14.10", "21.2", "21.4", "21.5", "23.2", "28.1"] },
-    { "id": 15, "tasks": ["14.11", "14.12", "14.13", "14.14", "14.15", "14.16", "21.6", "23.5", "28.3", "30.1", "31.4", "34.1", "35.1", "36.1"] },
+    { "id": 15, "tasks": ["14.11", "14.12", "14.13", "14.14", "14.15", "14.16", "21.6", "23.4", "28.3", "30.1", "31.4", "34.1", "35.1", "36.1"] },
     { "id": 16, "tasks": ["22"] },
-    { "id": 17, "tasks": ["23.3", "28.4", "30.2", "31.5", "31.6", "34.4", "34.6", "35.2", "35.3", "36.2"] },
-    { "id": 18, "tasks": ["32"] },
+    { "id": 17, "tasks": ["23.3", "23.5", "28.4", "30.2", "31.5", "31.6", "34.4", "34.6", "35.2", "35.3", "36.2"] },
+    { "id": 18, "tasks": ["23.6", "32"] },
     { "id": 19, "tasks": ["24.1", "25.1", "26.1", "26.2", "26.3", "26.4", "30.3", "34.5", "35.4", "35.5", "35.6", "36.3"] },
     { "id": 20, "tasks": ["24.2", "24.3", "24.4", "24.5", "25.2", "25.3", "25.5", "34.7", "34.8"] },
     { "id": 21, "tasks": ["24.6", "24.7", "25.4", "26.5", "29.4"] },
