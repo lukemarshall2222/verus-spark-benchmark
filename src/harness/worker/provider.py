@@ -136,13 +136,22 @@ class ScoredWorkerProvider:
     ) -> ProviderCommandOutput:
         return self._runner((*self._command, *arguments), stdin)
 
+    def _invoke_scored(
+        self, arguments: Sequence[str], stdin: bytes | None = None
+    ) -> ProviderCommandOutput:
+        """Invoke the machine's root connection without changing its default."""
+
+        return self._runner(
+            (*self._command, "--connection", f"{self.machine_name}-root", *arguments), stdin
+        )
+
     def inspect_controller(self) -> ControllerObservation:
         return self._controller_probe.probe()
 
     def inspect_vm(self) -> VMInspection:
         value = _mapping(
             _json(
-                self._invoke(("machine", "inspect", self.machine_name, "--format", "json")),
+                self._invoke(("machine", "inspect", self.machine_name)),
                 "Podman machine inspect",
             ),
             "Podman machine inspect",
@@ -155,7 +164,12 @@ class ScoredWorkerProvider:
         vm_id = str(value.get("ID") or value.get("id") or value.get("Name") or "")
         rootful = value.get("Rootful") if "Rootful" in value else value.get("rootful")
         provider = str(value.get("VMType") or value.get("vmType") or "libkrun")
-        version = str(value.get("Version") or value.get("version") or provider)
+        version_value = value.get("Version") or value.get("version")
+        version = str(version_value) if version_value else ""
+        if not version or version == provider:
+            package = self._runner(("brew", "list", "--versions", provider))
+            if package.returncode == 0 and package.stdout.strip():
+                version = package.stdout.decode("utf-8", errors="replace").strip()
         if (
             not vm_id
             or isinstance(cpus, bool)
@@ -246,6 +260,67 @@ class ScoredWorkerProvider:
             raise ScoredProviderError("scored Podman machine is not running")
         return f"podman-machine:{inspection.vm_id}"
 
+    def configure_measurement_exclusivity(self) -> None:
+        """Create the root-owned scored-job reservation directory."""
+
+        result = self.run_guest(
+            (
+                "sudo",
+                "install",
+                "-d",
+                "-m",
+                "0700",
+                "-o",
+                "root",
+                "-g",
+                "root",
+                "/run/harness-measurements",
+            )
+        )
+        if result.returncode != 0:
+            raise ScoredProviderError(
+                "could not configure measurement-job exclusivity: "
+                + (result.stderr.strip() or "unknown error")
+            )
+
+    @staticmethod
+    def _validate_job_id(job_id: str) -> None:
+        if (
+            not job_id
+            or job_id.startswith("-")
+            or any(char.isspace() for char in job_id)
+            or "/" in job_id
+        ):
+            raise ValueError("measurement job identifier must be a non-option path token")
+
+    def reserve_measurement_job(self, job_id: str) -> None:
+        """Atomically reserve the guest for exactly one measurement job."""
+
+        self._validate_job_id(job_id)
+        active = "/run/harness-measurements/active"
+        result = self.run_guest(("sudo", "mkdir", active))
+        if result.returncode != 0:
+            raise ScoredProviderError("another measurement job already reserves the guest")
+        marker = f"{active}/{job_id}"
+        marked = self.run_guest(("sudo", "touch", marker))
+        if marked.returncode != 0:
+            self.run_guest(("sudo", "rmdir", active))
+            raise ScoredProviderError("could not record measurement reservation owner")
+
+    def release_measurement_job(self, job_id: str) -> None:
+        """Release only the reservation owned by *job_id*."""
+
+        self._validate_job_id(job_id)
+        active = "/run/harness-measurements/active"
+        marker = f"{active}/{job_id}"
+        owned = self.run_guest(("sudo", "test", "-f", marker))
+        if owned.returncode != 0:
+            raise ScoredProviderError("measurement reservation is absent or owned by another job")
+        removed = self.run_guest(("sudo", "rm", marker))
+        released = self.run_guest(("sudo", "rmdir", active))
+        if removed.returncode != 0 or released.returncode != 0:
+            raise ScoredProviderError("could not release measurement reservation")
+
     def run_guest(self, argv: Sequence[str]) -> GuestCommandOutput:
         if not argv:
             raise ValueError("guest probe command must not be empty")
@@ -256,9 +331,12 @@ class ScoredWorkerProvider:
             result.stderr.decode("utf-8", errors="replace"),
         )
 
+    def guest_podman_info(self) -> GuestCommandOutput:
+        return self.run_guest(("sudo", "podman", "info", "--format", "json"))
+
     def podman_versions(self) -> tuple[str, str]:
         value = _mapping(
-            _json(self._invoke(("version", "--format", "json")), "Podman version"),
+            _json(self._invoke_scored(("version", "--format", "json")), "Podman version"),
             "Podman version",
         )
         client = value.get("Client")
@@ -290,7 +368,7 @@ class ScoredWorkerProvider:
             )
         if not argv or not cpuset:
             raise ValueError("scored image execution requires argv and a fixed cpuset")
-        result = self._invoke(
+        result = self._invoke_scored(
             (
                 "run",
                 "--rm",
@@ -305,7 +383,14 @@ class ScoredWorkerProvider:
             stdin,
         )
         return RawRun(
-            (*self._command, "run", lock.image_reference, *argv),
+            (
+                *self._command,
+                "--connection",
+                f"{self.machine_name}-root",
+                "run",
+                lock.image_reference,
+                *argv,
+            ),
             result.returncode,
             result.stdout,
             result.stderr,

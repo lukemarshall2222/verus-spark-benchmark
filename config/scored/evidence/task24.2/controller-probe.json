@@ -1,0 +1,1 @@
+{"ac_power":true,"architecture":"arm64","frequency_governor":"not-applicable","load_observation":{"fifteen_minutes":"8.68","five_minutes":"7.85","one_minute":"5.65"},"mac_model":"Mac16,7","macos_build":"26A434","macos_version":"27.0.1","observed_at":"2026-12-22T16:53:55Z","power_mode":"automatic","smt":"not-applicable","soc":"Apple M4 Pro","thermal_state":"normal"}

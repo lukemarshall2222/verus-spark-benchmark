@@ -55,8 +55,8 @@ def test_default_configuration_tree_validates(tmp_path: Path) -> None:
     config = load_config(repo, commit)
 
     assert config.schema_version == 1
-    assert config.verification_core_count == 8
-    assert config.track7_cores == tuple(range(8))
+    assert config.verification_core_count == 6
+    assert config.track7_cores == tuple(range(6))
     assert config.analysis_plan["fully_verified"].primary_model == "glmer_binomial_logit"
     assert config.manual_record_fields["version"] == "1"
     assert len(config.confirmations) == 18
@@ -65,11 +65,11 @@ def test_default_configuration_tree_validates(tmp_path: Path) -> None:
 def test_load_config_ignores_working_tree_edits(tmp_path: Path) -> None:
     repo, commit = _committed_config(tmp_path)
     path = tmp_path / "config" / "harness.toml"
-    path.write_text(path.read_text().replace("verification_runs = 8", "verification_runs = 99"))
+    path.write_text(path.read_text().replace("verification_runs = 6", "verification_runs = 99"))
 
     config = load_config(repo, commit)
 
-    assert config.verification_core_count == 8
+    assert config.verification_core_count == 6
     assert repo.uncommitted_changes("config")
 
 

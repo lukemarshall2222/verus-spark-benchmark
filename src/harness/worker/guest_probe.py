@@ -25,6 +25,8 @@ class GuestCommandOutput:
 class GuestCommandRunner(Protocol):
     def run_guest(self, argv: Sequence[str]) -> GuestCommandOutput: ...
 
+    def guest_podman_info(self) -> GuestCommandOutput: ...
+
     def podman_versions(self) -> tuple[str, str]: ...
 
     def machine_identity(self) -> tuple[str, str]: ...
@@ -164,9 +166,13 @@ class GuestProbe:
         )
         if filesystem != "cgroup2fs":
             raise GuestProbeError(f"guest does not use cgroup v2: {filesystem!r}")
-        cgroup_version, rootless = _podman_info(
-            _required(self._runner, ("podman", "info", "--format", "json"), "guest Podman")
-        )
+        podman_info = self._runner.guest_podman_info()
+        if podman_info.returncode != 0 or not podman_info.stdout.strip():
+            raise GuestProbeError(
+                "guest Podman probe failed: "
+                + (podman_info.stderr.strip() or "no output")
+            )
+        cgroup_version, rootless = _podman_info(podman_info.stdout)
         if cgroup_version != "v2":
             raise GuestProbeError("guest Podman is not using cgroup v2")
         cpuset = _required(

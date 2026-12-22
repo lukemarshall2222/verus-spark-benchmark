@@ -131,9 +131,15 @@ def _power_mode(value: str) -> str:
 
 def _thermal_state(value: str) -> str:
     limits = [int(item) for item in re.findall(r"(?:CPU|GPU|IO)_Speed_Limit\s*=\s*([0-9]+)", value)]
-    if not limits:
-        raise ControllerProbeError("pmset did not report thermal speed limits")
-    return "normal" if min(limits) == 100 else "throttled"
+    if limits:
+        return "normal" if min(limits) == 100 else "throttled"
+    normalized = value.casefold()
+    if (
+        "no thermal warning level has been recorded" in normalized
+        and "no performance warning level has been recorded" in normalized
+    ):
+        return "normal"
+    raise ControllerProbeError("pmset did not report a recognizable thermal state")
 
 
 class ControllerProbe:

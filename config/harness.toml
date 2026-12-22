@@ -18,7 +18,7 @@ provisional = true
 
 [hardware_class]
 name = "apple-silicon-podman-arm64"
-podman_machine = "scored-arm64"
+podman_machine = "scbench-study"
 controller_operating_system = "macos"
 controller_architecture = "arm64"
 guest_operating_system = "linux"
@@ -27,15 +27,18 @@ oci_platform = "linux/arm64"
 frequency_governor = "not-applicable"
 smt = "not-applicable"
 exclusive_measurement_job = true
-provisional = true
+provisional = false
 
 [scored_hardware_manifest]
-status = "pending-approval"
+status = "approved"
+file = "config/scored/scored_hardware_identity_manifest.json"
+manifest_id = "mac16-7-m4pro-scbench-study-v1"
+content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
 
 [cores]
-verification_runs = 8
+verification_runs = 6
 performance = 0
-track7_performance = [0, 1, 2, 3, 4, 5, 6, 7]
+track7_performance = [0, 1, 2, 3, 4, 5]
 provisional = true
 
 [solver_sets.spark]

@@ -1,0 +1,80 @@
+schema_version = 1
+task = "24.2"
+status = "approved"
+recorded_at = "2026-12-22T16:53:55Z"
+execution_profile = "ordinary"
+timing_comparability = "benchmark-comparable"
+manifest_id = "mac16-7-m4pro-scbench-study-v1"
+manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
+manifest_reviewers = ["reviewer-local-hardware-001"]
+approval_mechanism = "harness.worker.hardware_manifest.approve_hardware_manifest"
+gnatprove_confirmation_experiments_run = false
+adapter_confirmation_changes = []
+
+[controller]
+mac_model = "Mac16,7"
+soc = "Apple M4 Pro"
+architecture = "arm64"
+macos_version = "27.0.1"
+macos_build = "26A434"
+ac_power = true
+power_mode = "automatic"
+thermal_state = "normal"
+load_1m = "5.65"
+load_5m = "7.85"
+maximum_load_1m = "8.00"
+maximum_load_5m = "8.00"
+frequency_governor = "not-applicable"
+smt = "not-applicable"
+
+[worker]
+machine = "scbench-study"
+provider = "podman-machine-libkrun"
+provider_version = "libkrun 1.19.8"
+podman_client_version = "6.2.1"
+podman_server_version = "6.2.1"
+guest_machine_id = "26fbe1ca3739428e8e1d4c683b86336d"
+guest_kernel = "7.2.11-300.fc45.aarch64"
+guest_operating_system = "fedora 45"
+guest_architecture = "arm64"
+virtualization_mode = "vm-other"
+emulation_mode = "none"
+configured_cpu_count = 6
+configured_memory_mib = 12288
+observed_memory_bytes = 12493799424
+cgroup_version = "v2"
+cgroup_mode = "rootful"
+verification_cpuset = "0-5"
+performance_cpuset = "0"
+track7_cpuset = "0-5"
+exclusive_measurement_job = true
+rootful_connection = "scbench-study-root"
+rootless_storage_preserved = true
+
+[platform]
+oci_platform = "linux/arm64"
+probe_platform_manifest_digest = "sha256:898b9f95fe67a02cfcc6bf94ad4876c4294e434edc9052e858cb430c2af40ec5"
+probe_base_platform_manifest_digest = "sha256:898b9f95fe67a02cfcc6bf94ad4876c4294e434edc9052e858cb430c2af40ec5"
+probe_input_closure_hash = "sha256:c67f485edb609cac0e5813f5a6d37af47edabef946aab5087080899f64b8a652"
+network_mode = "none"
+network_interfaces = ["lo"]
+
+[[raw_artifacts]]
+kind = "controller_probe"
+path = "config/scored/evidence/task24.2/controller-probe.json"
+sha256 = "9a9c040f782cbcce27a57113285cada158cddbf369603d0d46075d51a4aa1503"
+
+[[raw_artifacts]]
+kind = "guest_probe"
+path = "config/scored/evidence/task24.2/guest-probe.json"
+sha256 = "9d12e9de32da4cfe1c3849bed720cb5eac15c4f718c2080d58403d77baed6068"
+
+[[raw_artifacts]]
+kind = "capability_probes"
+path = "config/scored/evidence/task24.2/capability-probes.json"
+sha256 = "48620b490f3b1f14c4a183b03690ee169078046c8656410fde677f1a40c697df"
+
+[[raw_artifacts]]
+kind = "vm_change_record"
+path = "config/scored/evidence/task24.2/vm-change-record.json"
+sha256 = "217b9953aadddeb007e37773e9591550d4b74b06c74fdf9d4f650d8c90cf746b"

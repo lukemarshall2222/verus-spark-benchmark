@@ -130,7 +130,17 @@ def _cpuset(values: Sequence[int]) -> str:
         raise HardwareManifestError("cpusets require non-negative CPU identifiers")
     if len(set(cpus)) != len(cpus):
         raise HardwareManifestError("cpusets cannot contain duplicate CPU identifiers")
-    return ",".join(str(value) for value in cpus)
+    ordered = tuple(sorted(cpus))
+    ranges: list[str] = []
+    start = previous = ordered[0]
+    for value in ordered[1:]:
+        if value == previous + 1:
+            previous = value
+            continue
+        ranges.append(str(start) if start == previous else f"{start}-{previous}")
+        start = previous = value
+    ranges.append(str(start) if start == previous else f"{start}-{previous}")
+    return ",".join(ranges)
 
 
 def manifest_hash(manifest: ScoredHardwareIdentityManifest) -> str:

@@ -20,9 +20,15 @@ from harness.worker.guest_probe import GuestCommandOutput, GuestObservation, Gue
 from harness.worker.hardware_manifest import (
     HardwareManifestError,
     PowerThermalLoadPolicy,
+    ScoredHardwareIdentityManifest,
     approve_hardware_manifest,
     build_hardware_manifest,
     verify_manifest_hash,
+)
+from harness.worker.provider import (
+    ProviderCommandOutput,
+    ScoredProviderError,
+    ScoredWorkerProvider,
 )
 
 
@@ -90,7 +96,7 @@ def _guest(**changes: object) -> GuestObservation:
     return GuestObservation(**values)  # type: ignore[arg-type]
 
 
-def _manifest():
+def _manifest() -> ScoredHardwareIdentityManifest:
     built = build_hardware_manifest(
         "apple-m2-podman-v1",
         _controller(),
@@ -149,7 +155,10 @@ class _ControllerRunner:
             ("sw_vers", "-buildVersion"): "24G1",
             ("pmset", "-g", "batt"): "Now drawing from 'AC Power'",
             ("pmset", "-g", "custom"): " lowpowermode 0",
-            ("pmset", "-g", "therm"): "CPU_Speed_Limit = 100\nGPU_Speed_Limit = 100",
+            ("pmset", "-g", "therm"): (
+                "Note: No thermal warning level has been recorded\n"
+                "Note: No performance warning level has been recorded"
+            ),
         }
         return CommandOutput(0, outputs[key])
 
@@ -190,6 +199,12 @@ class _GuestRunner:
         }
         return GuestCommandOutput(0, outputs[tuple(argv)])
 
+    def guest_podman_info(self) -> GuestCommandOutput:
+        return GuestCommandOutput(
+            0,
+            json.dumps({"host": {"cgroupVersion": "v2", "security": {"rootless": False}}}),
+        )
+
     def podman_versions(self) -> tuple[str, str]:
         return "5.5.0", "5.5.0"
 
@@ -208,6 +223,7 @@ def test_guest_probe_reads_linux_facts_through_provider_not_controller_proc() ->
 def test_manifest_hash_and_approval_detect_changes_and_require_review() -> None:
     approved = _manifest()
     assert approved.approved and verify_manifest_hash(approved)
+    assert approved.cpusets["track7"] == "0-1"
     changed = replace(approved, allocation={"cpu_count": 8, "memory_bytes": 8 * 1024**3})
     assert not verify_manifest_hash(changed)
     with pytest.raises(HardwareManifestError, match="reviewers"):
@@ -308,3 +324,74 @@ def test_off_class_reproduction_keeps_delta_but_marks_timing_noncomparable() -> 
     assert not result.comparable
     assert result.classification == "outside-hardware-class-noncomparable"
     assert "benchmark_process_os" in result.mismatch_fields
+
+
+class _ProviderRunner:
+    def __init__(self) -> None:
+        self.reservation: str | None = None
+
+    def __call__(
+        self, argv: Sequence[str], stdin: bytes | None = None
+    ) -> ProviderCommandOutput:
+        del stdin
+        command = tuple(argv)
+        if command == ("podman", "machine", "inspect", "scbench-study"):
+            return ProviderCommandOutput(
+                0,
+                json.dumps(
+                    [
+                        {
+                            "Name": "scbench-study",
+                            "Resources": {"CPUs": 6, "Memory": 12288},
+                            "State": "running",
+                            "Rootful": False,
+                        }
+                    ]
+                ).encode(),
+            )
+        if command == ("brew", "list", "--versions", "libkrun"):
+            return ProviderCommandOutput(0, b"libkrun 1.19.8\n")
+        if command[:5] == (
+            "podman",
+            "machine",
+            "ssh",
+            "scbench-study",
+            "--",
+        ):
+            guest = command[5:]
+            if guest[:2] == ("sudo", "install"):
+                return ProviderCommandOutput(0)
+            if guest == ("sudo", "mkdir", "/run/harness-measurements/active"):
+                if self.reservation is not None:
+                    return ProviderCommandOutput(1, stderr=b"File exists")
+                self.reservation = "pending"
+                return ProviderCommandOutput(0)
+            if guest[:2] == ("sudo", "touch"):
+                self.reservation = guest[-1].rsplit("/", 1)[-1]
+                return ProviderCommandOutput(0)
+            if guest[:3] == ("sudo", "test", "-f"):
+                requested = guest[-1].rsplit("/", 1)[-1]
+                return ProviderCommandOutput(0 if self.reservation == requested else 1)
+            if guest[:2] == ("sudo", "rm"):
+                return ProviderCommandOutput(0)
+            if guest == ("sudo", "rmdir", "/run/harness-measurements/active"):
+                self.reservation = None
+                return ProviderCommandOutput(0)
+        return ProviderCommandOutput(1, stderr=b"unexpected command")
+
+
+def test_provider_reads_podman_6_machine_json_and_enforces_one_reservation() -> None:
+    runner = _ProviderRunner()
+    provider = ScoredWorkerProvider("scbench-study", runner=runner)
+    inspection = provider.inspect_vm()
+    assert inspection.cpus == 6
+    assert inspection.memory_mib == 12288
+    assert inspection.provider_version == "libkrun 1.19.8"
+
+    provider.configure_measurement_exclusivity()
+    provider.reserve_measurement_job("task-24.2-probe")
+    with pytest.raises(ScoredProviderError, match="already reserves"):
+        provider.reserve_measurement_job("second-probe")
+    with pytest.raises(ScoredProviderError, match="owned by another"):
+        provider.release_measurement_job("wrong-probe")
+    provider.release_measurement_job("task-24.2-probe")

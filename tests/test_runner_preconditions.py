@@ -336,7 +336,11 @@ def config_with(config: Config, mutate: Any) -> Config:
 
 def test_hardware_check_fails_closed_without_approved_scored_manifest() -> None:
     _task, repo = valid_task()
-    config = config_for(repo)
+    config = replace(
+        config_for(repo),
+        scored_manifest_status="pending-approval",
+        scored_hardware_manifest=None,
+    )
 
     result = check_host(config, FakeHardwareProbe())
 
