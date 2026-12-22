@@ -1,0 +1,19 @@
+[package]
+name = "verus-syn-helper"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.71"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+proc-macro2 = "=1.0.107"
+quote = "=1.0.47"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.149"
+verus_syn = { version = "=0.0.0-2026-12-06-0432", features = ["full", "parsing", "printing"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true

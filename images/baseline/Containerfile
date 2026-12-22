@@ -1,0 +1,8 @@
+# syntax=docker/dockerfile:1
+# SPARK_IMAGE is the locally built SPARK image, ensuring the same GCC as GNAT.
+ARG SPARK_IMAGE
+FROM ${SPARK_IMAGE}
+ARG GCC_VERSION
+RUN test -n "${GCC_VERSION}" && gcc --version | grep -F "${GCC_VERSION}" \
+ && test "$(gcc -dumpmachine)" = "$(gnatls -v 2>&1 | sed -n 's/^.*target: //p' | head -1)"
+LABEL org.opencontainers.image.title="C baseline compiler"

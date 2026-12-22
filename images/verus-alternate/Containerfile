@@ -1,0 +1,9 @@
+# syntax=docker/dockerfile:1
+# TOOL_IMAGE is the locally built, content-addressed Verus image from this pinning run.
+ARG TOOL_IMAGE
+FROM ${TOOL_IMAGE}
+ARG ALTERNATE_SOLVER_DIR=images/verus-alternate/solvers
+COPY ${ALTERNATE_SOLVER_DIR}/ /opt/alternate-solvers/
+RUN test -f /opt/alternate-solvers/manifest.json
+ENV HARNESS_ALTERNATE_SOLVERS=/opt/alternate-solvers/manifest.json
+LABEL org.opencontainers.image.title="Verus alternate solvers"

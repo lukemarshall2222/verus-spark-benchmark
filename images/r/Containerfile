@@ -1,0 +1,11 @@
+# syntax=docker/dockerfile:1
+# R_BASE must be an already-present OCI reference pinned by sha256 digest.
+ARG R_BASE
+FROM ${R_BASE}
+ARG R_VERSION
+ARG LME4_VERSION
+RUN test -n "${R_VERSION}" && R --version | grep -F "${R_VERSION}" \
+ && test -n "${LME4_VERSION}" \
+ && Rscript -e 'stopifnot(as.character(packageVersion("lme4")) == Sys.getenv("LME4_VERSION"))'
+ENV LME4_VERSION=${LME4_VERSION}
+LABEL org.opencontainers.image.title="Pinned R and lme4 statistics runtime"

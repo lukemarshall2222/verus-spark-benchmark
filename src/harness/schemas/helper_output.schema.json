@@ -4,31 +4,194 @@
   "title": "Parser helper output",
   "type": "object",
   "additionalProperties": false,
-  "required": ["parser", "parser_version", "elements"],
+  "required": ["parser", "parser_version", "mode", "files", "errors"],
   "properties": {
     "parser": {"type": "string", "minLength": 1},
     "parser_version": {"type": "string", "minLength": 1},
-    "elements": {
+    "mode": {"enum": ["elements", "units", "callgraph", "tokens", "constructs", "bindings", "regions"]},
+    "files": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "errors": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["qualified_name", "kind", "tokens", "span"],
+        "required": ["kind", "file", "message"],
         "properties": {
-          "qualified_name": {"type": "string", "minLength": 1},
-          "kind": {"enum": ["signature", "contract", "spec_function", "predicate", "type_invariant"]},
-          "tokens": {"type": "array", "items": {"type": "string"}},
-          "span": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["file", "first_line", "last_line"],
+          "kind": {"enum": ["parse_error", "incomplete_semantics", "io_error"]},
+          "file": {"type": "string", "minLength": 1},
+          "message": {"type": "string", "minLength": 1},
+          "element": {"type": "string", "minLength": 1}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"kind": {"const": "incomplete_semantics"}}, "required": ["kind"]},
+            "then": {"required": ["element"]}
+          }
+        ]
+      }
+    },
+    "elements": {"type": "array", "items": {"$ref": "#/$defs/element"}},
+    "units": {"type": "array", "items": {"$ref": "#/$defs/unit"}},
+    "nodes": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "packages": {"type": "array", "items": {"$ref": "#/$defs/package"}},
+    "tokens": {"type": "array", "items": {"$ref": "#/$defs/token"}},
+    "constructs": {"type": "array", "items": {"$ref": "#/$defs/construct"}},
+    "bindings": {"type": "array", "items": {"$ref": "#/$defs/binding"}},
+    "regions": {"type": "array", "items": {"$ref": "#/$defs/region"}}
+  },
+  "anyOf": [
+    {"required": ["elements"]},
+    {"required": ["units"]},
+    {"required": ["nodes", "edges", "packages"]},
+    {"required": ["tokens"]},
+    {"required": ["constructs"]},
+    {"required": ["bindings"]},
+    {"required": ["regions"]}
+  ],
+  "allOf": [
+    {"if": {"required": ["mode"], "properties": {"mode": {"const": "elements"}}}, "then": {"required": ["elements"]}},
+    {"if": {"required": ["mode"], "properties": {"mode": {"const": "units"}}}, "then": {"required": ["units"]}},
+    {"if": {"required": ["mode"], "properties": {"mode": {"const": "callgraph"}}}, "then": {"required": ["nodes", "edges", "packages"]}},
+    {"if": {"required": ["mode"], "properties": {"mode": {"const": "tokens"}}}, "then": {"required": ["tokens"]}},
+    {"if": {"required": ["mode"], "properties": {"mode": {"const": "constructs"}}}, "then": {"required": ["constructs"]}},
+    {"if": {"required": ["mode"], "properties": {"mode": {"const": "bindings"}}}, "then": {"required": ["bindings"]}},
+    {"if": {"required": ["mode"], "properties": {"mode": {"const": "regions"}}}, "then": {"required": ["regions"]}}
+  ],
+  "$defs": {
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "first_line", "last_line"],
+      "properties": {
+        "file": {"type": "string", "minLength": 1},
+        "first_line": {"type": "integer", "minimum": 1},
+        "last_line": {"type": "integer", "minimum": 1}
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["qualified_name", "kind", "tokens", "span", "semantics_complete"],
+      "properties": {
+        "qualified_name": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["signature", "contract", "spec_function", "predicate", "type_invariant"]},
+        "tokens": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "span": {"$ref": "#/$defs/span"},
+        "semantics_complete": {"const": true}
+      },
+      "allOf": [
+        {
+          "if": {
             "properties": {
-              "file": {"type": "string", "minLength": 1},
-              "first_line": {"type": "integer", "minimum": 1},
-              "last_line": {"type": "integer", "minimum": 1}
+              "kind": {"enum": ["spec_function", "predicate", "type_invariant"]}
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "tokens": {
+                "allOf": [
+                  {"contains": {"const": "{"}},
+                  {"contains": {"const": "}"}}
+                ]
+              }
             }
           }
         }
+      ]
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["qualified_name", "kind", "span", "compilation_unit", "inside_verus"],
+      "properties": {
+        "qualified_name": {"type": "string", "minLength": 1},
+        "kind": {"type": "string", "minLength": 1},
+        "span": {"$ref": "#/$defs/span"},
+        "compilation_unit": {"type": "string", "minLength": 1},
+        "inside_verus": {"type": ["boolean", "null"]}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caller", "callee", "kind"],
+      "properties": {
+        "caller": {"type": "string", "minLength": 1},
+        "callee": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["call", "lemma_use", "elaboration"]}
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["qualified_name", "spec_file", "body_file", "spec_callees", "body_callees", "enclosing_node"],
+      "properties": {
+        "qualified_name": {"type": "string", "minLength": 1},
+        "spec_file": {"type": "string", "minLength": 1},
+        "body_file": {"type": ["string", "null"]},
+        "spec_callees": {"type": "array", "items": {"type": "string"}},
+        "body_callees": {"type": "array", "items": {"type": "string"}},
+        "enclosing_node": {"type": ["string", "null"]}
+      }
+    },
+    "token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "kind", "file", "line", "column", "enclosing_unit", "literal"],
+      "properties": {
+        "text": {"type": "string"},
+        "kind": {"type": "string", "minLength": 1},
+        "file": {"type": "string", "minLength": 1},
+        "line": {"type": "integer", "minimum": 1},
+        "column": {"type": "integer", "minimum": 1},
+        "enclosing_unit": {"type": "string"},
+        "literal": {"type": "boolean"}
+      }
+    },
+    "construct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "span", "enclosing_unit", "markers"],
+      "properties": {
+        "kind": {"type": "string", "minLength": 1},
+        "span": {"$ref": "#/$defs/span"},
+        "enclosing_unit": {"type": "string"},
+        "markers": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binding_id", "name", "role", "span", "qualified_name"],
+      "properties": {
+        "binding_id": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "role": {"enum": ["declaration", "reference"]},
+        "span": {"$ref": "#/$defs/span"},
+        "qualified_name": {"type": "string", "minLength": 1}
+      }
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["region_id", "span", "declarations", "dependencies", "fixed_positions"],
+      "properties": {
+        "region_id": {"type": "string", "minLength": 1},
+        "span": {"$ref": "#/$defs/span"},
+        "declarations": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "dependencies": {"type": "array", "items": {"$ref": "#/$defs/dependency"}},
+        "fixed_positions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["declaration", "depends_on"],
+      "properties": {
+        "declaration": {"type": "string", "minLength": 1},
+        "depends_on": {"type": "string", "minLength": 1}
       }
     }
   }

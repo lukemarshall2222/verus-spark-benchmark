@@ -1,0 +1,18 @@
+# syntax=docker/dockerfile:1
+# VERUS_BASE must be an already-present OCI reference pinned by sha256 digest.
+ARG VERUS_BASE
+FROM ${VERUS_BASE} AS helper-build
+COPY tools/verus_syn_helper /build/verus_syn_helper
+WORKDIR /build/verus_syn_helper
+RUN cargo build --release --locked --offline
+
+FROM ${VERUS_BASE}
+ARG VERUS_VERSION
+ARG VERUSFMT_VERSION
+RUN test -n "${VERUS_VERSION}" && verus --version | grep -F "${VERUS_VERSION}" \
+ && test -n "${VERUSFMT_VERSION}" && verusfmt --version | grep -F "${VERUSFMT_VERSION}" \
+ && command -v rustc >/dev/null && command -v z3 >/dev/null
+COPY --from=helper-build /build/verus_syn_helper/target/release/verus-syn-helper /usr/local/bin/verus-syn-helper
+RUN verus-syn-helper --help >/dev/null 2>&1 || test "$?" -eq 2
+LABEL org.opencontainers.image.title="Verus benchmark toolchain" \
+      org.verus-spark-benchmark.network="disabled-at-runtime"

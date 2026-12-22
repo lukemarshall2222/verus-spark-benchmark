@@ -1,0 +1,6 @@
+schema_version = 1
+status = "unbuilt"
+
+# scripts/pin_images.py replaces this file atomically after all six images
+# build successfully and the OCI runtime reports their content digests.
+[images]

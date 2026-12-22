@@ -1,0 +1,16 @@
+# syntax=docker/dockerfile:1
+# SPARK_BASE must be an already-present OCI reference pinned by sha256 digest.
+ARG SPARK_BASE
+FROM ${SPARK_BASE}
+ARG GNAT_VERSION
+ARG GNATPROVE_VERSION
+ARG ADA_FORMATTER=gnatformat
+RUN test -n "${GNAT_VERSION}" && gnat --version | grep -F "${GNAT_VERSION}" \
+ && test -n "${GNATPROVE_VERSION}" && gnatprove --version | grep -F "${GNATPROVE_VERSION}" \
+ && command -v "${ADA_FORMATTER}" >/dev/null \
+ && python3 -c 'import libadalang; print(libadalang.__version__)'
+COPY src/harness /opt/harness/src/harness
+ENV PYTHONPATH=/opt/harness/src
+RUN python3 -m harness.parsers.ada_lal --help >/dev/null
+LABEL org.opencontainers.image.title="SPARK benchmark toolchain" \
+      org.verus-spark-benchmark.network="disabled-at-runtime"

@@ -12,12 +12,16 @@ def test_parser_helper_output_schema_accepts_spec_elements() -> None:
         {
             "parser": "verus_syn",
             "parser_version": "1",
+            "mode": "elements",
+            "files": ["main.rs"],
+            "errors": [],
             "elements": [
                 {
                     "qualified_name": "m::f",
                     "kind": "contract",
                     "tokens": ["requires", "true"],
                     "span": {"file": "main.rs", "first_line": 1, "last_line": 2},
+                    "semantics_complete": True,
                 }
             ],
         }

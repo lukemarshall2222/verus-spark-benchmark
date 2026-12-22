@@ -1,4 +1,4 @@
-"""Structural interfaces for parser and formatter helpers."""
+"""Structural interfaces and value objects for parser helpers."""
 
 from __future__ import annotations
 
@@ -9,15 +9,60 @@ from typing import Protocol
 from harness.spec.elements import SourceSpan, SpecElement
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(slots=True)
 class ParseError(Exception):
     """A source-local parser failure safe to report during acceptance."""
 
     file: str
     message: str
+    element: str | None = None
 
     def __str__(self) -> str:
-        return f"{self.file}: {self.message}"
+        subject = f" [{self.element}]" if self.element is not None else ""
+        return f"{self.file}{subject}: {self.message}"
+
+
+@dataclass(frozen=True, slots=True)
+class ParserUnit:
+    """One parser-reported executable unit."""
+
+    qualified_name: str
+    kind: str
+    span: SourceSpan
+    compilation_unit: str
+    inside_verus: bool | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ParserConstruct:
+    """One source construct used by line classification and scanning."""
+
+    kind: str
+    span: SourceSpan
+    enclosing_unit: str
+    markers: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class ParserBinding:
+    """A declaration or reference and its stable declaration identity."""
+
+    binding_id: str
+    name: str
+    role: str
+    span: SourceSpan
+    qualified_name: str
+
+
+@dataclass(frozen=True, slots=True)
+class ParserRegion:
+    """A declarative region and its declaration dependency edges."""
+
+    region_id: str
+    span: SourceSpan
+    declarations: tuple[str, ...]
+    dependencies: tuple[tuple[str, str], ...]
+    fixed_positions: tuple[str, ...] = ()
 
 
 class SpecElementExtractor(Protocol):
@@ -35,7 +80,7 @@ class Formatter(Protocol):
 
 
 class UnitLister(Protocol):
-    def units(self, tool: str, files: Mapping[str, bytes]) -> Sequence[str]: ...
+    def units(self, tool: str, files: Mapping[str, bytes]) -> Sequence[ParserUnit]: ...
 
 
 class CallGraphExtractor(Protocol):
@@ -49,8 +94,12 @@ class TokenScanner(Protocol):
 class ConstructSpans(Protocol):
     def spans(
         self, tool: str, files: Mapping[str, bytes]
-    ) -> Mapping[str, Sequence[SourceSpan]]: ...
+    ) -> Mapping[str, Sequence[ParserConstruct]]: ...
 
 
 class Resolver(Protocol):
     def resolve(self, tool: str, files: Mapping[str, bytes], name: str) -> str: ...
+
+
+class RegionExtractor(Protocol):
+    def regions(self, tool: str, files: Mapping[str, bytes]) -> Sequence[ParserRegion]: ...
