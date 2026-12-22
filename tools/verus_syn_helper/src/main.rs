@@ -819,7 +819,7 @@ fn calls(file: &str, tokens: &[Token], functions: &[Function]) -> (Vec<String>, 
         .filter(|function| function.span.file == file)
     {
         let mut cursor = caller.signature_end.saturating_add(1);
-        while cursor + 1 <= caller.end_token {
+        while cursor < caller.end_token {
             if tokens[cursor + 1].text == "(" {
                 if let Some(candidates) = by_name.get(tokens[cursor].text.as_str()) {
                     if candidates.len() == 1
