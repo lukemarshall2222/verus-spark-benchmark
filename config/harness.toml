@@ -17,18 +17,20 @@ statistics_r = "r-lme4@sha256:00000000000000000000000000000000000000000000000000
 provisional = true
 
 [hardware_class]
-name = "dedicated-x86_64-linux"
-hardware_ids = []
-architecture = "x86_64"
-operating_system = "linux"
-cpu_model = "pilot-to-confirm"
-core_count = 8
-minimum_memory_gib = 32
-frequency_governor = "performance"
-turbo_enabled = false
-smt_enabled = false
-exclusive_load = true
+name = "apple-silicon-podman-arm64"
+podman_machine = "scored-arm64"
+controller_operating_system = "macos"
+controller_architecture = "arm64"
+guest_operating_system = "linux"
+guest_architecture = "arm64"
+oci_platform = "linux/arm64"
+frequency_governor = "not-applicable"
+smt = "not-applicable"
+exclusive_measurement_job = true
 provisional = true
+
+[scored_hardware_manifest]
+status = "pending-approval"
 
 [cores]
 verification_runs = 8

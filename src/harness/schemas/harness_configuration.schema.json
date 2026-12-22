@@ -4,7 +4,7 @@
   "title": "Harness Configuration",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "provisional", "image_lock_file", "image_lock_sha256", "images", "hardware_class", "cores", "solver_sets", "goal_status_maps", "goal_categories", "line_classification", "escape_hatches", "in_source_limits", "runtime_limits", "study_phases", "counterbalancing", "participant_targets", "training", "time_budgets", "effort", "mutation", "alternate_solvers", "performance", "tolerances", "retention", "query_archiving", "call_graph", "exit_status_maps", "raw_artifacts", "reviewers", "chain", "test_vectors", "decimal_precision", "statistics", "reproduction", "io_format", "floating_point_types", "baselines", "annotation_lines", "runtime_check_goals", "capacity_model", "formal_methods_tools", "parsers"],
+  "required": ["schema_version", "provisional", "image_lock_file", "image_lock_sha256", "images", "hardware_class", "scored_hardware_manifest", "cores", "solver_sets", "goal_status_maps", "goal_categories", "line_classification", "escape_hatches", "in_source_limits", "runtime_limits", "study_phases", "counterbalancing", "participant_targets", "training", "time_budgets", "effort", "mutation", "alternate_solvers", "performance", "tolerances", "retention", "query_archiving", "call_graph", "exit_status_maps", "raw_artifacts", "reviewers", "chain", "test_vectors", "decimal_precision", "statistics", "reproduction", "io_format", "floating_point_types", "baselines", "annotation_lines", "runtime_check_goals", "capacity_model", "formal_methods_tools", "parsers"],
   "properties": {
     "schema_version": {"const": 1},
     "provisional": {"type": "boolean"},
@@ -21,14 +21,34 @@
     },
     "hardware_class": {
       "type": "object", "additionalProperties": false,
-      "required": ["name", "hardware_ids", "architecture", "operating_system", "cpu_model", "core_count", "minimum_memory_gib", "frequency_governor", "turbo_enabled", "smt_enabled", "exclusive_load", "provisional"],
+      "required": ["name", "podman_machine", "controller_operating_system", "controller_architecture", "guest_operating_system", "guest_architecture", "oci_platform", "frequency_governor", "smt", "exclusive_measurement_job", "provisional"],
       "properties": {
-        "name": {"type": "string", "minLength": 1}, "hardware_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
-        "architecture": {"const": "x86_64"}, "operating_system": {"const": "linux"}, "cpu_model": {"type": "string", "minLength": 1},
-        "core_count": {"type": "integer", "minimum": 1}, "minimum_memory_gib": {"type": "integer", "minimum": 32},
-        "frequency_governor": {"type": "string", "minLength": 1}, "turbo_enabled": {"const": false}, "smt_enabled": {"const": false},
-        "exclusive_load": {"const": true}, "provisional": {"const": true}
+        "name": {"type": "string", "minLength": 1}, "podman_machine": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"},
+        "controller_operating_system": {"const": "macos"}, "controller_architecture": {"const": "arm64"},
+        "guest_operating_system": {"const": "linux"}, "guest_architecture": {"const": "arm64"},
+        "oci_platform": {"const": "linux/arm64"},
+        "frequency_governor": {"const": "not-applicable"}, "smt": {"const": "not-applicable"},
+        "exclusive_measurement_job": {"const": true}, "provisional": {"type": "boolean"}
       }
+    },
+    "scored_hardware_manifest": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["status"],
+          "properties": {"status": {"const": "pending-approval"}}
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["status", "file", "manifest_id", "content_hash"],
+          "properties": {
+            "status": {"const": "approved"},
+            "file": {"type": "string", "pattern": "^config/[A-Za-z0-9_./-]+\\.json$"},
+            "manifest_id": {"type": "string", "minLength": 1},
+            "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        }
+      ]
     },
     "cores": {
       "type": "object", "additionalProperties": false,

@@ -14,6 +14,11 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from harness.config.model import AnalysisMetric, Config, Confirmation
 from harness.development.platforms import ImageLockError, load_image_locks
+from harness.worker.hardware_manifest import (
+    HardwareManifestError,
+    ScoredHardwareIdentityManifest,
+    load_hardware_manifest,
+)
 
 
 class ConfigError(ValueError):
@@ -76,6 +81,33 @@ def load_config(repo: CommitReader, commit: str) -> Config:
         image_locks = load_image_locks(lock_bytes)
     except ImageLockError as error:
         raise ConfigError(f"{lock_path_value}: {error}") from error
+
+    manifest_declaration = raw.get("scored_hardware_manifest")
+    if not isinstance(manifest_declaration, Mapping):
+        raise ConfigError("config/harness.toml:scored_hardware_manifest must be a table")
+    manifest_status = manifest_declaration.get("status")
+    scored_manifest: ScoredHardwareIdentityManifest | None = None
+    if manifest_status == "approved":
+        manifest_path = manifest_declaration.get("file")
+        expected_content_hash = manifest_declaration.get("content_hash")
+        if not isinstance(manifest_path, str) or not manifest_path.startswith("config/"):
+            raise ConfigError("approved scored hardware manifest must name a config/ file")
+        try:
+            scored_manifest = load_hardware_manifest(repo.read_file(commit, manifest_path))
+        except (KeyError, HardwareManifestError) as error:
+            raise ConfigError(f"{manifest_path}: {error}") from error
+        _validate(
+            scored_manifest.as_dict(),
+            "scored_hardware_identity_manifest.schema.json",
+            manifest_path,
+        )
+        if scored_manifest.content_hash != expected_content_hash:
+            raise ConfigError(
+                f"{manifest_path}: content hash mismatch: expected {expected_content_hash}, "
+                f"observed {scored_manifest.content_hash}"
+            )
+    elif manifest_status != "pending-approval":
+        raise ConfigError("scored hardware manifest status must be approved or pending-approval")
 
     analysis_path = "config/analysis_plan.toml"
     analysis_raw = _toml(repo.read_file(commit, analysis_path), analysis_path)
@@ -143,6 +175,8 @@ def load_config(repo: CommitReader, commit: str) -> Config:
         analysis_plan=MappingProxyType(metrics),
         manual_record_fields=MappingProxyType(manual_fields),
         image_locks=image_locks,
+        scored_manifest_status=cast(str, manifest_status),
+        scored_hardware_manifest=scored_manifest,
     )
 
 

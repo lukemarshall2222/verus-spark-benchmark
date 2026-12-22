@@ -10,6 +10,10 @@ from harness.development.comparability import DevelopmentClassification, classif
 from harness.development.platforms import OCIPlatformIdentity
 from harness.development.provider import ControllerObservation, WorkerInspection
 from harness.metrics.markers import MarkerKind, Markers
+from harness.worker.comparability import ScoredClassification, classify_scored
+from harness.worker.controller_probe import ControllerObservation as ScoredControllerObservation
+from harness.worker.guest_probe import GuestObservation
+from harness.worker.hardware_manifest import ScoredHardwareIdentityManifest
 
 
 @dataclass(frozen=True, slots=True)
@@ -110,6 +114,59 @@ def development_environment_fields(
         timing_comparability="development-noncomparable",
         classification=result,
         markers=markers,
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class ScoredEnvironmentCapture:
+    controller: ScoredControllerObservation
+    guest: GuestObservation
+    hardware_manifest_id: str
+    hardware_manifest_content_hash: str
+    oci_platform_identity: OCIPlatformIdentity
+    timing_comparability: str
+    classification: ScoredClassification
+    markers: Markers
+
+
+def scored_environment_fields(
+    controller: ScoredControllerObservation,
+    guest: GuestObservation,
+    manifest: ScoredHardwareIdentityManifest,
+    lock: OCIPlatformIdentity,
+    *,
+    cpuset_role: str = "verification",
+    benchmark_process_os: str = "linux",
+) -> ScoredEnvironmentCapture:
+    """Capture Decision 236 provenance and mark every missing or mismatched fact."""
+
+    result = classify_scored(
+        controller,
+        guest,
+        manifest,
+        lock,
+        cpuset_role=cpuset_role,
+        benchmark_process_os=benchmark_process_os,
+    )
+    markers = Markers()
+    details = [
+        *(f"missing:{field}" for field in result.missing_facts),
+        *(
+            f"contradictory:{item.field}:declared={item.declared!r}:observed={item.observed!r}"
+            for item in result.mismatches
+        ),
+    ]
+    if details:
+        markers = markers.add(MarkerKind.ENVIRONMENT, *details)
+    return ScoredEnvironmentCapture(
+        controller,
+        guest,
+        manifest.manifest_id,
+        manifest.content_hash,
+        lock,
+        result.timing_comparability,
+        result,
+        markers,
     )
 
 

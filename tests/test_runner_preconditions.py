@@ -13,6 +13,7 @@ import pytest
 from harness.config.model import Config
 from harness.corpus.accept import Accepted, accept_task
 from harness.corpus.loader import load_corpus
+from harness.development.platforms import ImageLockSet, OCIPlatformIdentity
 from harness.runner.hardware import (
     HardwareAttributeCheck,
     HardwareCheckResult,
@@ -39,6 +40,10 @@ from harness.runner.preconditions import (
     RunRequest,
     check,
     refuse,
+)
+from harness.worker.hardware_manifest import (
+    ScoredHardwareIdentityManifest,
+    approve_hardware_manifest,
 )
 from tests.task6_support import Extractor, Formatter, config_for, valid_task
 
@@ -71,6 +76,7 @@ def test_podman_run_is_digest_pinned_networkless_and_rootful_for_measurements(
         (Mount(tmp_path, "/work", read_only=True),),
         (1, 3),
         environment={"LANG": "C"},
+        platform="linux/arm64",
         measurement_host=True,
     )
 
@@ -243,7 +249,83 @@ def configured_corpus() -> tuple[Config, Any, Any]:
     _task, repo = valid_task()
     accepted = accept_task(repo, repo.commit, Extractor(), Formatter())
     assert isinstance(accepted, Accepted)
-    return config_for(repo), load_corpus(repo, repo.commit), repo
+    config = config_for(repo)
+
+    def digest(character: str) -> str:
+        return "sha256:" + character * 64
+
+    lock = OCIPlatformIdentity(
+        execution_profile="ordinary",
+        tool="spark",
+        image_role="tool",
+        platform="linux/arm64",
+        image_reference=f"spark@{digest('1')}",
+        platform_manifest_digest=digest("1"),
+        index_digest=None,
+        local_image_id_non_execution=digest("2"),
+        base_platform_manifest_digest=digest("3"),
+        input_closure_hash=digest("4"),
+        observed_versions={"tool": "fixture"},
+    )
+    candidate = ScoredHardwareIdentityManifest(
+        1,
+        "fixture-manifest",
+        {
+            "mac_model": "Mac",
+            "soc": "Apple",
+            "architecture": "arm64",
+            "macos_version": "15",
+            "macos_build": "build",
+            "frequency_governor": "not-applicable",
+            "smt": "not-applicable",
+        },
+        {
+            "client_version": "1",
+            "server_version": "1",
+            "provider": "libkrun",
+            "provider_version": "1",
+        },
+        {
+            "vm_id": "vm",
+            "machine_id": "guest",
+            "kernel": "1",
+            "operating_system": "linux",
+            "architecture": "arm64",
+            "virtualization_mode": "krun",
+            "emulation_mode": "none",
+        },
+        {"cpu_count": 8, "memory_bytes": 8 * 1024**3},
+        {"version": "v2", "mode": "rootful", "delegated_enforcement_confirmed": False},
+        {"verification": "0-7", "performance": "0", "track7": "0-7"},
+        {
+            "ac_power_required": True,
+            "power_mode": "automatic",
+            "allowed_thermal_states": ["normal"],
+            "maximum_load_1m": "1.00",
+            "maximum_load_5m": "1.00",
+        },
+        "linux/arm64",
+        {
+            "platform_manifest_digest": digest("1"),
+            "index_digest": "not-applicable",
+            "base_platform_manifest_digest": digest("3"),
+            "input_closure_hash": digest("4"),
+            "observed_versions": {"tool": "fixture"},
+        },
+        (),
+        "",
+    )
+    manifest, _ = approve_hardware_manifest(candidate, ("fixture-reviewer",))
+    return (
+        replace(
+            config,
+            image_locks=ImageLockSet(2, (*config.image_locks.locks, lock)),
+            scored_manifest_status="approved",
+            scored_hardware_manifest=manifest,
+        ),
+        load_corpus(repo, repo.commit),
+        repo,
+    )
 
 
 def config_with(config: Config, mutate: Any) -> Config:
@@ -252,36 +334,14 @@ def config_with(config: Config, mutate: Any) -> Config:
     return replace(config, raw=MappingProxyType(raw))
 
 
-def test_hardware_check_compares_every_declared_attribute() -> None:
-    config, _corpus, _repo = configured_corpus()
-    configured = config_with(
-        config,
-        lambda raw: raw["hardware_class"].update(
-            {"hardware_ids": ["host-a"], "cpu_model": "Example CPU"}
-        ),
-    )
+def test_hardware_check_fails_closed_without_approved_scored_manifest() -> None:
+    _task, repo = valid_task()
+    config = config_for(repo)
 
-    passed = check_host(configured, FakeHardwareProbe())
-    failed = check_host(
-        configured,
-        FakeHardwareProbe(cpu_model="Other CPU", core_count=4, governor=None, smt=True),
-    )
+    result = check_host(config, FakeHardwareProbe())
 
-    assert passed.passed
-    assert {item.name for item in passed.checks} == {
-        "hardware_id",
-        "cpu_model",
-        "core_count",
-        "frequency_governor",
-        "smt_enabled",
-    }
-    assert not failed.passed
-    assert {item.name for item in failed.failures} == {
-        "cpu_model",
-        "core_count",
-        "frequency_governor",
-        "smt_enabled",
-    }
+    assert not result.passed
+    assert {item.name for item in result.failures} == {"scored_hardware_manifest"}
 
 
 class ImageProbeFake:
@@ -338,8 +398,19 @@ def test_valid_preconditions_have_no_refusal_reasons() -> None:
 
 def test_preconditions_report_missing_or_mismatched_image_digest() -> None:
     config, corpus, _repo = configured_corpus()
-    missing_pin = config_with(config, lambda raw: raw["images"].pop("spark"))
-    assert "image_not_pinned" in reason_codes(
+    missing_pin = replace(
+        config,
+        image_locks=ImageLockSet(
+            2,
+            tuple(
+                lock
+                for lock in config.image_locks.locks
+                if lock.key != ("ordinary", "spark", "tool", "linux/arm64")
+            ),
+            config.image_locks.external_prerequisites,
+        ),
+    )
+    assert "scored_image_lock" in reason_codes(
         check(base_request(), missing_pin, corpus, probes=base_probes())
     )
 

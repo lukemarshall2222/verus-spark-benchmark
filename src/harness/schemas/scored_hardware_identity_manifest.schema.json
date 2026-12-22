@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verus-spark-benchmark.invalid/schemas/scored-hardware-identity-manifest.json",
+  "title": "Scored Hardware Identity Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "manifest_id", "controller", "podman", "guest", "allocation", "cgroup", "cpusets", "power_thermal_load_policy", "oci_platform", "image", "reviewed_by", "content_hash"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "manifest_id": {"type": "string", "minLength": 1},
+    "controller": {"type": "object", "minProperties": 7},
+    "podman": {"type": "object", "minProperties": 4},
+    "guest": {"type": "object", "minProperties": 7},
+    "allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cpu_count", "memory_bytes"],
+      "properties": {
+        "cpu_count": {"type": "integer", "minimum": 1},
+        "memory_bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "cgroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "mode", "delegated_enforcement_confirmed"],
+      "properties": {
+        "version": {"const": "v2"},
+        "mode": {"enum": ["rootful", "delegated"]},
+        "delegated_enforcement_confirmed": {"type": "boolean"}
+      }
+    },
+    "cpusets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verification", "performance", "track7"],
+      "properties": {
+        "verification": {"type": "string", "minLength": 1},
+        "performance": {"type": "string", "minLength": 1},
+        "track7": {"type": "string", "minLength": 1}
+      }
+    },
+    "power_thermal_load_policy": {"type": "object", "minProperties": 5},
+    "oci_platform": {"const": "linux/arm64"},
+    "image": {"type": "object", "minProperties": 5},
+    "reviewed_by": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

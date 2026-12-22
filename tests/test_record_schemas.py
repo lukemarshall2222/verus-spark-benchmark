@@ -35,7 +35,25 @@ def test_stored_run_record_validates_against_schema(tmp_path: Path) -> None:
     service = ResultsStoreService(tmp_path / "store.sqlite3")
     record_id = service.append(
         default_principal("runner"),
-        {"record_type": "run_record", "run_kind": "verification"},
+        {
+            "record_type": "run_record",
+            "run_kind": "verification",
+            "execution_profile": "development_confirmation",
+            "timing_comparability": "development-noncomparable",
+            "activity": "functional_integration",
+            "controller": {},
+            "worker": {},
+            "oci_platform_identity": {
+                "platform": "linux/arm64",
+                "platform_manifest_digest": "sha256:" + "1" * 64,
+                "index_digest": "not-applicable",
+                "local_image_id_non_execution": "sha256:" + "2" * 64,
+                "base_platform_manifest_digest": "sha256:" + "3" * 64,
+                "input_closure_hash": "sha256:" + "4" * 64,
+                "observed_versions": {},
+            },
+            "observed_versions": {},
+        },
     )
     record = dict(service.get(record_id).record)
     service.close()

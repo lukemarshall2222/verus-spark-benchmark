@@ -180,8 +180,13 @@ class PodmanExecutor:
         self,
         mounts: Sequence[Mount],
         cpuset: Sequence[int] | None,
+        platform: str | None,
     ) -> list[str]:
         options = ["--network=none"]
+        if platform is not None:
+            if not re.fullmatch(r"linux/(?:arm64|amd64)(?:/[A-Za-z0-9_.-]+)?", platform):
+                raise ValueError(f"unsupported Linux OCI platform: {platform!r}")
+            options.extend(("--platform", platform))
         cpus = _cpuset_value(cpuset)
         if cpus is not None:
             options.extend(("--cpuset-cpus", cpus))
@@ -195,6 +200,7 @@ class PodmanExecutor:
         mounts: Sequence[Mount] = (),
         cpuset: Sequence[int] | None = None,
         *,
+        platform: str | None = None,
         measurement_host: bool = False,
     ) -> Container:
         """Create and start an isolated container for later verified execution."""
@@ -202,10 +208,14 @@ class PodmanExecutor:
         reference = validate_image_reference(image)
         if measurement_host:
             self.require_rootful()
+            if platform != "linux/arm64" or cpuset is None:
+                raise PodmanError(
+                    "scored measurement containers require native linux/arm64 and a fixed cpuset"
+                )
         result = self._invoke(
             (
                 "create",
-                *self._container_options(mounts, cpuset),
+                *self._container_options(mounts, cpuset, platform),
                 reference,
                 "sleep",
                 "infinity",
@@ -229,6 +239,7 @@ class PodmanExecutor:
         environment: Mapping[str, str] | None = None,
         stdin: bytes | None = None,
         timeout_seconds: int | None = None,
+        platform: str | None = None,
         measurement_host: bool = False,
     ) -> CommandResult:
         """Run one process in a new, network-disabled container."""
@@ -238,7 +249,11 @@ class PodmanExecutor:
             raise ValueError("container argv must not be empty")
         if measurement_host:
             self.require_rootful()
-        options = ["run", "--rm", *self._container_options(mounts, cpuset)]
+            if platform != "linux/arm64" or cpuset is None:
+                raise PodmanError(
+                    "scored measurement containers require native linux/arm64 and a fixed cpuset"
+                )
+        options = ["run", "--rm", *self._container_options(mounts, cpuset, platform)]
         for key, value in sorted((environment or {}).items()):
             if not key or "=" in key or "\x00" in key + value:
                 raise ValueError(f"invalid container environment entry: {key!r}")

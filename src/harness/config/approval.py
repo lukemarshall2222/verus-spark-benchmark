@@ -91,6 +91,13 @@ def _config_errors(
     except Exception as error:
         return [ApprovalError("config", str(error))], ""
     escape = cast(Mapping[str, Any], config.raw["escape_hatches"])
+    if config.scored_hardware_manifest is None or not config.scored_hardware_manifest.approved:
+        errors.append(
+            ApprovalError(
+                "scored_hardware_manifest",
+                "approved config requires a reviewed, content-hashed scored hardware manifest",
+            )
+        )
     confirmation_j = config.confirmations.get("J")
     required = {tool: set(kinds) for tool, kinds in _DEFAULT_ESCAPE_HATCHES.items()}
     if confirmation_j is not None and confirmation_j.confirmed:

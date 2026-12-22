@@ -9,9 +9,13 @@ from pathlib import Path
 from typing import Protocol, cast
 
 from harness.config.model import Config
+from harness.worker.comparability import classify_scored
+from harness.worker.controller_probe import ControllerObservation
+from harness.worker.guest_probe import GuestObservation
+from harness.worker.provider import ScoredWorkerProvider
 
-ObservedValue = str | int | bool | None
-DeclaredValue = str | int | bool | tuple[str, ...]
+ObservedValue = object
+DeclaredValue = object
 
 
 class HardwareProbe(Protocol):
@@ -24,6 +28,12 @@ class HardwareProbe(Protocol):
     def frequency_governor(self) -> str | None: ...
 
     def smt_enabled(self) -> bool | None: ...
+
+
+class ScoredHardwareProbe(Protocol):
+    def inspect_controller(self) -> object: ...
+
+    def inspect_guest(self) -> object: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -131,9 +141,135 @@ def _observe(
 
 def check_host(
     cfg: Config,
+    probe: HardwareProbe | ScoredHardwareProbe | None = None,
+) -> HardwareCheckResult:
+    """Compare the controller/guest pair with the approved scored manifest.
+
+    A pending or absent manifest fails closed. The legacy Linux probe remains
+    available only for old records and tests; it is never selected by default.
+    """
+
+    classes = hardware_classes(cfg)
+    if len(classes) != 1:
+        return HardwareCheckResult(
+            "not available",
+            None,
+            (
+                HardwareAttributeCheck(
+                    "hardware_class_count",
+                    1,
+                    len(classes),
+                    False,
+                    "exactly one Hardware_Class must be declared",
+                ),
+            ),
+        )
+    declaration = classes[0]
+    class_name = declaration.get("name")
+    name = class_name if isinstance(class_name, str) else "not available"
+    manifest = cfg.scored_hardware_manifest
+    if manifest is None or not manifest.approved:
+        return HardwareCheckResult(
+            name,
+            None,
+            (
+                HardwareAttributeCheck(
+                    "scored_hardware_manifest",
+                    "approved reviewed manifest",
+                    cfg.scored_manifest_status,
+                    False,
+                    "approved Scored_Hardware_Identity_Manifest is unavailable",
+                ),
+            ),
+        )
+    matching_locks = tuple(
+        lock
+        for lock in cfg.image_locks.locks
+        if lock.execution_profile == "ordinary"
+        and lock.platform == "linux/arm64"
+        and lock.platform_manifest_digest == manifest.image.get("platform_manifest_digest")
+    )
+    if len(matching_locks) != 1:
+        return HardwareCheckResult(
+            name,
+            None,
+            (
+                HardwareAttributeCheck(
+                    "scored_image_lock",
+                    "one native linux/arm64 lock matching the manifest",
+                    len(matching_locks),
+                    False,
+                    "scored image lock is missing or ambiguous",
+                ),
+            ),
+        )
+    active_probe: ScoredHardwareProbe
+    if probe is None:
+        machine = declaration.get("podman_machine")
+        if not isinstance(machine, str) or not machine:
+            return HardwareCheckResult(
+                name,
+                None,
+                (
+                    HardwareAttributeCheck(
+                        "podman_machine", "declared machine", machine, False, "machine is missing"
+                    ),
+                ),
+            )
+        active_probe = ScoredWorkerProvider(machine)
+    elif hasattr(probe, "inspect_controller") and hasattr(probe, "inspect_guest"):
+        active_probe = cast(ScoredHardwareProbe, probe)
+    else:
+        return HardwareCheckResult(
+            name,
+            None,
+            (
+                HardwareAttributeCheck(
+                    "scored_probe",
+                    "controller/guest probe",
+                    type(probe).__name__,
+                    False,
+                    "legacy host-only probes cannot establish scored identity",
+                ),
+            ),
+        )
+    try:
+        controller = cast(ControllerObservation, active_probe.inspect_controller())
+        guest = cast(GuestObservation, active_probe.inspect_guest())
+        classification = classify_scored(
+            controller,
+            guest,
+            manifest,
+            matching_locks[0],
+            cpuset_role="verification",
+            benchmark_process_os="linux",
+        )
+    except (OSError, RuntimeError, ValueError) as error:
+        return HardwareCheckResult(
+            name,
+            None,
+            (HardwareAttributeCheck("scored_probe", "complete", None, False, str(error)),),
+        )
+    checks: list[HardwareAttributeCheck] = []
+    for field in classification.missing_facts:
+        checks.append(HardwareAttributeCheck(field, "declared", None, False, "fact is missing"))
+    for mismatch in classification.mismatches:
+        checks.append(
+            HardwareAttributeCheck(
+                mismatch.field, mismatch.declared, mismatch.observed, False, "exact match required"
+            )
+        )
+    if not checks:
+        checks.append(HardwareAttributeCheck("scored_exact_match", True, True, True))
+    compound_id = f"{controller.mac_model}/{guest.vm_id}/{guest.guest_machine_id}"
+    return HardwareCheckResult(name, compound_id, tuple(checks))
+
+
+def check_legacy_linux_host(
+    cfg: Config,
     probe: HardwareProbe | None = None,
 ) -> HardwareCheckResult:
-    """Compare the current host with the single declared Hardware_Class."""
+    """Compare an old bare-metal declaration for historical record handling only."""
 
     classes = hardware_classes(cfg)
     if len(classes) != 1:

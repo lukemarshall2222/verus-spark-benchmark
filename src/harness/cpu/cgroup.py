@@ -66,9 +66,15 @@ def sample(container_cgroup: Path | str, probe: CgroupProbe | None = None) -> in
 
 
 def write_samples(
-    raw_timing: MutableMapping[str, object], before_usage_usec: int, after_usage_usec: int
+    raw_timing: MutableMapping[str, object],
+    before_usage_usec: int,
+    after_usage_usec: int,
+    *,
+    guest_cgroup_id: str | None = None,
+    fixed_cpuset: str | None = None,
+    scored: bool = False,
 ) -> None:
-    """Write cgroup samples into the run's raw timing object."""
+    """Write cgroup samples and scored guest provenance into raw timing."""
 
     for name, value in (
         ("before_usage_usec", before_usage_usec),
@@ -78,6 +84,36 @@ def write_samples(
             raise ValueError(f"{name} must be a non-negative integer")
     if after_usage_usec < before_usage_usec:
         raise CgroupCpuError("cgroup usage_usec decreased during the Tool invocation")
+    if scored and (not guest_cgroup_id or not fixed_cpuset):
+        raise CgroupCpuError(
+            "scored CPU accounting requires a guest cgroup identity and effective fixed cpuset"
+        )
     raw_timing["cgroup_usage_before_us"] = before_usage_usec
     raw_timing["cgroup_usage_after_us"] = after_usage_usec
-    raw_timing["cpu_accounting_method"] = "cgroup_v2"
+    raw_timing["cpu_accounting_method"] = "guest_cgroup_v2" if scored else "cgroup_v2"
+    if guest_cgroup_id is not None:
+        raw_timing["guest_cgroup_id"] = guest_cgroup_id
+    if fixed_cpuset is not None:
+        raw_timing["fixed_cpuset"] = fixed_cpuset
+
+
+def verify_scored_capability(
+    *,
+    cgroup_version: str,
+    cgroup_mode: str,
+    delegated_enforcement_confirmed: bool,
+    effective_cpuset: str,
+    declared_cpuset: str,
+) -> None:
+    """Fail closed when guest cgroup-v2 accounting or cpuset control is unavailable."""
+
+    if cgroup_version != "v2":
+        raise CgroupCpuError("scored CPU accounting requires guest cgroup v2")
+    if cgroup_mode not in {"rootful", "delegated"}:
+        raise CgroupCpuError("scored CPU accounting requires rootful or delegated cgroups")
+    if cgroup_mode == "delegated" and not delegated_enforcement_confirmed:
+        raise CgroupCpuError("delegated cgroup accounting and cpuset enforcement are unconfirmed")
+    if not effective_cpuset or effective_cpuset != declared_cpuset:
+        raise CgroupCpuError(
+            f"effective cpuset {effective_cpuset!r} does not match declared {declared_cpuset!r}"
+        )

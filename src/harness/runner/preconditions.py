@@ -10,11 +10,13 @@ from typing import Protocol, cast
 from harness.canonical import CanonicalValue
 from harness.config.model import Config
 from harness.corpus.model import AcceptedTaskVersion, Condition, Corpus
+from harness.development.platforms import ImageLockError
 from harness.ids import uuid7
 from harness.records import RefusalEntry, record_to_dict
 from harness.runner.hardware import HardwareCheckResult, check_host, hardware_classes
 from harness.runner.network import NetworkIsolationResult
 from harness.runner.podman import ImageStatus, PodmanExecutor, validate_image_reference
+from harness.worker.platforms import select_scored_image_lock
 
 
 class ImageProbe(Protocol):
@@ -55,6 +57,8 @@ class RunRequest:
     supplied_prover_settings: Mapping[str, object] = field(default_factory=dict)
     repository: RepositoryProbe | None = None
     network_container: str | None = None
+    execution_profile: str = "ordinary"
+    image_role: str = "tool"
 
     def log_value(self) -> dict[str, CanonicalValue]:
         value: dict[str, CanonicalValue] = {
@@ -63,6 +67,8 @@ class RunRequest:
             "participant_invocation": self.participant_invocation,
             "reproduction": self.reproduction,
             "solver_version_change": self.solver_version_change,
+            "execution_profile": self.execution_profile,
+            "image_role": self.image_role,
         }
         optional: dict[str, str | int | None] = {
             "tool": self.tool,
@@ -119,6 +125,16 @@ def _required_image(request: RunRequest, cfg: Config) -> tuple[str | None, str]:
         return value if isinstance(value, str) else None, "plain Rust baseline image"
     value = images.get(request.tool or "")
     return value if isinstance(value, str) else None, f"{request.tool or 'Tool'} image"
+
+
+def _scored_lock_key(request: RunRequest) -> tuple[str, str]:
+    if request.solver_version_change:
+        return request.tool or "", "alternate_solver"
+    if request.baseline_language == "c":
+        return "baseline", "baseline"
+    if request.baseline_language == "rust":
+        return "verus", "baseline"
+    return request.tool or "", request.image_role
 
 
 def _run_limit_key(request: RunRequest) -> str:
@@ -244,15 +260,47 @@ def check(
         else time.time_ns() // 1_000_000
     )
 
-    image, image_role = _required_image(request, cfg)
-    if image is None:
-        reasons.append(
-            RefusalReason(
-                "image_not_pinned",
-                f"no Container_Image digest is pinned for the {image_role}",
-                {"image_role": image_role},
+    scored_request = (
+        request.execution_profile == "ordinary"
+        and not request.reproduction
+        and not request.participant_invocation
+    )
+    image: str | None
+    image_role: str
+    if scored_request:
+        if cfg.scored_hardware_manifest is None or not cfg.scored_hardware_manifest.approved:
+            reasons.append(
+                RefusalReason(
+                    "scored_hardware_manifest",
+                    "an approved reviewed Scored_Hardware_Identity_Manifest is required",
+                    {"status": cfg.scored_manifest_status},
+                )
             )
-        )
+        tool, image_role = _scored_lock_key(request)
+        try:
+            lock = select_scored_image_lock(cfg.image_locks, tool, image_role)
+        except ImageLockError as error:
+            image = None
+            reasons.append(
+                RefusalReason(
+                    "scored_image_lock",
+                    f"native linux/arm64 scored image lock is unavailable: {error}",
+                    {"tool": tool, "image_role": image_role, "platform": "linux/arm64"},
+                )
+            )
+        else:
+            image = lock.image_reference
+    else:
+        image, image_role = _required_image(request, cfg)
+    if image is None:
+        if not scored_request:
+            reasons.append(
+                RefusalReason(
+                    "image_not_pinned",
+                    f"no Container_Image digest is pinned for the {image_role}",
+                    {"image_role": image_role},
+                )
+            )
     else:
         try:
             validate_image_reference(image)
@@ -283,7 +331,7 @@ def check(
                 )
 
     classes = hardware_classes(cfg)
-    if not request.reproduction and not request.participant_invocation:
+    if scored_request:
         if len(classes) != 1:
             reasons.append(
                 RefusalReason(

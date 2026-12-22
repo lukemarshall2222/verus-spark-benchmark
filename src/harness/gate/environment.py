@@ -9,6 +9,8 @@ from typing import cast
 from harness.canonical import CanonicalValue
 from harness.development.platforms import OCIPlatformIdentity
 from harness.gate.decision import ExclusionClass, ExclusionReason
+from harness.worker.comparability import compare_run_record
+from harness.worker.hardware_manifest import ScoredHardwareIdentityManifest
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,6 +25,8 @@ class EnvironmentDeclaration:
     config_commit: str | None
     in_source_limit_caps: Mapping[str, int]
     development_lock: OCIPlatformIdentity | None = None
+    scored_manifest: ScoredHardwareIdentityManifest | None = None
+    scored_lock: OCIPlatformIdentity | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,9 +34,14 @@ class EnvironmentCheck:
     result: str
     declared: Mapping[str, CanonicalValue]
     reasons: tuple[ExclusionReason, ...]
+    scored_hardware_exact_match: bool = False
 
     def as_record(self) -> dict[str, CanonicalValue]:
-        return {"result": self.result, "declared": dict(self.declared)}
+        return {
+            "result": self.result,
+            "declared": dict(self.declared),
+            "scored_hardware_exact_match": self.scored_hardware_exact_match,
+        }
 
 
 def _difference(
@@ -53,17 +62,22 @@ def check(run: Mapping[str, object], declared: EnvironmentDeclaration) -> Enviro
     """Compare the values recorded by the Runner with commit-pinned declarations."""
 
     reasons: list[ExclusionReason] = []
+    scored_exact_match = False
     development = run.get("execution_profile") == "development_confirmation"
     expected_digest = (
         declared.development_lock.platform_manifest_digest
         if development and declared.development_lock is not None
-        else declared.image_digest.split("@", 1)[-1]
+        else (
+            declared.scored_lock.platform_manifest_digest
+            if declared.scored_lock is not None
+            else declared.image_digest.split("@", 1)[-1]
+        )
     )
     recorded_identity = run.get("oci_platform_identity")
     identity = recorded_identity if isinstance(recorded_identity, Mapping) else {}
     recorded_digest = (
         identity.get("platform_manifest_digest")
-        if development
+        if development or declared.scored_lock is not None
         else str(run.get("container_image_digest", "")).split("@", 1)[-1]
     )
     if recorded_digest != expected_digest:
@@ -155,6 +169,42 @@ def check(run: Mapping[str, object], declared: EnvironmentDeclaration) -> Enviro
                     ),
                 )
             )
+    else:
+        manifest = declared.scored_manifest
+        lock = declared.scored_lock
+        if manifest is None or lock is None:
+            reasons.append(
+                ExclusionReason(
+                    ExclusionClass.INVALID,
+                    "scored_provenance_missing",
+                    {
+                        "missing": [
+                            name
+                            for name, value in (
+                                ("approved_scored_hardware_manifest", manifest),
+                                ("native_linux_arm64_scored_image_lock", lock),
+                            )
+                            if value is None
+                        ]
+                    },
+                )
+            )
+        else:
+            comparison = compare_run_record(run, manifest, lock)
+            scored_exact_match = comparison.exact_match
+            if comparison.invalid:
+                reasons.append(
+                    ExclusionReason(
+                        ExclusionClass.INVALID,
+                        "scored_hardware_identity_mismatch",
+                        {
+                            "manifest_id": manifest.manifest_id,
+                            "manifest_content_hash": manifest.content_hash,
+                            "missing": list(comparison.missing_facts),
+                            "mismatches": [item.as_dict() for item in comparison.mismatches],
+                        },
+                    )
+                )
 
     run_kind = run.get("run_kind")
     if run_kind in {"verification", "mutated"}:
@@ -232,7 +282,11 @@ def check(run: Mapping[str, object], declared: EnvironmentDeclaration) -> Enviro
                 )
 
     hardware = run.get("hardware_id")
-    if not development and hardware not in declared.hardware_ids:
+    if (
+        not development
+        and declared.scored_manifest is None
+        and hardware not in declared.hardware_ids
+    ):
         reasons.append(
             ExclusionReason(
                 ExclusionClass.INVALID,
@@ -262,4 +316,21 @@ def check(run: Mapping[str, object], declared: EnvironmentDeclaration) -> Enviro
         "corpus_commit": declared.corpus_commit,
         "config_commit": declared.config_commit,
     }
-    return EnvironmentCheck("failed" if reasons else "passed", declaration, tuple(reasons))
+    if declared.scored_manifest is not None:
+        declaration["scored_hardware_manifest"] = {
+            "manifest_id": declared.scored_manifest.manifest_id,
+            "content_hash": declared.scored_manifest.content_hash,
+        }
+    if declared.scored_lock is not None:
+        declaration["scored_image_lock"] = {
+            "platform": declared.scored_lock.platform,
+            "platform_manifest_digest": declared.scored_lock.platform_manifest_digest,
+            "base_platform_manifest_digest": declared.scored_lock.base_platform_manifest_digest,
+            "input_closure_hash": declared.scored_lock.input_closure_hash,
+        }
+    return EnvironmentCheck(
+        "failed" if reasons else "passed",
+        declaration,
+        tuple(reasons),
+        scored_hardware_exact_match=scored_exact_match,
+    )

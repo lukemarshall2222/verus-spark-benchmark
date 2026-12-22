@@ -15,6 +15,7 @@ from harness.config.model import Config
 from harness.corpus.accept import Accepted, accept_task
 from harness.corpus.loader import load_corpus
 from harness.corpus.model import AcceptedTaskVersion
+from harness.development.platforms import ImageLockSet, OCIPlatformIdentity
 from harness.metrics.collect import SolutionInputs
 from harness.records import InvocationRecord, RunRecord
 from harness.runner.assemble import (
@@ -51,6 +52,10 @@ from harness.runner.test_vectors import TestVectorServices as RunnerTestVectorSe
 from harness.runner.test_vectors import TestVectorTarget as RunnerTestVectorTarget
 from harness.runner.verification import VerificationRunServices, run_verification
 from harness.store.errors import DuplicateRecordError
+from harness.worker.hardware_manifest import (
+    ScoredHardwareIdentityManifest,
+    approve_hardware_manifest,
+)
 from tests.task6_support import Extractor, Formatter, MemoryRepo, config_for, valid_task
 
 
@@ -137,6 +142,80 @@ def probes() -> PreconditionProbes:
     return PreconditionProbes(images=ImageProbe(), hardware=passing_hardware)
 
 
+def scored_config(config: Config) -> Config:
+    def digest(character: str) -> str:
+        return "sha256:" + character * 64
+
+    lock = OCIPlatformIdentity(
+        "ordinary",
+        "spark",
+        "tool",
+        "linux/arm64",
+        f"spark@{digest('1')}",
+        digest("1"),
+        None,
+        digest("2"),
+        digest("3"),
+        digest("4"),
+        {"tool": "fixture"},
+    )
+    candidate = ScoredHardwareIdentityManifest(
+        1,
+        "fixture-manifest",
+        {
+            "mac_model": "Mac",
+            "soc": "Apple",
+            "architecture": "arm64",
+            "macos_version": "15",
+            "macos_build": "build",
+            "frequency_governor": "not-applicable",
+            "smt": "not-applicable",
+        },
+        {
+            "client_version": "1",
+            "server_version": "1",
+            "provider": "libkrun",
+            "provider_version": "1",
+        },
+        {
+            "vm_id": "vm",
+            "machine_id": "guest",
+            "kernel": "1",
+            "operating_system": "linux",
+            "architecture": "arm64",
+            "virtualization_mode": "krun",
+            "emulation_mode": "none",
+        },
+        {"cpu_count": 8, "memory_bytes": 8 * 1024**3},
+        {"version": "v2", "mode": "rootful", "delegated_enforcement_confirmed": False},
+        {"verification": "0-7", "performance": "0", "track7": "0-7"},
+        {
+            "ac_power_required": True,
+            "power_mode": "automatic",
+            "allowed_thermal_states": ["normal"],
+            "maximum_load_1m": "1.00",
+            "maximum_load_5m": "1.00",
+        },
+        "linux/arm64",
+        {
+            "platform_manifest_digest": digest("1"),
+            "index_digest": "not-applicable",
+            "base_platform_manifest_digest": digest("3"),
+            "input_closure_hash": digest("4"),
+            "observed_versions": {"tool": "fixture"},
+        },
+        (),
+        "",
+    )
+    manifest, _ = approve_hardware_manifest(candidate, ("fixture-reviewer",))
+    return replace(
+        config,
+        image_locks=ImageLockSet(2, (*config.image_locks.locks, lock)),
+        scored_manifest_status="approved",
+        scored_hardware_manifest=manifest,
+    )
+
+
 def fixture() -> tuple[Config, Any, AcceptedTaskVersion, Repository]:
     _task, original = valid_task()
     repo = Repository()
@@ -146,7 +225,7 @@ def fixture() -> tuple[Config, Any, AcceptedTaskVersion, Repository]:
     accepted = accept_task(repo, repo.commit, Extractor(), Formatter())
     assert isinstance(accepted, Accepted)
     corpus = load_corpus(repo, repo.commit)
-    config = config_for(repo)
+    config = scored_config(config_for(repo))
     raw = copy.deepcopy(dict(config.raw))
     raw["study_phases"]["participants"]["p1"] = "pilot"
     config = replace(config, raw=MappingProxyType(raw))

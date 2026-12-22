@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from harness.development.platforms import ImageLockSet
+from harness.worker.hardware_manifest import ScoredHardwareIdentityManifest
 
 
 class UnconfirmedError(RuntimeError):
@@ -56,6 +57,8 @@ class Config:
     analysis_plan: Mapping[str, AnalysisMetric]
     manual_record_fields: Mapping[str, Any]
     image_locks: ImageLockSet
+    scored_manifest_status: str = "pending-approval"
+    scored_hardware_manifest: ScoredHardwareIdentityManifest | None = None
 
     def confirmation(self, item: str, *, required: bool = True) -> Confirmation:
         """Return a behavior confirmation, rejecting required unconfirmed items."""
