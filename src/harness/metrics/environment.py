@@ -1,0 +1,144 @@
+"""Environment fields derived from archived executable probes and Git hashes."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+
+from harness.canonical import NOT_APPLICABLE, NOT_AVAILABLE
+from harness.metrics.markers import MarkerKind, Markers
+
+
+@dataclass(frozen=True, slots=True)
+class ObservedEnvironment:
+    tool_version: str | None
+    compiler_versions: Mapping[str, str]
+    container_image_digest: str | None
+    hardware_id: str | None
+    solver_versions: Mapping[str, str]
+    repository_commit: str | None
+    corpus_tree_hash_start: str | None
+    config_tree_hash_start: str | None
+    harness_version: str | None
+    corpus_tree_hash_end: str | None = None
+    config_tree_hash_end: str | None = None
+    gnatprove_z3_version: str | None = None
+    verus_z3_version: str | None = None
+    z3_version_used: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class EnvironmentRun:
+    tool: str
+    run_kind: str
+    condition: str = "primary"
+    solver_set: tuple[str, ...] = ()
+    unverified_baseline: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class EnvironmentCapture:
+    tool_version: str
+    compiler_versions: Mapping[str, str]
+    container_image_digest: str
+    hardware_id: str
+    solver_versions: Mapping[str, str] | str
+    repository_commit: str
+    corpus_tree_hash: str
+    config_tree_hash: str
+    harness_version: str
+    gnatprove_z3_version: str | None = None
+    verus_z3_version: str | None = None
+    z3_version_used: str | None = None
+    markers: Markers = field(default_factory=Markers)
+
+
+_SOLVER_RUN_KINDS = {
+    "verification",
+    "verification_run",
+    "mutated",
+    "mutated_run",
+    "source_mutation",
+    "query_mutation",
+    "solver_version_change",
+    "reproduction",
+    "reproduction_run",
+}
+
+
+def _required(value: str | None, name: str, missing: list[str]) -> str:
+    if value is None or value == "":
+        missing.append(name)
+        return NOT_AVAILABLE
+    return value
+
+
+def environment_fields(observed: ObservedEnvironment, run: EnvironmentRun) -> EnvironmentCapture:
+    """Capture required environment fields and mark missing or changed values."""
+
+    missing: list[str] = []
+    changed: list[str] = []
+    tool_version: str
+    if run.unverified_baseline:
+        tool_version = NOT_APPLICABLE
+    else:
+        tool_version = _required(observed.tool_version, "tool_version", missing)
+
+    compiler_versions = dict(observed.compiler_versions)
+    if not compiler_versions:
+        missing.append("compiler_versions")
+    image = _required(observed.container_image_digest, "container_image_digest", missing)
+    hardware = _required(observed.hardware_id, "hardware_id", missing)
+    commit = _required(observed.repository_commit, "repository_commit", missing)
+    corpus_hash = _required(observed.corpus_tree_hash_start, "corpus_tree_hash", missing)
+    config_hash = _required(observed.config_tree_hash_start, "config_tree_hash", missing)
+    harness = _required(observed.harness_version, "harness_version", missing)
+
+    if observed.corpus_tree_hash_start != observed.corpus_tree_hash_end:
+        if observed.corpus_tree_hash_end is None:
+            missing.append("corpus_tree_hash_end")
+        elif observed.corpus_tree_hash_start is not None:
+            changed.append("corpus")
+    if observed.config_tree_hash_start != observed.config_tree_hash_end:
+        if observed.config_tree_hash_end is None:
+            missing.append("config_tree_hash_end")
+        elif observed.config_tree_hash_start is not None:
+            changed.append("config")
+
+    solver_versions: Mapping[str, str] | str
+    if run.run_kind in _SOLVER_RUN_KINDS:
+        versions = dict(observed.solver_versions)
+        for solver in run.solver_set:
+            if not versions.get(solver):
+                missing.append(f"solver_versions.{solver}")
+        solver_versions = versions
+    else:
+        solver_versions = NOT_APPLICABLE
+
+    bundled_z3: str | None = None
+    verus_z3: str | None = None
+    used_z3: str | None = None
+    if run.tool == "spark" and run.condition == "z3_only" and run.run_kind in _SOLVER_RUN_KINDS:
+        bundled_z3 = _required(observed.gnatprove_z3_version, "gnatprove_z3_version", missing)
+        verus_z3 = _required(observed.verus_z3_version, "verus_z3_version", missing)
+        used_z3 = _required(observed.z3_version_used, "z3_version_used", missing)
+
+    markers = Markers()
+    details = [*(f"missing:{field}" for field in missing), *(f"changed:{item}" for item in changed)]
+    if details:
+        markers = markers.add(MarkerKind.ENVIRONMENT, *details)
+    return EnvironmentCapture(
+        tool_version=tool_version,
+        compiler_versions=compiler_versions,
+        container_image_digest=image,
+        hardware_id=hardware,
+        solver_versions=solver_versions,
+        repository_commit=commit,
+        corpus_tree_hash=corpus_hash,
+        config_tree_hash=config_hash,
+        harness_version=harness,
+        gnatprove_z3_version=bundled_z3,
+        verus_z3_version=verus_z3,
+        z3_version_used=used_z3,
+        markers=markers,
+    )
