@@ -53,6 +53,22 @@ class StoreServer:
         self._auth(credentials)
         return self.service.query(record_type=record_type, references=references)
 
+    def artifact_entries(
+        self,
+        credentials: RequestCredentials,
+        *,
+        run_record_id: str | None = None,
+    ) -> tuple[Mapping[str, CanonicalValue], ...]:
+        self._auth(credentials)
+        return self.service.artifact_entries(run_record_id=run_record_id)
+
+    def append_artifact_entry(
+        self,
+        credentials: RequestCredentials,
+        entry: Mapping[str, object],
+    ) -> str:
+        return self.service.append_artifact_entry(self._auth(credentials), entry)
+
     def correct(
         self,
         credentials: RequestCredentials,

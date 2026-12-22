@@ -56,6 +56,7 @@ _CAPABILITIES: Final[dict[str, frozenset[str]]] = {
             "effort_proxy_record",
         }
     ),
+    "artifact_archive": frozenset({"artifact_entry"}),
     "researcher": frozenset(
         {
             "enrollment_record",

@@ -38,6 +38,19 @@ class StoreClient:
             references=references,
         )
 
+    def artifact_entries(
+        self,
+        *,
+        run_record_id: str | None = None,
+    ) -> tuple[Mapping[str, CanonicalValue], ...]:
+        return self._server.artifact_entries(
+            self._credentials,
+            run_record_id=run_record_id,
+        )
+
+    def append_artifact_entry(self, entry: Mapping[str, object]) -> str:
+        return self._server.append_artifact_entry(self._credentials, entry)
+
     def correct(
         self,
         target_id: str | None,

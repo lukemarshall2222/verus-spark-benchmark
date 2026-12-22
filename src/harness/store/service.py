@@ -434,6 +434,92 @@ class ResultsStoreService:
         with self._storage.read() as connection:
             return tuple(self._decode_row(row) for row in connection.execute(sql, parameters))
 
+    def append_artifact_entry(
+        self,
+        auth: AuthContext,
+        entry: Mapping[str, object],
+    ) -> str:
+        """Append immutable artifact metadata through the single-writer boundary."""
+
+        raw = dict(entry)
+        artifact_entry_id = raw.get("artifact_entry_id")
+        if artifact_entry_id is None:
+            artifact_entry_id = str(uuid7())
+            raw["artifact_entry_id"] = artifact_entry_id
+        run_record_id = raw.get("run_record_id")
+        kind = raw.get("kind")
+        content_hash = raw.get("content_hash")
+        scalar_fields = {
+            "artifact_entry_id": artifact_entry_id,
+            "run_record_id": run_record_id,
+            "kind": kind,
+            "content_hash": content_hash,
+        }
+        for field_name, value in scalar_fields.items():
+            if not isinstance(value, str) or not value:
+                raise ValueError(f"{field_name} must be a non-empty string")
+        assert isinstance(artifact_entry_id, str)
+        assert isinstance(run_record_id, str)
+        assert isinstance(kind, str)
+        assert isinstance(content_hash, str)
+        if len(content_hash) != 64 or any(
+            character not in "0123456789abcdef" for character in content_hash
+        ):
+            raise ValueError("content_hash must be a lowercase hexadecimal SHA-256 digest")
+        if not auth.can_append("artifact_entry"):
+            self._append_audit(
+                auth.name,
+                artifact_entry_id,
+                "reject",
+                {"reason": "capability denied", "entry_type": "artifact_entry"},
+            )
+            raise AuthorizationError(f"principal {auth.name!r} cannot append artifact entries")
+
+        normalized = decode(encode(raw))
+        if not isinstance(normalized, dict):
+            raise TypeError("artifact entry must encode as a JSON object")
+        try:
+            with self._storage.transaction() as connection:
+                connection.execute(
+                    """INSERT INTO artifact_entries
+                       (artifact_entry_id, run_record_id, kind, content_hash, metadata)
+                       VALUES (?, ?, ?, ?, ?)""",
+                    (
+                        artifact_entry_id,
+                        run_record_id,
+                        kind,
+                        content_hash,
+                        encode(normalized),
+                    ),
+                )
+        except sqlite3.IntegrityError as error:
+            raise DuplicateRecordError(
+                f"duplicate artifact entry identifier: {artifact_entry_id}"
+            ) from error
+        return artifact_entry_id
+
+    def artifact_entries(
+        self,
+        *,
+        run_record_id: str | None = None,
+    ) -> tuple[Mapping[str, CanonicalValue], ...]:
+        """Return artifact metadata in append order, optionally for one run."""
+
+        parameters: tuple[str, ...] = ()
+        sql = "SELECT metadata FROM artifact_entries"
+        if run_record_id is not None:
+            sql += " WHERE run_record_id = ?"
+            parameters = (run_record_id,)
+        sql += " ORDER BY rowid"
+        with self._storage.read() as connection:
+            entries: list[Mapping[str, CanonicalValue]] = []
+            for row in connection.execute(sql, parameters):
+                value = decode(row["metadata"])
+                if not isinstance(value, dict):
+                    raise TypeError("stored artifact metadata is not an object")
+                entries.append(value)
+        return tuple(entries)
+
     def correct(
         self,
         auth: AuthContext,
