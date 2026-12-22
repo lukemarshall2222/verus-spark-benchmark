@@ -1267,6 +1267,18 @@
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1797914544152
       }
+    ],
+    "23. Create integration fixtures and the confirmation harness": [
+      {
+        "executionId": "5c4a4a75-331e-4801-b3e1-6edafc9ee2bd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797916088652
+      },
+      {
+        "executionId": "5c4a4a75-331e-4801-b3e1-6edafc9ee2bd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797916142382
+      }
     ]
   }
 }
