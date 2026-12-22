@@ -528,39 +528,39 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - Golden outputs under `tests/fixtures/golden/` (synthetic until the confirmation experiments re-capture them): unmapped statuses, flow checks with no prover, package-attributed goals, Verus functions with errors
     - _Requirements: 11.4, 12.4, 12.7_
 
-- [ ] 18. Implement the Tool adapters
-  - [ ] 18.1 Define the adapter interface
+- [x] 18. Implement the Tool adapters
+  - [x] 18.1 Define the adapter interface
     - `src/harness/adapters/base.py`: `ToolAdapter` protocol (`invoke`, `effective_settings`, `versions`, `capture_queries`, `replay_query`, `call_graph`, `analyzed_units`, `expected_artifacts`, `exit_class`) and `ToolRunResult`; every version-specific detail comes from the confirmations block; `exit_class(status)` maps through the configured exit-status map and returns error for an unlisted status
     - _Requirements: 8.7, 8.8_
 
-  - [ ] 18.2 Implement the GNATprove adapter
+  - [x] 18.2 Implement the GNATprove adapter
     - `src/harness/adapters/gnatprove.py::build_command(settings, cores, mode)`: never `--level`; explicit `--prover`, `--steps`, `--timeout`, `--memlimit`, `--proof=per_check:lazy`, `--counterexamples=off`, `--proof-warnings=off`, `-k`, `-j<cores>`, `-f`, `-U`, `--output-header`, `--report=statistics`; `--checks-as-errors=on` only when confirmation K shows unproved and error statuses stay distinct; never `--replay` or `--memcached-server`; `--debug-save-vcs` when the query-archiving scope selects the run; `--why3-conf` for the Z3_Only_Condition with Verus's Z3 or GNATprove's Z3 per confirmation D
     - Builds with the Corpus `gnat.adc` and `.gpr` from the run's commit in a fresh object directory; one SPARK Primary_Condition Solver set for every Task from confirmation C; effective settings and versions probed from the Tool
     - _Requirements: 1.12, 1.13, 6.1, 6.4, 6.5, 6.6, 6.7, 6.8, 7.1, 7.5, 7.6, 7.7, 7.8, 7.11_
 
-  - [ ] 18.3 Implement the Verus adapter
+  - [x] 18.3 Implement the Verus adapter
     - `src/harness/adapters/verus.py::build_command(settings, cores, mode)`: `--num-threads <cores>`, `--rlimit`, `--multiple-errors`, the recommends-check choice, `--output-json`; `--log smt` and `--log smt-transcript` when archiving queries; `-V no-solver-version-check` for Solver_Version_Change runs; `--smt-option smt.random_seed=N` for the whole-tool seed kind
     - Cargo builds with the Corpus `Cargo.toml` and `.cargo/config.toml` (vendored, `--offline`) in a fresh target directory; rejects a Z3_Only_Condition request for Verus
     - _Requirements: 1.14, 6.1, 6.4, 6.5, 6.6, 6.7, 6.8, 7.1, 7.12_
 
-  - [ ] 18.4 Implement baseline builders and test and performance builds
+  - [x] 18.4 Implement baseline builders and test and performance builds
     - `src/harness/adapters/baseline.py`: C Unverified_Baselines in the baseline image and plain Rust baselines with the Verus image's rustc; test builds with runtime checks (SPARK) and overflow checks (Verus) using the declared flags and the Corpus Test_Driver; Performance_Configuration builds (SPARK checks on and suppressed, Verus release and release with overflow checks, baselines) with declared flags; compiler versions and flags reported
     - _Requirements: 5.3, 5.4, 10.6, 10.7, 32.4, 32.5, 32.10, 32.11_
 
-  - [ ] 18.5 Implement formatter adapters
+  - [x] 18.5 Implement formatter adapters
     - `src/harness/adapters/formatters.py`: `GnatFormatter` (`gnatformat --pipe`, or `gnatpp` per configuration) and `VerusFormatter` (`verusfmt`) implementing the `Formatter` protocol inside the pinned images without touching the repository
     - _Requirements: 14.5_
 
-  - [ ] 18.6 Implement query capture
+  - [x] 18.6 Implement query capture
     - `src/harness/adapters/queries_verus.py`: split the incremental `--log smt` script into one standalone query per `check-sat` with its prelude and options, following Mariposa's splitting, keyed to the Verus function and query
     - `src/harness/adapters/queries_spark.py`: collect the per-prover files saved by `--debug-save-vcs` with the path pattern from confirmation B, each with its exact per-prover command line and limits, keyed to the Proof_Goal; both store queries as compressed SMT-LIB artifacts
     - _Requirements: 27.4, 35.3, 35.8_
 
-  - [ ] 18.7 Implement query replay
+  - [x] 18.7 Implement query replay
     - `src/harness/adapters/replay.py::replay_query(query, solver, limits)`: runs a saved query against a Solver with the base run's per-prover command line and limits (Verus rlimit scaled to Z3 `rlimit` per confirmation N), returning Solver name, version, result, and time; used by Query_Mutations and default-seed re-runs
     - _Requirements: 27.6, 27.12, 29.16_
 
-  - [ ] 18.8 Write unit tests for command builders
+  - [x] 18.8 Write unit tests for command builders
     - Exact switch sets from Prover_Settings for both Tools; forbidden switches never appear; core count passed to `-j` and `--num-threads`; Z3_Only for Verus rejected; Mariposa-style splitting on a synthetic multi-`check-sat` log
     - _Requirements: 6.7, 6.8, 7.12, 27.4_
 

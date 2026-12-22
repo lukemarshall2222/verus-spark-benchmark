@@ -1046,6 +1046,74 @@
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1797909942632
       }
+    ],
+    "18. Implement the Tool adapters": [
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797910783798
+      },
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797911047070
+      }
+    ],
+    "18.1 Define the adapter interface": [
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797911024374
+      }
+    ],
+    "18.2 Implement the GNATprove adapter": [
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797911027551
+      }
+    ],
+    "18.3 Implement the Verus adapter": [
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797911030434
+      }
+    ],
+    "18.4 Implement baseline builders and test and performance builds": [
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797911034049
+      }
+    ],
+    "18.5 Implement formatter adapters": [
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797911037840
+      }
+    ],
+    "18.6 Implement query capture": [
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797911040759
+      }
+    ],
+    "18.7 Implement query replay": [
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797911043823
+      }
+    ],
+    "18.8 Write unit tests for command builders": [
+      {
+        "executionId": "8bd8f088-79ee-48fc-b1fb-60e2cfe5ba78",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797911046920
+      }
     ]
   }
 }
