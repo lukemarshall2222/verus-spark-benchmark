@@ -323,7 +323,15 @@ def check(
 
     task = _task_version(request, corpus)
     condition = Condition.PRIMARY.value if request.participant_invocation else request.condition
-    if request.tool is not None and request.task_id is not None:
+    uses_prover_settings = request.participant_invocation or request.run_kind in {
+        "verification",
+        "verification_run",
+        "mutated",
+        "mutated_run",
+        "reproduction",
+        "reproduction_run",
+    }
+    if uses_prover_settings and request.tool is not None and request.task_id is not None:
         settings = task.definition.prover_settings if task is not None else {}
         tool_settings = settings.get(request.tool, {})
         if condition not in tool_settings:
