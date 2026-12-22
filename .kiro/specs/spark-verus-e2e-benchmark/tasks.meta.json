@@ -1344,6 +1344,42 @@
         "timestamp": 1797919180148,
         "error": "Task 24 remains not_started because the final SPARK linux/amd64 lock, approved x86-64 Hardware_Class, SPARK/GNAT/Libadalang inputs, Verus pinned Z3, and remote worker configuration are missing."
       }
+    ],
+    "24.1 Implement scored macOS controller and Podman Linux ARM64 Hardware_Class support": [
+      {
+        "executionId": "34505fa7-707f-4a0b-a6f5-ed92f1dbd6b1",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797953120020
+      },
+      {
+        "executionId": "34505fa7-707f-4a0b-a6f5-ed92f1dbd6b1",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797958059421
+      }
+    ],
+    "24.2 Configure and approve the local Podman VM for scored runs": [
+      {
+        "executionId": "34505fa7-707f-4a0b-a6f5-ed92f1dbd6b1",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797958066079
+      },
+      {
+        "executionId": "34505fa7-707f-4a0b-a6f5-ed92f1dbd6b1",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797959282344
+      }
+    ],
+    "24.3 Build and lock available scored native `linux/arm64` image closures": [
+      {
+        "executionId": "34505fa7-707f-4a0b-a6f5-ed92f1dbd6b1",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797959288739
+      },
+      {
+        "executionId": "34505fa7-707f-4a0b-a6f5-ed92f1dbd6b1",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797959825129
+      }
     ]
   }
 }
