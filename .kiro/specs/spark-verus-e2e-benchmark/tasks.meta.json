@@ -1201,6 +1201,72 @@
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1797913570627
       }
+    ],
+    "21. Implement Runner run execution, single-write assembly, invocations, Test_Vector executions, and crash recovery": [
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797913653960
+      },
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797914263303
+      }
+    ],
+    "21.1 Implement the Verification_Run executor": [
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797914258368
+      }
+    ],
+    "21.2 Implement the started-run journal and crash recovery": [
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797914258684
+      }
+    ],
+    "21.3 Implement Participant invocations": [
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797914259274
+      }
+    ],
+    "21.4 Implement Test_Vector executions": [
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797914259698
+      }
+    ],
+    "21.5 Implement Condition handling and supersession re-runs": [
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797914260076
+      }
+    ],
+    "21.6 Write unit tests for run execution": [
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797914263007
+      }
+    ],
+    "22. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797914274234
+      },
+      {
+        "executionId": "e5d62f60-a2b9-4586-9980-098aec0557c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797914544152
+      }
     ]
   }
 }

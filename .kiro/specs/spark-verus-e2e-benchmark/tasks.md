@@ -603,33 +603,33 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - `cpu.stat` parsing, accumulator output parsing, the fallback path that marks only Solver CPU unattributable
     - _Requirements: 13.3, 13.11_
 
-- [ ] 21. Implement Runner run execution, single-write assembly, invocations, Test_Vector executions, and crash recovery
-  - [ ] 21.1 Implement the Verification_Run executor
+- [x] 21. Implement Runner run execution, single-write assembly, invocations, Test_Vector executions, and crash recovery
+  - [x] 21.1 Implement the Verification_Run executor
     - `src/harness/runner/verification.py::run_verification(task_v, tool, condition, solution_commit, corpus_commit, cfg_commit, study_phase)` per the design's single-write sequence: preconditions; Run_Record id, start timestamp, and Study_Phase; container started with isolation verified; Build_Files from the Corpus commit and their hashes; clean object directory; settings, Solver set, and core count from the Corpus and config commits; run-level limit that kills every process including Solvers; termination cause, exit status, and exit class; goal-results state; tree hashes at start and end; effective settings and versions; queries saved per the archiving scope
     - Archive every Raw_Artifact, then `collect_metrics`, then mark artifact-incomplete for missing expected kinds, then `assemble.py::assemble(applied, collected)` into one Run_Record appended in one authenticated call
     - _Requirements: 6.1, 6.4, 6.5, 6.6, 6.7, 6.8, 7.1, 7.2, 7.9, 8.1, 8.2, 8.3, 8.4, 8.6, 8.7, 8.8, 8.10, 8.11, 8.12, 8.13, 8.15, 8.16, 16.1, 16.4, 16.10, 35.2, 35.3, 35.7_
 
-  - [ ] 21.2 Implement the started-run journal and crash recovery
+  - [x] 21.2 Implement the started-run journal and crash recovery
     - `src/harness/runner/journal.py`: durable local journal entry written at run start and cleared after the append; on Runner start, reconstruct and append once each journaled run with end timestamp `not available` and termination cause Runner interruption; the service rejects a duplicate
     - _Requirements: 8.1, 8.3, 8.9, 34.11_
 
-  - [ ] 21.3 Implement Participant invocations
+  - [x] 21.3 Implement Participant invocations
     - `src/harness/runner/invocation.py::run_participant_invocation(participant, task_v, tool, workdir)`: pinned image without hardware checks; Corpus Prover_Settings under the Primary_Condition; invocation limit that kills every process; exactly one Invocation_Record with checked-source content hash, Task_Outcome or `not available`, exit status, wall-clock time only, a bounded output summary, and Study_Phase; no Raw_Artifacts archived
     - _Requirements: 5.11, 7.4, 9.2, 9.3, 9.4, 9.5, 9.8, 9.9, 9.10, 9.13, 13.9_
 
-  - [ ] 21.4 Implement Test_Vector executions
+  - [x] 21.4 Implement Test_Vector executions
     - `src/harness/runner/test_vectors.py::run_test_vectors(target)`: one execution per Solution_Version after its first Verification_Run, and one per added or revised Unverified_Baseline or changed Test_Vector set; compile with the test-build flags and Corpus Test_Driver; run every applicable vector independently with its per-vector limit (applicability following the Change_Request rules); Track 7 Stress_Tests over the declared schedule count with each seed passed to the Test_Driver; Condition `not applicable`; Run_Record referencing the Verification_Run or baseline revision
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.9, 10.13, 10.14_
 
-  - [ ] 21.5 Implement Condition handling and supersession re-runs
+  - [x] 21.5 Implement Condition handling and supersession re-runs
     - `src/harness/runner/conditions.py`: the paired Z3_Only_Condition re-run after each Primary_Condition Verification_Run of a SPARK Task commit, recording both Z3 versions and the one used; Track 7 runs of a Task without both expressible judgments tagged single-Tool; on a Hardware_Class change in the Approved_Configuration_Log, re-run each affected run on the new class and append a SupersessionRecord
     - _Requirements: 4.10, 5.13, 5.14, 7.3, 16.3_
 
-  - [ ] 21.6 Write unit tests for run execution
+  - [x] 21.6 Write unit tests for run execution
     - With fake adapters and a fake executor: exactly one Run_Record per started run, the termination-cause priority order, no-results versus zero goals, partial results, artifact-incomplete before append, crash reconstruction, invocation records with no artifacts
     - _Requirements: 8.1, 8.3, 8.9, 8.10, 8.11, 9.10, 35.7_
 
-- [ ] 22. Checkpoint - Ensure all tests pass
+- [x] 22. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 23. Create integration fixtures and the confirmation harness
