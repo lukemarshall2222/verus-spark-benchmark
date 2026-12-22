@@ -77,7 +77,9 @@ def applicable_judgment(
             "expressible",
             "partial",
             "partially_expressible",
+            "partially expressible",
             "not_expressible",
+            "not expressible",
         } or not isinstance(reviewers, list):
             continue
         agreeing = [
@@ -97,9 +99,11 @@ def applicable_judgment(
         record_id = record.get("record_id")
         if not isinstance(record_id, str):
             continue
-        normalized = (
-            "partial" if classification == "partially_expressible" else cast(str, classification)
-        )
+        normalized = {
+            "partially_expressible": "partial",
+            "partially expressible": "partial",
+            "not expressible": "not_expressible",
+        }.get(cast(str, classification), cast(str, classification))
         return ApplicableJudgment(
             record_id=record_id,
             task_id=task_id,
