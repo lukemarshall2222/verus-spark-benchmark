@@ -1,0 +1,9 @@
+20261222221813
+-c
+-x
+ada
+-gnatA
+-gnat2022
+-gnata
+-gnatc
+-gnates=/tmp/task24-gnatprove-_k7q27c0/replay-colibri2/obj/gnatprove/8081eb9f.tmp

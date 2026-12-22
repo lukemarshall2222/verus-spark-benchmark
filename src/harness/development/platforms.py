@@ -174,9 +174,18 @@ class ImageLockSet:
                     # that a development update can never alias its key.
                     assert current.key != candidate.key
         retained = tuple(lock for lock in self.locks if lock.key != candidate.key)
-        return ImageLockSet(
-            self.schema_version, (*retained, candidate), self.external_prerequisites
+        retained_prerequisites = tuple(
+            prerequisite
+            for prerequisite in self.external_prerequisites
+            if (
+                prerequisite.execution_profile,
+                prerequisite.tool,
+                prerequisite.image_role,
+                prerequisite.platform,
+            )
+            != candidate.key
         )
+        return ImageLockSet(self.schema_version, (*retained, candidate), retained_prerequisites)
 
 
 def load_image_locks(data: bytes) -> ImageLockSet:

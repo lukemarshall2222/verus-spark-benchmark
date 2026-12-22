@@ -1,0 +1,46 @@
+date               : 2026-12-22T22:18:18Z
+gnatprove version  : FSF 16.2.0
+host               : Linux 64 bits
+command line       : gnatprove -Pfixture.gpr -U -f -k --mode=all --steps=100000 --timeout=10 --memlimit=1024 --proof=per_check:lazy --counterexamples=off --proof-warnings=off -j6 --output-header --prover=cvc5 --checks-as-errors=on --report=statistics --debug-save-vcs --debug
+ Proof_Switches attribute:
+
+
+=========================
+Summary of SPARK analysis
+=========================
+
+---------------------------------------------------------------------------------
+SPARK Analysis results        Total       Flow     Provers   Justified   Unproved
+---------------------------------------------------------------------------------
+Data Dependencies                 3          3           .           .          .
+Flow Dependencies                 3          3           .           .          .
+Initialization                    1          1           .           .          .
+Non-Aliasing                      .          .           .           .          .
+Run-time Checks                   7          .    5 (CVC5)           .          2
+Assertions                        .          .           .           .          .
+Functional Contracts              2          .    1 (CVC5)           .          1
+LSP Verification                  .          .           .           .          .
+Termination                       .          .           .           .          .
+Concurrency                       .          .           .           .          .
+---------------------------------------------------------------------------------
+Total                            16    7 (44%)     6 (38%)           .    3 (19%)
+
+
+max steps used for successful proof: 1
+
+============================
+Most difficult proved checks
+============================
+
+No check found with max time greater than 1 second
+
+========================
+Detailed analysis report
+========================
+
+Analyzed 1 unit
+in unit probe, 4 subprograms and packages out of 4 analyzed
+  Probe at probe.ads:1 flow analyzed (0 errors, 0 checks, 1 warnings and 0 pragma Assume statements) and proved (3 checks)
+  Probe.Bad at probe.ads:13 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and not proved, 0 checks out of 3 proved
+  Probe.Good at probe.ads:7 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (3 checks)
+  Probe.Touch_State at probe.ads:18 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)

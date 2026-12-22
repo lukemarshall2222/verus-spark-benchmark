@@ -1,0 +1,31 @@
+ medium: overflow check might fail, cannot prove upper bound for Value + 1
+--> probe.adb:11:22
+   11 |          Value := Value + 1;
+      |                   ~~~~~~^~~
+      + reason for check: result of addition must fit in a 32-bits machine integer
+      + possible fix: subprogram at probe.ads:13 should mention Value in a precondition
+      --> probe.ads:13:04
+   13 |       procedure Bad (Value : in out Integer)
+      |       ^
+      + provers gave up before completing the proof
+
+ info: data dependencies proved
+--> probe.ads:14:11
+
+ info: flow dependencies proved
+--> probe.ads:15:11
+
+ medium: postcondition might fail
+--> probe.ads:16:19
+   16 |              Post => Value = Value'Old + 2;
+      |                      ^~~~~~~~~~~~~~~~~~~~~
+      + provers gave up before completing the proof
+
+ medium: overflow check might fail, cannot prove upper bound for Value'Old + 2
+--> probe.ads:16:37
+   16 |              Post => Value = Value'Old + 2;
+      |                              ~~~~~~~~~~^~~
+      + reason for check: result of addition must fit in a 32-bits machine integer
+      + possible fix: use pragma Overflow_Mode or switch -gnato13 or unit SPARK.Big_Integers
+      + provers gave up before completing the proof
+

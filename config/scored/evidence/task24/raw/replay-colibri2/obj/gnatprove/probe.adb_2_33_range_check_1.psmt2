@@ -1,0 +1,226 @@
+;; produced by local colibri2.drv ;;
+(set-logic ALL)
+(set-info :smt-lib-version 2.6)
+;;; SMT-LIB2: integer arithmetic
+(declare-sort string 0)
+
+(declare-datatypes ((tuple0 0))
+  (((Tuple0))))
+
+(declare-sort us_private 0)
+
+;; "private__bool_eq"
+(declare-fun private__bool_eq (us_private
+  us_private) Bool)
+
+(declare-const us_null_ext__ us_private)
+
+(declare-sort us_type_of_heap 0)
+
+(declare-datatypes ((us_type_of_heap__ref 0))
+  (((us_type_of_heap__refqtmk (us_type_of_heap__content us_type_of_heap)))))
+
+(declare-sort us_image 0)
+
+(declare-datatypes ((int__ref 0))
+  (((int__refqtmk (int__content Int)))))
+
+(declare-datatypes ((bool__ref 0))
+  (((bool__refqtmk (bool__content Bool)))))
+
+(declare-datatypes ((us_fixed__ref 0))
+  (((us_fixed__refqtmk (us_fixed__content Int)))))
+
+(declare-datatypes ((real__ref 0))
+  (((real__refqtmk (real__content Real)))))
+
+(declare-datatypes ((us_private__ref 0))
+  (((us_private__refqtmk (us_private__content us_private)))))
+
+;; "int__ref___projection"
+(define-fun int__ref___projection ((a int__ref)) Int
+  (int__content a))
+
+;; "__fixed__ref___projection"
+(define-fun us_fixed__ref___projection ((a us_fixed__ref)) Int
+  (us_fixed__content a))
+
+;; "bool__ref___projection"
+(define-fun bool__ref___projection ((a bool__ref)) Bool
+  (bool__content a))
+
+;; "real__ref___projection"
+(define-fun real__ref___projection ((a real__ref)) Real
+  (real__content a))
+
+;; "__private__ref___projection"
+(define-fun us_private__ref___projection ((a us_private__ref)) us_private
+  (us_private__content a))
+
+(declare-sort integer 0)
+
+;; "integer'int"
+(declare-fun integerqtint (integer) Int)
+
+;; "integer'axiom"
+(assert
+  (forall ((i integer))
+    (and
+      (<= (- 2147483648) (integerqtint i))
+      (<= (integerqtint i) 2147483647))))
+
+;; "integer'maxInt"
+(define-fun integerqtmaxInt () Int
+  2147483647)
+
+;; "integer'minInt"
+(define-fun integerqtminInt () Int
+  (- 2147483648))
+
+;; "integer'eq"
+(define-fun integerqteq ((a integer) (b integer)) Bool
+  (= (integerqtint a) (integerqtint b)))
+
+;; "integer'inj"
+(assert (forall ((a integer) (b integer)) (=> (integerqteq a b) (= a b))))
+
+;; "first"
+(define-fun first () Int
+  (- 2147483648))
+
+;; "last"
+(define-fun last () Int
+  2147483647)
+
+;; "in_range"
+(define-fun in_range ((x Int)) Bool
+  (and (<= first x) (<= x last)))
+
+;; "bool_eq"
+(define-fun bool_eq ((x Int) (y Int)) Bool
+  (ite (= x y) true false))
+
+;; "attr__ATTRIBUTE_IMAGE"
+(declare-fun attr__ATTRIBUTE_IMAGE (Int) us_image)
+
+;; "attr__ATTRIBUTE_VALUE__pre_check"
+(declare-fun attr__ATTRIBUTE_VALUE__pre_check (us_image) Bool)
+
+;; "attr__ATTRIBUTE_VALUE"
+(declare-fun attr__ATTRIBUTE_VALUE (us_image) Int)
+
+;; "user_eq"
+(declare-fun user_eq (integer
+  integer) Bool)
+
+(declare-const dummy integer)
+
+;; "dynamic_property"
+(define-fun dynamic_property ((f Int) (l Int) (x Int)) Bool
+  (in_range x))
+
+(declare-datatypes ((integer__ref 0))
+  (((integer__refqtmk (integer__content integer)))))
+
+;; "integer__ref_integer__content__projection"
+(define-fun integer__ref_integer__content__projection ((a integer__ref)) integer
+  (integer__content a))
+
+;; "dynamic_invariant"
+(define-fun dynamic_invariant ((temp___expr_18 Int) (temp___is_init_14 Bool) (temp___skip_constant_15 Bool) (temp___do_toplevel_16 Bool) (temp___do_typ_inv_17 Bool)) Bool
+  (dynamic_property first last temp___expr_18))
+
+(declare-sort small 0)
+
+;; "small'int"
+(declare-fun smallqtint (small) Int)
+
+;; "small'axiom"
+(assert
+  (forall ((i small)) (and (<= 0 (smallqtint i)) (<= (smallqtint i) 10))))
+
+;; "small'maxInt"
+(define-fun smallqtmaxInt () Int
+  10)
+
+;; "small'minInt"
+(define-fun smallqtminInt () Int
+  0)
+
+;; "small'eq"
+(define-fun smallqteq ((a small) (b small)) Bool
+  (= (smallqtint a) (smallqtint b)))
+
+;; "small'inj"
+(assert (forall ((a small) (b small)) (=> (smallqteq a b) (= a b))))
+
+;; "first"
+(define-fun first1 () Int
+  0)
+
+;; "last"
+(define-fun last1 () Int
+  10)
+
+;; "in_range"
+(define-fun in_range1 ((x Int)) Bool
+  (and (<= first1 x) (<= x last1)))
+
+;; "bool_eq"
+(define-fun bool_eq1 ((x Int) (y Int)) Bool
+  (ite (= x y) true false))
+
+;; "attr__ATTRIBUTE_IMAGE"
+(declare-fun attr__ATTRIBUTE_IMAGE1 (Int) us_image)
+
+;; "attr__ATTRIBUTE_VALUE__pre_check"
+(declare-fun attr__ATTRIBUTE_VALUE__pre_check1 (us_image) Bool)
+
+;; "attr__ATTRIBUTE_VALUE"
+(declare-fun attr__ATTRIBUTE_VALUE1 (us_image) Int)
+
+;; "user_eq"
+(declare-fun user_eq1 (small
+  small) Bool)
+
+(declare-const dummy1 small)
+
+;; "dynamic_property"
+(define-fun dynamic_property1 ((f Int) (l Int) (x Int)) Bool
+  (in_range1 x))
+
+(declare-datatypes ((small__ref 0))
+  (((small__refqtmk (small__content small)))))
+
+;; "small__ref_small__content__projection"
+(define-fun small__ref_small__content__projection ((a small__ref)) small
+  (small__content a))
+
+;; "dynamic_invariant"
+(define-fun dynamic_invariant1 ((temp___expr_172 Int) (temp___is_init_168 Bool) (temp___skip_constant_169 Bool) (temp___do_toplevel_170 Bool) (temp___do_typ_inv_171 Bool)) Bool
+  (dynamic_property1 first1 last1 temp___expr_172))
+
+;; Goal "def'vc"
+;; File "probe.ads", line 1, characters 0-0
+(assert
+  (not
+  (forall ((state Int))
+    (=>
+      (= state 0)
+      (=>
+        (dynamic_invariant state true false true true)
+        (forall ((seed Int))
+          (=>
+            (= seed 1)
+            (=>
+              (dynamic_invariant seed true false true true)
+              (=>
+                (in_range1 seed)
+                (forall ((spec_value Int))
+                  (=>
+                    (= spec_value seed)
+                    (=>
+                      (dynamic_invariant1 spec_value true false true true)
+                      (<= first1 seed)))))))))))))
+
+(check-sat)

@@ -1,0 +1,15 @@
+ info: overflow check proved (Verus_Z3: 2 VC in max 0.0 seconds and 334 steps)
+--> probe.adb:6:22
+
+ info: data dependencies proved
+--> probe.ads:8:11
+
+ info: flow dependencies proved
+--> probe.ads:9:11
+
+ info: postcondition proved (Verus_Z3: 1 VC in max 0.0 seconds and 77 steps)
+--> probe.ads:11:19
+
+ info: overflow check proved (Verus_Z3: 2 VC in max 0.0 seconds and 77 steps)
+--> probe.ads:11:37
+

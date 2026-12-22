@@ -1,0 +1,149 @@
+module Standard__integer [@GNAT-comment:Module for axiomatizing type "integer", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type integer = <range -2147483648 2147483647>
+  
+  val function first : int
+    ensures { result = ((- 2147483648) : int) }
+  
+  val function last : int
+    ensures { result = (2147483647 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = integer,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type integer__ref = { mutable integer__content : integer }
+  
+  function integer__ref_integer__content__projection (a: integer__ref) : integer =
+    a.integer__content
+  
+  meta "model_projection" function integer__ref_integer__content__projection
+  
+  meta "inline:no" function integer__ref_integer__content__projection
+  
+  val integer__havoc (x: integer__ref) : unit
+    writes { x }
+end
+
+module Standard__integer___axiom [@GNAT-comment:Module giving axioms for type "integer", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__integer as Standard__integer
+  
+  predicate dynamic_invariant (temp___expr_18: int) (temp___is_init_14: bool) (temp___skip_constant_15: bool) (temp___do_toplevel_16: bool) (temp___do_typ_inv_17: bool) =
+    [@rac:call_id:1]
+    (Standard__integer.dynamic_property
+       Standard__integer.first
+       Standard__integer.last
+       temp___expr_18)
+  
+  val dynamic_invariant (temp___expr_18: int) (temp___is_init_14: bool) (temp___skip_constant_15: bool) (temp___do_toplevel_16: bool) (temp___do_typ_inv_17: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_18 : int)
+                   (temp___is_init_14 : bool)
+                   (temp___skip_constant_15 : bool)
+                   (temp___do_toplevel_16 : bool)
+                   (temp___do_typ_inv_17 : bool)) }
+end
+
+module Probe__good__value [@GNAT-comment:Module for defining a ref holding the value of variable "value" defined at probe.ads:7, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val value [@model_projected] [@name:Value] [@model_trace:919] [#"probe.ads" 7 0 7 0] : 
+    int__ref
+end
+
+module Probe__good__subprogram_def [@GNAT-comment:Module for checking contracts and absence of run-time errors in subprogram "good" defined at probe.ads:7, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__integer as Standard__integer
+  use Standard__integer___axiom as Standard__integer___axiom
+  use Probe__good__value as Probe__good__value
+  
+  let def [#"probe.ads" 7 0 7 0] (__void_param : unit)
+    requires { [#"probe.ads" 7 0 7 0] true }
+    ensures { [#"probe.ads" 7 0 7 0]
+              [#"probe.ads" 11 0 11 0]
+              [@GP_Check:5:VC_POSTCONDITION:probe.ads:11:19]
+              [@GP_Shape:pragargs__cmp]
+              [@model_vc_post]
+              ((Probe__good__value.value.int__content)
+                 = ([@rac:call_id:2]
+                    ((old (Probe__good__value.value.int__content))
+                       + (1 : int)))) }
+  = [@vc:divergent]
+    (([@GNAT-comment:Assume dynamic invariants of inputs of the subprogram probe.ads:7]
+      ());
+     assume {
+       [@rac:call_id:3]
+       (Standard__integer___axiom.dynamic_invariant
+          (Probe__good__value.value.int__content)
+          True
+          False
+          True
+          True) };
+     ([@GNAT-comment:Assume moved pointers in outputs of the subprogram probe.ads:7]
+      ());
+     ([@GNAT-comment:Check for RTE in the Pre of the subprogram probe.ads:7]
+      ());
+     (begin
+        ensures { true }
+        [@rac:call_id:4]
+        (let _ =
+           let _ =
+             ((Probe__good__value.value.int__content) < (2147483647 : int)) in
+           () in
+         ())
+      end);
+     ([@GNAT-comment:Assume Pre of the subprogram probe.ads:7] ());
+     assume {
+       ((Probe__good__value.value.int__content) < (2147483647 : int)) };
+     (let temp___old_183 [@mlw:proxy_symbol] [@introduced] =
+        Probe__good__value.value.int__content in
+      (try
+         ([#"probe.adb" 6 0 6 0]
+          [#"probe.adb" 6 0 6 0]
+          (Probe__good__value.value.int__content <-
+             ([#"probe.adb" 6 0 6 0]
+              [@vc:annotation]
+              [@GP_Check:3:VC_OVERFLOW_CHECK:probe.adb:6:22]
+              [@GP_Shape:value_assign__add]
+              [@rac:call_id:6]
+              (Standard__integer.range_check_
+                 ([@rac:call_id:5]
+                  ((Probe__good__value.value.int__content) + (1 : int)))))));
+         (raise Return__exc)
+       with Return__exc -> ()
+       end);
+      (begin
+         ensures { true }
+         [@rac:call_id:9]
+         (let _ =
+            let _ =
+              ((Probe__good__value.value.int__content)
+                 = ([#"probe.ads" 11 0 11 0]
+                    [@GP_Check:4:VC_OVERFLOW_CHECK:probe.ads:11:37]
+                    [@vc:annotation]
+                    [@GP_Shape:pragargs__cmp__add]
+                    [@rac:call_id:8]
+                    (Standard__integer.range_check_
+                       ([@rac:call_id:7] (temp___old_183 + (1 : int)))))) in
+            () in
+          ())
+       end)))
+end

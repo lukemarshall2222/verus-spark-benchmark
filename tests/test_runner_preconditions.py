@@ -324,7 +324,7 @@ def configured_corpus() -> tuple[Config, Any, Any]:
     return (
         replace(
             config,
-            image_locks=ImageLockSet(2, (*config.image_locks.locks, lock)),
+            image_locks=config.image_locks.with_lock(lock),
             scored_manifest_status="approved",
             scored_hardware_manifest=manifest,
         ),

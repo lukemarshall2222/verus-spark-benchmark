@@ -77,6 +77,26 @@ def test_scored_lock_round_trip_preserves_manifest_and_identity_fields() -> None
     assert selected.hardware_manifest_id == "scored-hardware-v1"
 
 
+def test_materialized_lock_removes_matching_external_prerequisite() -> None:
+    candidate = _scored_lock()
+    blocker = ExternalPrerequisite(
+        case_id="task24.3-verus-parser-linux-arm64",
+        execution_profile="ordinary",
+        image_role="parser",
+        tool="verus",
+        platform="linux/arm64",
+        closure="Verus parser closure",
+        prerequisite="verified release input unavailable",
+        required_inputs=("archive SHA-256",),
+        sources=("verified public release",),
+        hardware_manifest_id="scored-hardware-v1",
+        hardware_manifest_content_hash="5" * 64,
+    )
+    updated = ImageLockSet(2, (), (blocker,)).with_lock(candidate)
+    assert updated.locks == (candidate,)
+    assert updated.external_prerequisites == ()
+
+
 def test_scored_lock_and_blocker_require_approved_hardware_reference() -> None:
     missing_reference = OCIPlatformIdentity(
         execution_profile="ordinary",

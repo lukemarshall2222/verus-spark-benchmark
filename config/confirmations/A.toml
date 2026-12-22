@@ -1,12 +1,16 @@
 item = "A"
-status = "unconfirmed"
-tool_version = "pilot-to-pin"
-image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
-evidence_artifact_hashes = []
+status = "confirmed"
+tool_version = "FSF 16.2.0"
+image_digest = "localhost/spark-toolchain@sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+evidence_artifact_hashes = ["0f20ff3e8d1e6974da2efed81aff1bda67fab2b458fae4c82ebbddd1e78d1c70", "5c11dc5bad73cd52c22ee916212c5aa768bde9860821cbcfdc527a6127123c33", "92d0a4dbf635c7a56f04857ee102c5532a62c59ed76a148f41082be31a335b7f", "af26b286b5636ce7cbe35b6c7a86b4dc63d5a8bb8ef8cafe3dea9861d1d1f379"]
 [values]
-summary_path = "gnatprove/gnatprove.out"
-spark_files_path = "gnatprove/*.spark"
-sarif_path = "gnatprove/gnatprove.sarif"
-preferred_goal_source = "sarif"
+summary_path = "obj/gnatprove/gnatprove.out"
+spark_files_path = "obj/gnatprove/*.spark"
+sarif_path = "obj/gnatprove/gnatprove.sarif"
+summary_columns = "Total,Flow,Provers,Justified,Unproved"
+sarif_version = "2.1.0"
+preferred_goal_source = "spark"
+spark_field_map = "rule->check_kind,entity->enclosing_unit,check_file/check_line/check_col->location,check_tree.proof_attempts->prover/result/steps/time,how_proved->proof_source"
 output_header = true
-elaboration_node_mapping = "pilot-to-confirm"
+elaboration_attribution = "package entity plus check_file"
+elaboration_node_mapping = "spec-file package checks -> P'Elab_Spec; body-file package checks -> P'Elab_Body"

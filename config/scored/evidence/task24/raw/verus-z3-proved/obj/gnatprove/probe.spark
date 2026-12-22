@@ -1,0 +1,265 @@
+{
+  "assumptions": [
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_POST"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_EFFECTS"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_AORTE"
+      }
+    }
+  ],
+  "entities": {
+    " 1": {
+      "name": "Probe.Good",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "probe.ads",
+          "line": 7
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "check_tree": {
+      },
+      "col": 11,
+      "entity": 1,
+      "file": "probe.ads",
+      "how_proved": "flow",
+      "line": 8,
+      "message": {
+        "text": "data dependencies proved"
+      },
+      "msg_id": 0,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 11,
+      "entity": 1,
+      "file": "probe.ads",
+      "how_proved": "flow",
+      "line": 9,
+      "message": {
+        "text": "flow dependencies proved"
+      },
+      "msg_id": 1,
+      "rule": "DEPENDS_WRONG",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+    {
+      "check_col": 22,
+      "check_file": "probe.adb",
+      "check_line": 6,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "Verus_Z3": {
+              "result": "Valid",
+              "steps": 148,
+              "time": 9.77000000000000E-04
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "Verus_Z3": {
+              "result": "Valid",
+              "steps": 334,
+              "time": 2.10400000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 22,
+      "entity": 1,
+      "file": "probe.adb",
+      "how_proved": "prover",
+      "line": 6,
+      "message": {
+        "text": "overflow check proved (Verus_Z3: 2 VC in max 0.0 seconds and 334 steps)"
+      },
+      "msg_id": 2,
+      "rule": "VC_OVERFLOW_CHECK",
+      "severity": "info",
+      "stats": {
+        "Verus_Z3": {
+          "count": 2,
+          "max_steps": 334,
+          "max_time": 2.10399995557964E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 37,
+      "check_file": "probe.ads",
+      "check_line": 11,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "Verus_Z3": {
+              "result": "Valid",
+              "steps": 77,
+              "time": 1.00000000000000E-06
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "Verus_Z3": {
+              "result": "Valid",
+              "steps": 77,
+              "time": 2.02600000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 37,
+      "entity": 1,
+      "file": "probe.ads",
+      "how_proved": "prover",
+      "line": 11,
+      "message": {
+        "text": "overflow check proved (Verus_Z3: 2 VC in max 0.0 seconds and 77 steps)"
+      },
+      "msg_id": 3,
+      "rule": "VC_OVERFLOW_CHECK",
+      "severity": "info",
+      "stats": {
+        "Verus_Z3": {
+          "count": 2,
+          "max_steps": 77,
+          "max_time": 2.02600006014109E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 19,
+      "check_file": "probe.ads",
+      "check_line": 11,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "Verus_Z3": {
+              "result": "Valid",
+              "steps": 77,
+              "time": 2.79300000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 19,
+      "entity": 1,
+      "file": "probe.ads",
+      "how_proved": "prover",
+      "line": 11,
+      "message": {
+        "text": "postcondition proved (Verus_Z3: 1 VC in max 0.0 seconds and 77 steps)"
+      },
+      "msg_id": 4,
+      "rule": "VC_POSTCONDITION",
+      "severity": "info",
+      "stats": {
+        "Verus_Z3": {
+          "count": 1,
+          "max_steps": 77,
+          "max_time": 2.79300007969141E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 2.46000010520220E-04,
+      "gnatwhy3.init": 2.15516999363899E-01,
+      "gnatwhy3.register_vcs": 8.82998981978744E-04,
+      "gnatwhy3.run_vcs": 3.00000010611257E-06,
+      "gnatwhy3.save_session": 4.10998996812850E-04,
+      "gnatwhy3.schedule_vcs": 2.34299898147583E-03,
+      "gnatwhy3.transformations.detect_polymorphism": 3.89989982068073E-05,
+      "gnatwhy3.transformations.discriminate_if_poly": 1.99900000552589E-06,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 1.12000001536217E-04,
+      "gnatwhy3.transformations.eliminate_builtin": 1.16000002890360E-04,
+      "gnatwhy3.transformations.eliminate_epsilon": 4.99989982927218E-05,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 5.60000007681083E-05,
+      "gnatwhy3.transformations.eliminate_inductive": 5.90000017837156E-05,
+      "gnatwhy3.transformations.eliminate_literal": 5.60000007681083E-05,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 1.99900000552589E-06,
+      "gnatwhy3.transformations.inline_trivial": 1.83299905620515E-03,
+      "gnatwhy3.transformations.introduce_premises": 2.70999007625505E-04,
+      "gnatwhy3.transformations.remove_unused": 4.09000000217929E-04,
+      "gnatwhy3.transformations.simplify_formula": 1.44000005093403E-04,
+      "gnatwhy3.transformations.split_goal_wp_conj": 5.00000023748726E-04
+    },
+    "global": {
+      "flow analysis": 2.55999999353662E-04,
+      "globals (advanced)": 1.61999996635132E-04,
+      "globals (basic)": 1.08000000182074E-04,
+      "init_why_sections": 2.84000008832663E-04,
+      "marking": 8.70000003487803E-05,
+      "properties (advanced)": 1.40000001920271E-05,
+      "translation of standard": 8.90000024810433E-04
+    }
+  },
+  "warn_error": [
+  ]
+}

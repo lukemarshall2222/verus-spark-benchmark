@@ -15,7 +15,7 @@ from harness.config.model import Config
 from harness.corpus.accept import Accepted, accept_task
 from harness.corpus.loader import load_corpus
 from harness.corpus.model import AcceptedTaskVersion
-from harness.development.platforms import ImageLockSet, OCIPlatformIdentity
+from harness.development.platforms import OCIPlatformIdentity
 from harness.metrics.collect import SolutionInputs
 from harness.records import InvocationRecord, RunRecord
 from harness.runner.assemble import (
@@ -215,7 +215,7 @@ def scored_config(config: Config) -> Config:
     )
     return replace(
         config,
-        image_locks=ImageLockSet(2, (*config.image_locks.locks, lock)),
+        image_locks=config.image_locks.with_lock(lock),
         scored_manifest_status="approved",
         scored_hardware_manifest=manifest,
     )

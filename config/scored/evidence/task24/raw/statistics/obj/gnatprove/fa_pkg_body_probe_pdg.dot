@@ -1,0 +1,45 @@
+// fa_pkg_body_probe_pdg
+digraph G {
+   graph [splines=True];
+   edge [labelfloat=True];
+    1 [label="start\n<VId: 1>",shape="plaintext"];
+    2 [label="helper end\n<VId: 2>",shape="plaintext"];
+    6 [label="null\nVU: {null}\n<VId: 6>",shape="plaintext",fontcolor="chartreuse"];
+    10 [label="State'initial\nVD: {State}\n<VId: 10>",shape="plaintext",fontcolor="red"];
+    11 [label="State'final\nVU: {State}\n<VId: 11>",shape="plaintext",fontcolor="blue"];
+    12 [label="state : integer := 0;\nVD: {State}\n<VId: 12>"];
+    13 [label="object declarationstate : integer := 0;\ndeclares: {State}\n<VId: 13>"];
+    14 [label="subtype small is integer range 0 .. 10;\n<VId: 14>"];
+    15 [label="Seed'initial\nVD: {Seed}\n<VId: 15>",shape="plaintext",fontcolor="red"];
+    16 [label="Seed'final\nVU: {Seed}\n<VId: 16>",shape="plaintext",fontcolor="blue"];
+    17 [label="seed : integer := 1;\nVD: {Seed}\n<VId: 17>"];
+    18 [label="object declarationseed : integer := 1;\ndeclares: {Seed}\n<VId: 18>"];
+    19 [label="Spec_Value'initial\nVD: {Spec_Value}\n<VId: 19>",shape="plaintext",fontcolor="red"];
+    20 [label="Spec_Value'final\nVU: {Spec_Value}\n<VId: 20>",shape="plaintext",fontcolor="blue"];
+    21 [label="spec_value : small := small({seed});\nVU: {Seed}\nVD: {Spec_Value}\n<VId: 21>"];
+    22 [label="object declarationspec_value : small := small({seed});\ndeclares: {Spec_Value}\n<VId: 22>"];
+    33 [label="Body_Value'initial\nVD: {Body_Value}\n<VId: 33>",shape="plaintext",fontcolor="red"];
+    34 [label="Body_Value'final\nVU: {Body_Value}\n<VId: 34>",shape="plaintext",fontcolor="blue"];
+    35 [label="body_value : small := small({seed});\nVU: {Seed}\nVD: {Body_Value}\n<VId: 35>"];
+    36 [label="object declarationbody_value : small := small({seed});\ndeclares: {Body_Value}\n<VId: 36>"];
+    37 [label="body_value := small({seed});\nVU: {Seed}\nVD: {Body_Value}\n<VId: 37>"];
+
+    1 ->  2 [arrowType="normal"];
+    1 ->  12 [arrowType="normal"];
+    1 ->  13 [arrowType="normal"];
+    1 ->  14 [arrowType="normal"];
+    1 ->  17 [arrowType="normal"];
+    1 ->  18 [arrowType="normal"];
+    1 ->  21 [arrowType="normal"];
+    1 ->  22 [arrowType="normal"];
+    1 ->  35 [arrowType="normal"];
+    1 ->  36 [arrowType="normal"];
+    1 ->  37 [arrowType="normal"];
+    12 ->  11 [arrowType="normal",color="red",fontcolor="red"];
+    17 ->  16 [arrowType="normal",color="red",fontcolor="red"];
+    17 ->  21 [arrowType="normal",color="red",fontcolor="red"];
+    17 ->  35 [arrowType="normal",color="red",fontcolor="red"];
+    17 ->  37 [arrowType="normal",color="red",fontcolor="red"];
+    21 ->  20 [arrowType="normal",color="red",fontcolor="red"];
+    37 ->  34 [arrowType="normal",color="red",fontcolor="red"];
+}

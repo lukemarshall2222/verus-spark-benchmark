@@ -169,8 +169,7 @@ class GuestProbe:
         podman_info = self._runner.guest_podman_info()
         if podman_info.returncode != 0 or not podman_info.stdout.strip():
             raise GuestProbeError(
-                "guest Podman probe failed: "
-                + (podman_info.stderr.strip() or "no output")
+                "guest Podman probe failed: " + (podman_info.stderr.strip() or "no output")
             )
         cgroup_version, rootless = _podman_info(podman_info.stdout)
         if cgroup_version != "v2":

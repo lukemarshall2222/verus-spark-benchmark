@@ -1,16 +1,54 @@
-# syntax=docker/dockerfile:1
-# SPARK_BASE must be an already-present OCI reference pinned by sha256 digest.
+# syntax=docker/dockerfile:1.7
+# SPARK_BASE is the selected native linux/arm64 Python base platform manifest.
 ARG SPARK_BASE
 FROM ${SPARK_BASE}
 ARG GNAT_VERSION
 ARG GNATPROVE_VERSION
-ARG ADA_FORMATTER=gnatformat
-RUN test -n "${GNAT_VERSION}" && gnat --version | grep -F "${GNAT_VERSION}" \
+ARG GNATFORMAT_VERSION
+ARG LIBADALANG_VERSION
+ARG VERUS_Z3_VERSION
+ARG COLIBRI_VERSION
+ARG SPARK_ARCHIVE_SHA256
+ARG GNATFORMAT_ARCHIVE_SHA256
+ARG LIBADALANG_ARCHIVE_SHA256
+ARG VERUS_Z3_ARCHIVE_SHA256
+ARG COLIBRI_ARCHIVE_SHA256
+RUN --mount=type=secret,id=spark_closure,required=true \
+    printf '%s  %s\n' "${SPARK_ARCHIVE_SHA256}" /run/secrets/spark_closure | sha256sum --check --strict \
+ && mkdir -p /opt/spark \
+ && tar --extract --gzip --file=/run/secrets/spark_closure --directory=/opt/spark --no-same-owner
+RUN --mount=type=secret,id=gnatformat_closure,required=true \
+    printf '%s  %s\n' "${GNATFORMAT_ARCHIVE_SHA256}" /run/secrets/gnatformat_closure | sha256sum --check --strict \
+ && mkdir -p /opt/gnatformat \
+ && tar --extract --gzip --file=/run/secrets/gnatformat_closure --directory=/opt/gnatformat --no-same-owner
+RUN --mount=type=secret,id=libadalang_closure,required=true \
+    printf '%s  %s\n' "${LIBADALANG_ARCHIVE_SHA256}" /run/secrets/libadalang_closure | sha256sum --check --strict \
+ && mkdir -p /opt/lal-python \
+ && tar --extract --gzip --file=/run/secrets/libadalang_closure --directory=/opt/lal-python --no-same-owner
+RUN --mount=type=secret,id=verus_z3_closure,required=true \
+    printf '%s  %s\n' "${VERUS_Z3_ARCHIVE_SHA256}" /run/secrets/verus_z3_closure | sha256sum --check --strict \
+ && mkdir -p /opt/verus-z3 \
+ && tar --extract --gzip --file=/run/secrets/verus_z3_closure --directory=/opt/verus-z3 --no-same-owner
+RUN --mount=type=secret,id=colibri_closure,required=true \
+    printf '%s  %s\n' "${COLIBRI_ARCHIVE_SHA256}" /run/secrets/colibri_closure | sha256sum --check --strict \
+ && mkdir -p /opt/colibri2 \
+ && tar --extract --gzip --file=/run/secrets/colibri_closure --directory=/opt/colibri2 --no-same-owner \
+ && cp /opt/colibri2/bin/colibri2 /opt/spark/libexec/spark/bin/colibri2
+ENV PATH="/opt/spark/bin:/opt/spark/libexec/spark/bin:/opt/gnatformat/bin:/opt/verus-z3/bin:/opt/colibri2/bin:${PATH}" \
+    PYTHONPATH="/opt/lal-python:/opt/harness/src" \
+    LD_LIBRARY_PATH="/opt/lal-python/libadalang:/opt/colibri2/lib:/opt/spark/libexec/spark/lib"
+RUN test -n "${GNAT_VERSION}" && gcc --version | grep -F "${GNAT_VERSION}" \
  && test -n "${GNATPROVE_VERSION}" && gnatprove --version | grep -F "${GNATPROVE_VERSION}" \
- && command -v "${ADA_FORMATTER}" >/dev/null \
- && python3 -c 'import libadalang; print(libadalang.__version__)'
+ && test -n "${GNATFORMAT_VERSION}" && gnatformat --version | grep -F "${GNATFORMAT_VERSION}" \
+ && test -n "${LIBADALANG_VERSION}" && python3 -c 'import libadalang as lal; unit = lal.AnalysisContext().get_from_buffer("probe.ads", "package Probe is end Probe;"); assert unit.root is not None and not unit.diagnostics' \
+ && test -n "${VERUS_Z3_VERSION}" && verus-z3 --version | grep -F "${VERUS_Z3_VERSION}" \
+ && test -n "${COLIBRI_VERSION}" && colibri2 --version | grep -F "${COLIBRI_VERSION}" \
+ && gprbuild --version >/dev/null
 COPY src/harness /opt/harness/src/harness
-ENV PYTHONPATH=/opt/harness/src
-RUN python3 -m harness.parsers.ada_lal --help >/dev/null
+RUN python3 /opt/harness/src/harness/parsers/ada_lal.py --help >/dev/null
 LABEL org.opencontainers.image.title="SPARK benchmark toolchain" \
-      org.verus-spark-benchmark.network="disabled-at-runtime"
+      org.verus-spark-benchmark.network="disabled-at-runtime" \
+      org.verus-spark-benchmark.gnatprove.version="${GNATPROVE_VERSION}" \
+      org.verus-spark-benchmark.libadalang.version="${LIBADALANG_VERSION}" \
+      org.verus-spark-benchmark.verus-z3.version="${VERUS_Z3_VERSION}" \
+      org.verus-spark-benchmark.colibri.version="${COLIBRI_VERSION}"

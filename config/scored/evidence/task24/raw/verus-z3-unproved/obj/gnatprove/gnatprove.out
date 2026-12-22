@@ -1,0 +1,43 @@
+date               : 2026-12-22T22:17:59Z
+gnatprove version  : FSF 16.2.0
+host               : Linux 64 bits
+command line       : gnatprove -Pfixture.gpr -U -f -k --mode=all --steps=100000 --timeout=10 --memlimit=1024 --proof=per_check:lazy --counterexamples=off --proof-warnings=off -j6 --output-header --why3-conf=/tmp/task24-gnatprove-_k7q27c0/verus-z3.conf --prover=verus_z3 --limit-name=Bad --checks-as-errors=on --report=statistics
+ Proof_Switches attribute:
+
+
+=========================
+Summary of SPARK analysis
+=========================
+
+-------------------------------------------------------------------------------
+SPARK Analysis results        Total       Flow   Provers   Justified   Unproved
+-------------------------------------------------------------------------------
+Data Dependencies                 1          1         .           .          .
+Flow Dependencies                 1          1         .           .          .
+Initialization                    .          .         .           .          .
+Non-Aliasing                      .          .         .           .          .
+Run-time Checks                   2          .         .           .          2
+Assertions                        .          .         .           .          .
+Functional Contracts              1          .         .           .          1
+LSP Verification                  .          .         .           .          .
+Termination                       .          .         .           .          .
+Concurrency                       .          .         .           .          .
+-------------------------------------------------------------------------------
+Total                             5    2 (40%)         .           .    3 (60%)
+
+
+max steps used for successful proof: 0
+
+============================
+Most difficult proved checks
+============================
+
+No check found with max time greater than 1 second
+
+========================
+Detailed analysis report
+========================
+
+Analyzed 1 unit
+in unit probe, 1 subprograms and packages out of 1 analyzed
+  Probe.Bad at probe.ads:13 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and not proved, 0 checks out of 3 proved

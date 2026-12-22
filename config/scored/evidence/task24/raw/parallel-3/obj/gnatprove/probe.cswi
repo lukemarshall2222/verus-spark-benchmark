@@ -1,0 +1,9 @@
+20261222221802
+-c
+-x
+ada
+-gnatA
+-gnat2022
+-gnata
+-gnatc
+-gnates=/tmp/task24-gnatprove-_k7q27c0/parallel-3/obj/gnatprove/ca1487de.tmp

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task": "24",
+  "execution_profile": "ordinary",
+  "platform": "linux/arm64",
+  "hardware_manifest_id": "mac16-7-m4pro-scbench-study-v1",
+  "hardware_manifest_content_hash": "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590",
+  "base_image": {
+    "reference": "docker.io/library/python:3.12-slim-trixie",
+    "index_digest": "sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14",
+    "platform_manifest_digest": "sha256:94f81d83e0b4004eac3b36d9895112740bd9d5524a2981fe6fb7b3e4324f7170",
+    "config_digest": "sha256:cdb18f199a08339bec8793e16f9c38251d7b91fd1dcf76461279f78aaf069cad",
+    "platform": {"os": "linux", "architecture": "arm64", "variant": "v8"},
+    "observed_version": "Python 3.12.16 / Debian trixie-slim"
+  },
+  "public_inputs": [
+    {
+      "id": "gnatprove-source",
+      "url": "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnatprove-16.2.0-1/gnatprove-aarch64-linux-16.2.0-1.tar.gz",
+      "sha256": "b8da8c81429a1a5b85d1fa01e120044010ef9ba0739f9510aaad621d0fbcc2fa",
+      "hash_source": "Alire stable index at commit 6d95a78903013b9a66db24d2ce153a2dfb993540",
+      "license": "GPL-3.0-or-later",
+      "platform": "linux/arm64",
+      "source_archive_links_inspected": 38
+    },
+    {
+      "id": "gnatformat-source",
+      "url": "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnatformat-26.0-1/gnatformat-aarch64-linux-26.0-1.tar.gz",
+      "sha256": "666065170ff46d336527e4eeaf96724931e078b4608812d9f450399601cdaedc",
+      "hash_source": "GitHub release asset digest",
+      "license": "MIT OR Apache-2.0 WITH LLVM-exception",
+      "platform": "linux/arm64"
+    },
+    {
+      "id": "libadalang-source",
+      "url": "https://github.com/AdaCore/libadalang/releases/download/v26.0.0/libadalang-26.0.0.tar.gz",
+      "sha512": "75276b8d59cc68900d31bfe4962cb3c4bcb9405b75c21492c14a2c5471c4e644b21feac17acc28783bb060d31d1794ea0aa6b22aacaf8fa05b8408baf4f7e293",
+      "hash_source": "Alire stable index at commit 6d95a78903013b9a66db24d2ce153a2dfb993540",
+      "license": "Apache-2.0 WITH LLVM-exception"
+    },
+    {
+      "id": "verus-release",
+      "url": "https://github.com/verus-lang/verus/releases/download/release/0.2026.12.06.d8ac11a/verus-0.2026.12.06.d8ac11a-arm64-linux.zip",
+      "sha256": "c3efc923d46dbfa1020ef208474613302580981d8f8f289b71172382f68b7828",
+      "hash_source": "GitHub release asset digest",
+      "release_commit": "d8ac11accc6e2977d3f2b528d81cca437b47f18f",
+      "platform": "linux/arm64",
+      "pinned_z3_version": "4.16.0"
+    },
+    {
+      "id": "colibri2-opam-source",
+      "url": "https://git.frama-c.com/api/v4/projects/879/packages/generic/colibri2/0.3.3/colibri2-0.3.3.tbz",
+      "sha256": "db4c79c00e02a9bd437844ca49b328938a4b774e7a7bd24a8d9e1eaba04f5abc",
+      "sha512": "1fd0eca1aac1cda92828f8691765eca02a00e90c7758d33347436f4ae580776877121102d505ee72c4b68a55d1d6b591a29258616971ca80fba4d17e2c507d2e",
+      "opam_record_sha256": "f660a397beddcd1fe1690c0f7d0c0b7b4ed7e4a2768f99865cd347ec6321231c",
+      "source_commit": "091be73fb575509bc7d8076903c07f0c5927231e",
+      "license": "LGPL-2.1",
+      "why3_required_version": "0.3.3"
+    }
+  ],
+  "sealed_inputs": [
+    {"id": "spark_closure", "archive_sha256": "e9137485ace7f4f01da15b7f6a65dcb30780bc5dcdd987cef45ec09159749b0d", "manifest_sha256": "e775d5aabd454f40b10264c2796d23cb301b2fb3bdd703c4696e95663387a804", "regular_file_count": 7502},
+    {"id": "gnatformat_closure", "archive_sha256": "7c6a823519275287c5b94e7ce5e60fd3073132ddc3ba16aecbc650b83ca1cb29", "manifest_sha256": "c353d9a7d8844630f8d22ee245b7e7a322997c8c162ce66fab4007e0dea503d9", "regular_file_count": 20},
+    {"id": "libadalang_closure", "archive_sha256": "7d0a1437f8496a72c0d1491904a812a94d22cd1feb068288b354f2836805db82", "manifest_sha256": "0c397f456c9a9636fa19b75a866c0f462b9f8702896f480fd80e4f222c577013", "regular_file_count": 24},
+    {"id": "verus_z3_closure", "archive_sha256": "f8dbf255d2cd4aa6fa9fe930cb27592ee62b7f3f17abdc7304f56eaf323e701b", "manifest_sha256": "f239c8d488a2a2a914346679bd6203e9e6cdf9a9b93e8fa5b61e218f5cfa744f", "regular_file_count": 1},
+    {"id": "colibri_closure", "archive_sha256": "9f6980c1749c37689395003d36d233e3b86623dcc55c1a91d5159cfff7c123de", "manifest_sha256": "bcee746a9894b877453e3f0a80188ded57e35b9c501af484eaef0249f754348f", "regular_file_count": 4, "opam_switch_export_sha256": "49a3dca77e8f7a6c75bf217e693cdea84655a415c2325a2603d907147d7b456b"}
+  ],
+  "archive_policy": "Every final build input is regular-file-only; manifests declare every normalized member and SHA-256; absolute paths, traversal, links, devices, special files, duplicates, undeclared members, missing members, and changed bytes are rejected before secret mounting.",
+  "build_network": "none",
+  "secret_mount_ids": ["spark_closure", "gnatformat_closure", "libadalang_closure", "verus_z3_closure", "colibri_closure"]
+}

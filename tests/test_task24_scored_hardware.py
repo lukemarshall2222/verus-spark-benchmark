@@ -112,9 +112,17 @@ def _manifest() -> ScoredHardwareIdentityManifest:
     return approved
 
 
+def _bound_lock(manifest: ScoredHardwareIdentityManifest) -> OCIPlatformIdentity:
+    return replace(
+        _lock(),
+        hardware_manifest_id=manifest.manifest_id,
+        hardware_manifest_content_hash=manifest.content_hash,
+    )
+
+
 def _run_record() -> dict[str, object]:
     manifest = _manifest()
-    lock = _lock()
+    lock = _bound_lock(manifest)
     return {
         "execution_profile": "ordinary",
         "timing_comparability": "benchmark-comparable",
@@ -232,23 +240,23 @@ def test_manifest_hash_and_approval_detect_changes_and_require_review() -> None:
 
 def test_scored_comparability_is_exact_and_rejects_macos_process_or_emulation() -> None:
     manifest = _manifest()
-    exact = classify_scored(_controller(), _guest(), manifest, _lock())
+    lock = _bound_lock(manifest)
+    exact = classify_scored(_controller(), _guest(), manifest, lock)
     assert exact.exact_match
-    macos = classify_scored(
-        _controller(), _guest(), manifest, _lock(), benchmark_process_os="macos"
-    )
+    macos = classify_scored(_controller(), _guest(), manifest, lock, benchmark_process_os="macos")
     assert not macos.exact_match
     assert {item.field for item in macos.mismatches} == {"benchmark_process_os"}
-    emulated = classify_scored(_controller(), _guest(emulation_mode="qemu"), manifest, _lock())
+    emulated = classify_scored(_controller(), _guest(emulation_mode="qemu"), manifest, lock)
     assert not emulated.exact_match
     assert any(item.field == "guest.emulation_mode" for item in emulated.mismatches)
 
 
 def test_environment_gate_fails_closed_and_headline_filter_requires_exact_match() -> None:
     manifest = _manifest()
+    lock = _bound_lock(manifest)
     run = _run_record()
     declared = EnvironmentDeclaration(
-        image_digest=_lock().image_reference,
+        image_digest=lock.image_reference,
         prover_settings={},
         solver_set=(),
         compiler_flags=(),
@@ -258,7 +266,7 @@ def test_environment_gate_fails_closed_and_headline_filter_requires_exact_match(
         config_commit="config",
         in_source_limit_caps={},
         scored_manifest=manifest,
-        scored_lock=_lock(),
+        scored_lock=lock,
     )
     result = environment_check(run, declared)
     assert result.result == "passed" and result.scored_hardware_exact_match
@@ -330,9 +338,7 @@ class _ProviderRunner:
     def __init__(self) -> None:
         self.reservation: str | None = None
 
-    def __call__(
-        self, argv: Sequence[str], stdin: bytes | None = None
-    ) -> ProviderCommandOutput:
+    def __call__(self, argv: Sequence[str], stdin: bytes | None = None) -> ProviderCommandOutput:
         del stdin
         command = tuple(argv)
         if command == ("podman", "machine", "inspect", "scbench-study"):

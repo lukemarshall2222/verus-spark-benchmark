@@ -1,8 +1,10 @@
 item = "F"
-status = "unconfirmed"
-tool_version = "pilot-to-pin"
-image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
-evidence_artifact_hashes = []
+status = "confirmed"
+tool_version = "FSF 16.2.0"
+image_digest = "localhost/spark-toolchain@sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+evidence_artifact_hashes = ["0f20ff3e8d1e6974da2efed81aff1bda67fab2b458fae4c82ebbddd1e78d1c70", "5c11dc5bad73cd52c22ee916212c5aa768bde9860821cbcfdc527a6127123c33", "af26b286b5636ce7cbe35b6c7a86b4dc63d5a8bb8ef8cafe3dea9861d1d1f379"]
 [values]
 data_and_flow_dependencies = "separate"
+data_dependency_check_kind = "GLOBAL_WRONG"
+flow_dependency_check_kind = "DEPENDS_WRONG"
 flow_checks_have_solver = false

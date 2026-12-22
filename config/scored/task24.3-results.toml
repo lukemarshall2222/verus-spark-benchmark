@@ -1,14 +1,14 @@
 schema_version = 1
 task = "24.3"
 status = "completed-available-or-structured-prerequisite"
-recorded_at = "2026-12-22T17:14:15Z"
+recorded_at = "2026-12-22T22:18:48Z"
 execution_profile = "ordinary"
 platform = "linux/arm64"
 podman_connection = "scbench-study-root"
 hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
 hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
-image_lock_sha256 = "76527e98dd5fcb22a910ee5361a1d532197bbaaa8caf63b3d1d70b53c287ba35"
-gnatprove_confirmation_experiments_run = false
+image_lock_sha256 = "4f1ecaa41fc30b4b2d2aaf7d4a9e3d8aea464b56af125ce2b8752c3eccb0e2b5"
+gnatprove_confirmation_experiments_run = true
 adapter_confirmation_changes = []
 
 [[closures]]
@@ -30,8 +30,24 @@ parser = "verus-syn-helper 0.1.0 (verus_syn 0.0.0-2026-12-06-0432)"
 case_id = "task24.3-spark-tool-linux-arm64"
 tool = "spark"
 image_role = "tool"
-status = "blocked-external-prerequisite"
-record = "config/images.toml#task24.3-spark-tool-linux-arm64"
+status = "built-locked"
+image_reference = "localhost/spark-toolchain@sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+platform_manifest_digest = "sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+index_digest = "not-applicable"
+local_image_id_non_execution = "sha256:946b69fc93dd0f79e2637f18f96d676fe2725e009f1196dd0dee1a153893f9ea"
+base_platform_manifest_digest = "sha256:94f81d83e0b4004eac3b36d9895112740bd9d5524a2981fe6fb7b3e4324f7170"
+input_closure_hash = "sha256:a947d6c332a98711dba14745458197263e98b1f1583751621180984eba06f872"
+[closures.observed_versions]
+tool = "FSF 16.2.0"
+compiler = "gcc (GNAT-FSF-builds) 16.1.0"
+builder = "GPRBUILD 26.2 (2026-11-25) (aarch64-linux-gnu)"
+formatter = "GNATformat 26.0 (20260415)"
+parser = "Libadalang 26.0.0"
+altergo = "v2.6.5"
+colibri = "0.3.3"
+cvc5 = "cvc5 1.4.2 [git 282d5e0 on branch HEAD]"
+gnatprove_z3 = "Z3 version 5.4.1 - 64 bit - build hashcode 145c0c51570a357cc558ce898ce77573ba9d4fbf"
+verus_z3 = "Z3 version 4.16.0 - 64 bit"
 
 [[closures]]
 case_id = "task24.3-verus-tool-linux-arm64"
@@ -72,3 +88,13 @@ record = "config/images.toml#task24.3-r-statistics-linux-arm64"
 kind = "podman_image_and_runtime_probe"
 path = "config/scored/evidence/task24.3/verus-parser-probe.json"
 sha256 = "fa854ae23dfe506a1ad7f6f3573f593eaf843a2b365f9e830f98961158bd5469"
+
+[[raw_artifacts]]
+kind = "spark_closure_provenance"
+path = "config/scored/task24-spark-closure.json"
+sha256 = "df30ccd645bf1de112d14f78307856300f623531514f47304f1c375975bc5ce1"
+
+[[raw_artifacts]]
+kind = "gnatprove_confirmation_evidence"
+path = "config/scored/evidence/task24/confirmation-evidence.json"
+sha256 = "af26b286b5636ce7cbe35b6c7a86b4dc63d5a8bb8ef8cafe3dea9861d1d1f379"

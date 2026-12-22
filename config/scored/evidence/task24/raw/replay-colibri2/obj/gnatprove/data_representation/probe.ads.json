@@ -1,0 +1,30 @@
+[
+{
+  "name": "Probe.State",
+  "location": "probe.ads:2:4",
+  "Size": 32,
+  "Alignment": 4
+}
+,
+{
+  "name": "Probe.Small",
+  "location": "probe.ads:3:12",
+  "Object_Size": 32,
+  "Value_Size": 4,
+  "Alignment": 4
+}
+,
+{
+  "name": "Probe.Seed",
+  "location": "probe.ads:4:4",
+  "Size": 32,
+  "Alignment": 4
+}
+,
+{
+  "name": "Probe.Spec_Value",
+  "location": "probe.ads:5:4",
+  "Size": 32,
+  "Alignment": 4
+}
+]

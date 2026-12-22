@@ -1,0 +1,20 @@
+// fa_subprogram_probe__bad_pruned
+digraph G {
+   graph [splines=True];
+   edge [labelfloat=True];
+    1 [label="start\n<VId: 1>",shape="plaintext"];
+    2 [label="helper end\n<VId: 2>",shape="plaintext"];
+    4 [label="end\n<VId: 4>",shape="plaintext"];
+    6 [label="null\nVU: {null}\n<VId: 6>",shape="plaintext",fontcolor="chartreuse"];
+    7 [label="Value'initial\nVD: {Value}\n<VId: 7>",shape="plaintext"];
+    8 [label="Value'final\nVU: {Value}\n<VId: 8>",shape="plaintext",fontcolor="blue"];
+    11 [label="assertion value = value'old {+} 2\nVU: {Value}\nASSERT\n<VId: 11>",shape="plaintext"];
+    14 [label="value := value {+} 1;\nVU: {Value}\nVD: {Value}\n<VId: 14>"];
+
+    1 ->  14 [arrowType="normal"];
+    2 ->  11 [arrowType="normal"];
+    4 ->  8 [arrowType="normal"];
+    7 ->  1 [arrowType="normal"];
+    11 ->  4 [arrowType="normal"];
+    14 ->  2 [arrowType="normal"];
+}

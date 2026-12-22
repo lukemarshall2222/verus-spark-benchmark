@@ -58,13 +58,39 @@ DEFINITIONS = (
         "tool",
         "spark-toolchain",
         "images/spark/Containerfile",
-        ("SPARK_BASE", "GNAT_VERSION", "GNATPROVE_VERSION", "ADA_FORMATTER"),
+        (
+            "SPARK_BASE",
+            "GNAT_VERSION",
+            "GNATPROVE_VERSION",
+            "GNATFORMAT_VERSION",
+            "LIBADALANG_VERSION",
+            "VERUS_Z3_VERSION",
+            "COLIBRI_VERSION",
+            "SPARK_ARCHIVE_SHA256",
+            "GNATFORMAT_ARCHIVE_SHA256",
+            "LIBADALANG_ARCHIVE_SHA256",
+            "VERUS_Z3_ARCHIVE_SHA256",
+            "COLIBRI_ARCHIVE_SHA256",
+        ),
         {
             "tool": ("gnatprove", "--version"),
-            "compiler": ("gnat", "--version"),
-            "formatter": ("{ADA_FORMATTER}", "--version"),
-            "parser": ("python3", "-c", "import libadalang; print(libadalang.__version__)"),
-            "solver": ("z3", "--version"),
+            "compiler": ("gcc", "--version"),
+            "builder": ("gprbuild", "--version"),
+            "formatter": ("gnatformat", "--version"),
+            "parser": (
+                "python3",
+                "-c",
+                "import libadalang as lal; "
+                "u=lal.AnalysisContext().get_from_buffer('probe.ads', "
+                "'package Probe is end Probe;'); "
+                "assert u.root is not None and not u.diagnostics; "
+                "print('Libadalang {LIBADALANG_VERSION}')",
+            ),
+            "altergo": ("alt-ergo", "--version"),
+            "cvc5": ("cvc5", "--version"),
+            "colibri": ("colibri2", "--version"),
+            "gnatprove_z3": ("z3", "--version"),
+            "verus_z3": ("verus-z3", "--version"),
         },
     ),
     ImageDefinition(
@@ -252,6 +278,12 @@ def _base_digest(arguments: Mapping[str, str], definition: ImageDefinition) -> s
 def _input_closure(root: Path, definition: ImageDefinition, arguments: Mapping[str, str]) -> str:
     digest = hashlib.sha256()
     paths = [root / definition.containerfile]
+    if definition.key == "spark":
+        paths.extend(
+            path
+            for path in (root / "src/harness").rglob("*")
+            if path.is_file() and "__pycache__" not in path.parts
+        )
     if definition.key in {"verus", "verus_parser"}:
         paths.extend(
             path

@@ -1,0 +1,9 @@
+20261222221759
+-c
+-x
+ada
+-gnatA
+-gnat2022
+-gnata
+-gnatc
+-gnates=/tmp/task24-gnatprove-_k7q27c0/verus-z3-unproved/obj/gnatprove/035eefbf.tmp

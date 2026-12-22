@@ -301,7 +301,7 @@ class _Bridge:
 
 
 class LalBridge(_Bridge):
-    """Bridge to ``python -m harness.parsers.ada_lal`` in the SPARK image."""
+    """Bridge to the standalone Libadalang helper in the SPARK image."""
 
     tool = "spark"
 
@@ -309,7 +309,10 @@ class LalBridge(_Bridge):
         self,
         image: str,
         exec_fn: HelperExec,
-        command: Sequence[str] = ("python", "-m", "harness.parsers.ada_lal"),
+        command: Sequence[str] = (
+            "python3",
+            "/opt/harness/src/harness/parsers/ada_lal.py",
+        ),
     ) -> None:
         super().__init__(image, exec_fn, command)
 

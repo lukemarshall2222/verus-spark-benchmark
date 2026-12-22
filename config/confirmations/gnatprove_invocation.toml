@@ -1,8 +1,8 @@
 item = "gnatprove_invocation"
-status = "unconfirmed"
-tool_version = "pilot-to-pin"
-image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
-evidence_artifact_hashes = []
+status = "confirmed"
+tool_version = "FSF 16.2.0"
+image_digest = "localhost/spark-toolchain@sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+evidence_artifact_hashes = ["1d8ce63c9caa8dae86679c27637198e2db0e4e08e68a607adbf1582e6df732ad", "2db37acc98423a1bd14f39cf8bcd5ba8832556b97076e9d8adfdeac5f2f930ad", "3cc3ff8b7a5e88680361ee33eee7bfb93ac06f3d1ecc9219b3b725d12d67a1e0", "473119fdbd58a40d6d0d7f1733290daa12e59e5037cb754cb2832adff7a756a5", "53c8033d330bae24e876a0f6ac721ab7e5d7600f4644f7d509908c3f2ad4536e", "5a0f8b2d68120c197bd0f252184c2082ff6a5e8ba46427edb3732745a2a3fb2c", "5eed3756371a4ab22c556595f825014af713f033897d19254f48b4530b7fc015", "67139e533d9221ef2335693785c7e0d35ebb70fc5d7f27305fd87e6dec93eef6", "7484bfe556543247f7d0323d70d1d838eccdd8b1087436763dd72a445f91b017", "796f8f811ba21555ad51cfdcd659814d6ae4299a7cda0f808b0cc2f105afda44", "7d0dd11d6f3cd963cad418f1512dced520d7af7ca5110a579cef8ee13998deff", "7f42668f2548a0437cf7c9cd23f90061662e6c3e3dc0b907dbb7872fef39c6f6", "80423fb58251e1f5e60baf6fe1a807b9a2a1e14ec252331c7edc98afa2694758", "823e59b0d8d9d6d26eb74a5f830f5a536234e121c59eeefc621105e5976f32bc", "88b11ad38bc5b5a16fd62ad7032db31fd4d66767ede3dbd9a73083a1689e2c7d", "9cbb3d92a84f2c0afad17d817e4403211063c9f3577647330c9a7bd69e1af0a1", "a5027765834e92dd9936e6ea0a9acd281e9eb0f181b7b35a1216fc6e52e4e6b2", "ab101562039050df4cfdae2931b249a607ebc31e5f9b7268316e469d6794c140", "af26b286b5636ce7cbe35b6c7a86b4dc63d5a8bb8ef8cafe3dea9861d1d1f379", "b03f63fb35f9a30614a07ade24ec66426e1cfb5512b1128b968a47a0d7d23ee7", "b9c292ddfebf5a57f546fb206571ca3c37a35a74fc0b4f081290812af1cc68d3", "bcd315f5034404a7db274ee850dd2783ca4af1afd4360083bdd030963a4b4448", "c60d35f65b392aab5465ed3c108940f5e8f7d281772fbdc6269a445e39e61ea6", "c72bae072d390d80e388581668383d4454191800c94c822722e9faa33b22a8c2", "ce9575468b14168cb51bda7e88fc899fb3222e92a3d00217dc914279fe8516dc", "d1a6983f04011be117e7a2496ee41f0133835117d66f12ae9298be786b3080c8", "d9d7496e34cefe4cd8f3402a47d9f603f4a06cbb2317c2ffd7611b612e4aa249", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "e8ddcef95e89d39c47bbe59ec96af71a764317a3cb26d0afcdc91aca0b6ac40a", "ee04040a8a828c2ac78ffcc3b2203f16de775e7fb72e54ce8d5884f4a4da0c40", "f2897c34fc5b995dd2241ecd46fd3f2469436e50fb3449039ae848f4187eee66", "f37d301bca4f66197b4482bd9e20afd3eb903d21896a9cd5df455bda08e2fd35", "f83746bab113aeaa0d1b3ccfd13a2ce0cd965f2673ac89b84973fd4b121dd1fb", "fb8d268ec80d90b21654161184c4d8664d86e38bb585d6a6ab12086050f4d0d0", "ff1bcd206033b880445a8203f9506fbc858c9858384fee311253811ac22af6ec"]
 [values]
 use_level = false
 proof_mode = "per_check:lazy"
@@ -10,5 +10,8 @@ force_reanalysis = true
 keep_going = true
 analyze_all_units = true
 checks_as_errors = true
+checks_as_errors_exit_status_off = 0
+checks_as_errors_exit_status_on = 1
 cache_disabled = true
-explicit_switches = ["prover", "steps", "timeout", "memlimit", "counterexamples", "proof-warnings", "cores"]
+report_mode = "provers"
+explicit_command = "gnatprove -Pfixture.gpr -U -f -k --mode=all --steps=100000 --timeout=10 --memlimit=1024 --proof=per_check:lazy --counterexamples=off --proof-warnings=off -j6 --output-header --prover=cvc5,z3,altergo --checks-as-errors=on --report=provers"

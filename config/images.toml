@@ -17,6 +17,31 @@ input_closure_hash = "sha256:f07d9b4e1fa98024f72113b00aeaef3a72fe730aaa811cd8629
 
 [[locks]]
 execution_profile = "ordinary"
+tool = "spark"
+image_role = "tool"
+platform = "linux/arm64"
+image_reference = "localhost/spark-toolchain@sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+platform_manifest_digest = "sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+index_digest = "not-applicable"
+local_image_id_non_execution = "sha256:946b69fc93dd0f79e2637f18f96d676fe2725e009f1196dd0dee1a153893f9ea"
+base_platform_manifest_digest = "sha256:94f81d83e0b4004eac3b36d9895112740bd9d5524a2981fe6fb7b3e4324f7170"
+input_closure_hash = "sha256:a947d6c332a98711dba14745458197263e98b1f1583751621180984eba06f872"
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
+[locks.observed_versions]
+"altergo" = "v2.6.5"
+"builder" = "GPRBUILD 26.2 (2026-11-25) (aarch64-linux-gnu)"
+"colibri" = "0.3.3"
+"compiler" = "gcc (GNAT-FSF-builds) 16.1.0"
+"cvc5" = "cvc5 1.4.2 [git 282d5e0 on branch HEAD]"
+"formatter" = "GNATformat 26.0 (20260415)"
+"gnatprove_z3" = "Z3 version 5.4.1 - 64 bit - build hashcode 145c0c51570a357cc558ce898ce77573ba9d4fbf"
+"parser" = "Libadalang 26.0.0"
+"tool" = "FSF 16.2.0"
+"verus_z3" = "Z3 version 4.16.0 - 64 bit"
+
+[[locks]]
+execution_profile = "ordinary"
 tool = "verus"
 image_role = "parser"
 platform = "linux/arm64"
@@ -70,20 +95,6 @@ closure = "Per-SPARK alternate-Solver payload layered on the scored SPARK tool i
 prerequisite = "Neither the scored SPARK image nor a hash-declared native ARM64 alternate-Solver payload is available"
 required_inputs = ["completed scored SPARK image platform-manifest digest", "alternate Solver binaries and SHA-256 values", "solver manifest with declared versions"]
 sources = ["Task 24.3 scored SPARK tool image", "researcher-supplied verified alternate-Solver archive", "images/spark-alternate/Containerfile"]
-hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
-hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
-status = "blocked-external-prerequisite"
-
-[[external_prerequisites]]
-case_id = "task24.3-spark-tool-linux-arm64"
-execution_profile = "ordinary"
-image_role = "tool"
-tool = "spark"
-platform = "linux/arm64"
-closure = "SPARK toolchain with GNAT, GNATprove, Ada formatter, Python, Libadalang, and bundled Solvers"
-prerequisite = "The licensed proprietary native ARM64 SPARK/GNAT distribution and its declared runtime closure are unavailable"
-required_inputs = ["licensed SPARK/GNAT archive SHA-256", "regular-file runtime closure manifest", "GNAT version", "GNATprove version", "Ada formatter executable and version", "Libadalang version", "bundled Solver versions", "digest-pinned SPARK_BASE platform manifest"]
-sources = ["researcher-supplied AdaCore licensed archive via verified secret mount", "researcher-approved SPARK base OCI image", "images/spark/Containerfile"]
 hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
 hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
 status = "blocked-external-prerequisite"

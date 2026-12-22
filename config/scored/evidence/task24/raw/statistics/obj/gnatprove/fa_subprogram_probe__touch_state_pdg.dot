@@ -1,0 +1,19 @@
+// fa_subprogram_probe__touch_state_pdg
+digraph G {
+   graph [splines=True];
+   edge [labelfloat=True];
+    1 [label="start\n<VId: 1>",shape="plaintext"];
+    2 [label="helper end\n<VId: 2>",shape="plaintext"];
+    6 [label="null\nVU: {null}\n<VId: 6>",shape="plaintext",fontcolor="chartreuse"];
+    7 [label="Value'initial\nVD: {Value}\n<VId: 7>",shape="plaintext"];
+    8 [label="Value'final\nVU: {Value}\n<VId: 8>",shape="plaintext",fontcolor="red"];
+    9 [label="State'initial\n(global)\nVD: {State}\n<VId: 9>",shape="plaintext",fontcolor="red"];
+    10 [label="State'final\n(global)\nVU: {State}\n<VId: 10>",shape="plaintext",fontcolor="blue"];
+    16 [label="state := value;\nVU: {Value}\nVD: {State}\n<VId: 16>"];
+
+    1 ->  2 [arrowType="normal"];
+    1 ->  16 [arrowType="normal"];
+    7 ->  8 [arrowType="normal",color="red",fontcolor="red"];
+    7 ->  16 [arrowType="normal",color="red",fontcolor="red"];
+    16 ->  10 [arrowType="normal",color="red",fontcolor="red"];
+}

@@ -1,0 +1,85 @@
+schema_version = 1
+task = "24"
+status = "confirmed"
+recorded_at = "2026-12-22T22:18:48Z"
+execution_profile = "ordinary"
+timing_comparability = "benchmark-comparable"
+platform = "linux/arm64"
+podman_connection = "scbench-study-root"
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
+image_reference = "localhost/spark-toolchain@sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+platform_manifest_digest = "sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+base_platform_manifest_digest = "sha256:94f81d83e0b4004eac3b36d9895112740bd9d5524a2981fe6fb7b3e4324f7170"
+input_closure_hash = "sha256:a947d6c332a98711dba14745458197263e98b1f1583751621180984eba06f872"
+confirmation_evidence_sha256 = "af26b286b5636ce7cbe35b6c7a86b4dc63d5a8bb8ef8cafe3dea9861d1d1f379"
+closure_provenance_sha256 = "df30ccd645bf1de112d14f78307856300f623531514f47304f1c375975bc5ce1"
+
+[hardware_observation]
+controller_load_1m = "6.72"
+controller_load_5m = "5.85"
+controller_load_15m = "4.85"
+fixed_cpuset = "0-5"
+network = "none"
+architecture = "arm64"
+emulation = "none"
+
+[versions]
+gnatprove = "FSF 16.2.0"
+gnat_gcc = "GNAT-FSF-builds 16.1.0"
+gprbuild = "26.2"
+gnatformat = "26.0"
+libadalang = "26.0.0"
+altergo = "2.6.5"
+colibri2 = "0.3.3"
+cvc5 = "1.4.2"
+gnatprove_z3 = "5.4.1"
+verus_release = "0.2026.12.06.d8ac11a"
+verus_z3 = "4.16.0"
+
+[confirmations.gnatprove_invocation]
+status = "confirmed"
+checks_as_errors_exit_status_off = 0
+checks_as_errors_exit_status_on = 1
+
+[confirmations.A]
+status = "confirmed"
+preferred_goal_source = "spark"
+sarif_version = "2.1.0"
+elaboration_mapping = "spec-file package checks -> P'Elab_Spec; body-file package checks -> P'Elab_Body"
+
+[confirmations.B]
+status = "confirmed"
+query_capture_switch = "--debug-save-vcs"
+statistics_switch = "--report=statistics"
+all_tried_provers_emitted = true
+
+[confirmations.C]
+status = "confirmed"
+primary_solvers = ["cvc5", "z3", "altergo"]
+parallel_prover_nondeterminism = true
+observed_proving_solvers = ["CVC5", "Z3"]
+
+[confirmations.D]
+status = "confirmed"
+verus_z3_accepted_by_why3 = true
+z3_only_version_used = "4.16.0"
+proved_fixture_exit_status = 0
+known_unproved_fixture_exit_status = 1
+
+[confirmations.F]
+status = "confirmed"
+data_and_flow_dependencies = "separate"
+flow_checks_have_solver = false
+
+[confirmations.O]
+status = "confirmed"
+all_saved_queries_reproduced = true
+altergo_queries = 16
+colibri2_queries = 16
+cvc5_queries = 16
+z3_queries = 16
+altergo_format = "polymorphic-smtlib2"
+colibri2_format = "polymorphic-smtlib2"
+cvc5_format = "smtlib2"
+z3_format = "smtlib2"

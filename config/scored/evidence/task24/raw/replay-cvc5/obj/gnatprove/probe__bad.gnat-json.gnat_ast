@@ -1,0 +1,122 @@
+(* Module for axiomatizing type "integer", created in Gnat2Why.Types.Translate_Type *)
+module Standard__integer
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type integer  = <range -2147483648 2147483647>
+  
+  function   first () requires { True } ensures  { True } returns
+    int = -2147483648
+  
+  function   last () requires { True } ensures  { True } returns
+    int = 2147483647
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = integer,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type integer__ref  = { mutable integer__content : integer }
+  
+  function   integer__ref_integer__content__projection (a : integer__ref)
+    requires {  } ensures  {  } returns integer = a.integer__content
+  
+  meta model_projection function integer__ref_integer__content__projection
+  
+  meta inline:no function integer__ref_integer__content__projection
+  
+  function   integer__havoc (x : integer__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module giving axioms for type "integer", created in Gnat2Why.Types.Generate_Type_Completion *)
+module Standard__integer___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__integer
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_18) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_14) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_15) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_16) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_17) : bool) requires
+    { True } ensures  { True } returns
+     = (Standard__integer.dynamic_property Standard__integer.first
+          Standard__integer.last
+          ( ([mlw:proxy_symbol] [introduced] temp___expr_18)))
+
+end
+
+(* Module for defining a ref holding the value of variable "value" defined at probe.ads:13, created in Gnat2Why.Decls.Translate_Variable *)
+module Probe__bad__value
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  val value [model_projected] [model_trace:952]
+  [name:Value] [sloc:probe.ads:13]: int
+
+end
+
+(* Module for checking contracts and absence of run-time errors in subprogram "bad" defined at probe.ads:13, created in Gnat2Why.Subprograms.Generate_VCs_For_Subprogram *)
+module Probe__bad__subprogram_def
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Standard__integer
+  use        Standard__integer___axiom
+  use        Probe__bad__value
+  use import int.Int
+  use        Standard__integer
+  use        Standard__integer
+  use        Standard__integer___axiom
+  use        Probe__bad__value
+  
+  function  [sloc:probe.ads:13] def (__void_param : unit) requires { True }
+    ensures 
+    { ([sloc:probe.ads:16] ([GP_Shape:pragargs__cmp]
+                           [GP_Check:8:VC_POSTCONDITION:probe.ads:16:19]
+                           [model_vc_post] (( !Probe__bad__value.value)
+                                              = (( (at old !Probe__bad__value.value))
+                                                   + 2)))) } returns
+     = (* Assume dynamic invariants of inputs of the subprogram probe.ads:13 *);
+        assume
+        { (Standard__integer___axiom.dynamic_invariant
+             !Probe__bad__value.value True False True True) };
+        (* Assume moved pointers in outputs of the subprogram probe.ads:13 *);
+        (* Check for RTE in the Pre of the subprogram probe.ads:13 *);
+        abstract ensures
+        { True } begin  (let _ = True in ())  end;
+        (* Assume Pre of the subprogram probe.ads:13 *);
+        (let ([mlw:proxy_symbol] [introduced] temp___old_186) =
+        !Probe__bad__value.value in (try
+        ();
+          ([sloc:probe.adb:11] ( Probe__bad__value.value :=
+          ( ([sloc:probe.adb:11] ([GP_Check:6:VC_OVERFLOW_CHECK:probe.adb:11:22]
+                                 [vc:annotation]
+                                 [GP_Shape:value_assign__add] (Standard__integer.range_check_
+                                                                 (( !Probe__bad__value.value)
+                                                                    + 1)))))));
+          raise Return__exc  with | Return__exc  -> ());
+        abstract ensures
+        { True } begin  (let _ =
+                       (( !Probe__bad__value.value)
+                          = ([sloc:probe.ads:16] ([GP_Check:7:VC_OVERFLOW_CHECK:probe.ads:16:37]
+                                                 [vc:annotation]
+                                                 [GP_Shape:pragargs__cmp__add] (
+                                                 Standard__integer.range_check_
+                                                   (( ([mlw:proxy_symbol]
+                                                    [introduced] temp___old_186))
+                                                      + 2)))))
+                       in ())  end)
+
+end

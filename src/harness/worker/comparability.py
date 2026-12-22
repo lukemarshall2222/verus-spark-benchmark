@@ -153,14 +153,18 @@ def classify_scored(
         else:
             if overloaded:
                 mismatches.append(IdentityMismatch(field, limit, observed))
-    image_observed: dict[str, object] = {
-        "platform_manifest_digest": lock.platform_manifest_digest,
-        "index_digest": lock.index_digest or "not-applicable",
-        "base_platform_manifest_digest": lock.base_platform_manifest_digest,
-        "input_closure_hash": lock.input_closure_hash,
-        "observed_versions": dict(lock.observed_versions),
-    }
-    _compare_mapping("image", manifest.image, image_observed, missing, mismatches)
+    for field, expected, lock_actual in (
+        ("image_lock.hardware_manifest_id", manifest.manifest_id, lock.hardware_manifest_id),
+        (
+            "image_lock.hardware_manifest_content_hash",
+            manifest.content_hash,
+            lock.hardware_manifest_content_hash,
+        ),
+    ):
+        if lock_actual is None or lock_actual == "":
+            missing.append(field)
+        elif lock_actual != expected:
+            mismatches.append(IdentityMismatch(field, expected, lock_actual))
     if guest.cgroup_mode == "delegated" and not guest.delegated_cgroup_confirmed:
         mismatches.append(IdentityMismatch("worker.delegated_cgroup_confirmed", True, False))
     invalid = bool(missing or mismatches)

@@ -1,7 +1,7 @@
 schema_version = 1
 provisional = true
 image_lock_file = "config/images.toml"
-image_lock_sha256 = "76527e98dd5fcb22a910ee5361a1d532197bbaaa8caf63b3d1d70b53c287ba35"
+image_lock_sha256 = "4f1ecaa41fc30b4b2d2aaf7d4a9e3d8aea464b56af125ce2b8752c3eccb0e2b5"
 decimal_precision = 6
 formal_methods_tools = ["SPARK", "Verus", "Dafny", "Why3", "Coq", "Lean", "Isabelle", "Other"]
 
@@ -9,7 +9,7 @@ formal_methods_tools = ["SPARK", "Verus", "Dafny", "Why3", "Coq", "Lean", "Isabe
 quantile_method = "linear"
 
 [images]
-spark = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+spark = "localhost/spark-toolchain@sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
 verus = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
 alternate_solver = "alternate-solvers@sha256:0000000000000000000000000000000000000000000000000000000000000000"
 baseline_c = "c-baseline@sha256:0000000000000000000000000000000000000000000000000000000000000000"

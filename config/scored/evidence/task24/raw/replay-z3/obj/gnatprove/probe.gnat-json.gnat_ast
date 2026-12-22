@@ -1,0 +1,236 @@
+(* Module for axiomatizing type "integer", created in Gnat2Why.Types.Translate_Type *)
+module Standard__integer
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type integer  = <range -2147483648 2147483647>
+  
+  function   first () requires { True } ensures  { True } returns
+    int = -2147483648
+  
+  function   last () requires { True } ensures  { True } returns
+    int = 2147483647
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = integer,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type integer__ref  = { mutable integer__content : integer }
+  
+  function   integer__ref_integer__content__projection (a : integer__ref)
+    requires {  } ensures  {  } returns integer = a.integer__content
+  
+  meta model_projection function integer__ref_integer__content__projection
+  
+  meta inline:no function integer__ref_integer__content__projection
+  
+  function   integer__havoc (x : integer__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module giving axioms for type "integer", created in Gnat2Why.Types.Generate_Type_Completion *)
+module Standard__integer___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Standard__integer
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_18) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_14) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_15) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_16) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_17) : bool) requires
+    { True } ensures  { True } returns
+     = (Standard__integer.dynamic_property Standard__integer.first
+          Standard__integer.last
+          ( ([mlw:proxy_symbol] [introduced] temp___expr_18)))
+
+end
+
+(* Module for defining a ref holding the value of variable "state" defined at probe.ads:2, created in Gnat2Why.Decls.Translate_Variable *)
+module Probe__state
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  val state [model_trace:895] [model_projected]
+  [name:State] [sloc:probe.ads:2]: int
+
+end
+
+(* Module for defining a ref holding the value of variable "seed" defined at probe.ads:4, created in Gnat2Why.Decls.Translate_Variable *)
+module Probe__seed
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  val seed [name:Seed] [model_trace:908]
+  [model_projected] [sloc:probe.ads:4]: int
+
+end
+
+(* Module for defining a ref holding the value of variable "spec_value" defined at probe.ads:5, created in Gnat2Why.Decls.Translate_Variable *)
+module Probe__spec_value
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  val spec_value [model_projected] [model_trace:912]
+  [name:Spec_Value] [sloc:probe.ads:5]: int
+
+end
+
+(* Module for defining a ref holding the value of variable "body_value" defined at probe.adb:2, created in Gnat2Why.Decls.Translate_Variable *)
+module Probe__body_value
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  
+  val body_value [model_projected] [name:Body_Value]
+  [model_trace:831] [sloc:probe.adb:2]: int
+
+end
+
+(* Module for axiomatizing type "small" defined at probe.ads:3, created in Gnat2Why.Types.Translate_Type *)
+module Probe__small
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  
+  type small  = <range 0 10>
+  
+  function   first () requires { True } ensures  { True } returns int = 0
+  
+  function   last () requires { True } ensures  { True } returns int = 10
+  
+  function [GP_Inline]  in_range (x : int) requires { True } ensures 
+    { True } returns
+     = (([GP_Pretty_Ada:-1] (first <= x)) /\ ([GP_Pretty_Ada:-2] (x <= last)))
+  
+  clone export ada__model.Static_Discrete with axiom . type t = small,
+    function first = first, function last = last,
+    predicate in_range = in_range
+  
+  type small__ref  = { mutable small__content : small }
+  
+  function   small__ref_small__content__projection (a : small__ref) requires
+    {  } ensures  {  } returns small = a.small__content
+  
+  meta model_projection function small__ref_small__content__projection
+  
+  meta inline:no function small__ref_small__content__projection
+  
+  function   small__havoc (x : small__ref) requires {  } ensures  {  }
+    returns unit
+
+end
+
+(* Module giving axioms for type "small" defined at probe.ads:3, created in Gnat2Why.Types.Generate_Type_Completion *)
+module Probe__small___axiom
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use        Probe__small
+  
+  function   dynamic_invariant
+    (([mlw:proxy_symbol] [introduced] temp___expr_172) : int
+    ([mlw:proxy_symbol] [introduced] temp___is_init_168) : bool
+    ([mlw:proxy_symbol] [introduced] temp___skip_constant_169) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_toplevel_170) : bool
+    ([mlw:proxy_symbol] [introduced] temp___do_typ_inv_171) : bool) requires
+    { True } ensures  { True } returns
+     = (Probe__small.dynamic_property Probe__small.first Probe__small.last
+          ( ([mlw:proxy_symbol] [introduced] temp___expr_172)))
+
+end
+
+(* Module for checking absence of run-time errors and package initial condition on package elaboration of "probe" defined at probe.ads:1, created in Gnat2Why.Subprograms.Generate_VCs_For_Package_Elaboration *)
+module Probe__package_def
+  
+  use import _gnatprove_standard.Main
+  use import int.Int
+  use import int.Int
+  use        Standard__integer___axiom
+  use        Probe__state
+  use        Probe__seed
+  use        Probe__spec_value
+  use        Probe__body_value
+  use        Probe__small
+  use        Probe__small___axiom
+  use import int.Int
+  use        Standard__integer
+  use        Standard__integer___axiom
+  use        Probe__state
+  use        Probe__seed
+  use        Probe__spec_value
+  use        Probe__body_value
+  use        Probe__small
+  use        Probe__small___axiom
+  
+  function  [sloc:probe.ads:1] def (__void_param : unit) requires { True }
+    ensures  {  } returns
+     = ();
+        ([sloc:probe.ads:1] ());
+        ([sloc:probe.ads:2] ( Probe__state.state := ( 0));
+        assume
+        { (Standard__integer___axiom.dynamic_invariant !Probe__state.state
+             True False True True) });
+        ([sloc:probe.ads:3] ());
+        ([sloc:probe.ads:4] ( Probe__seed.seed := ( 1));
+        assume
+        { (Standard__integer___axiom.dynamic_invariant !Probe__seed.seed True
+             False True True) });
+        ([sloc:probe.ads:5] ());
+        ([sloc:probe.ads:5] ( Probe__spec_value.spec_value :=
+        ( ([sloc:probe.ads:5] ([vc:annotation]
+                              [GP_Shape:spec_value_decl__typeconv]
+                              [GP_Check:2:VC_RANGE_CHECK:probe.ads:5:33] (
+                              Probe__small.range_check_ !Probe__seed.seed)))));
+        assume
+        { (Probe__small___axiom.dynamic_invariant
+             !Probe__spec_value.spec_value True False True True) });
+        ([sloc:probe.ads:7] ());
+        ([sloc:probe.ads:11] ());
+        ([sloc:probe.ads:10] ());
+        ([sloc:probe.ads:9] ());
+        ([sloc:probe.ads:8] ());
+        ([sloc:probe.ads:13] ());
+        ([sloc:probe.ads:16] ());
+        ([sloc:probe.ads:15] ());
+        ([sloc:probe.ads:14] ());
+        ([sloc:probe.ads:18] ());
+        ([sloc:probe.ads:20] ());
+        ([sloc:probe.ads:19] ());
+        ();
+        ([sloc:probe.adb:1] ());
+        ([sloc:probe.adb:2] ());
+        ([sloc:probe.adb:2] ( Probe__body_value.body_value :=
+        ( ([sloc:probe.adb:2] ([vc:annotation]
+                              [GP_Check:1:VC_RANGE_CHECK:probe.adb:2:33]
+                              [GP_Shape:body_value_decl__typeconv] (Probe__small.range_check_
+                                                                    !Probe__seed.seed)))));
+        assume
+        { (Probe__small___axiom.dynamic_invariant
+             !Probe__body_value.body_value True False True True) });
+        ([sloc:probe.adb:4] ());
+        ([sloc:probe.adb:9] ());
+        ([sloc:probe.adb:14] ());
+        ();
+        ([sloc:probe.adb:19] ());
+        ([sloc:probe.adb:19] ());
+        ([sloc:probe.adb:19] ( Probe__body_value.body_value :=
+        ( ([sloc:probe.adb:19] ([vc:annotation]
+                               [GP_Shape:body_value_assign__typeconv]
+                               [GP_Check:0:VC_RANGE_CHECK:probe.adb:19:25] (
+                               Probe__small.range_check_ !Probe__seed.seed))))))
+
+end

@@ -1,0 +1,261 @@
+module Standard__integer [@GNAT-comment:Module for axiomatizing type "integer", created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type integer = <range -2147483648 2147483647>
+  
+  val function first : int
+    ensures { result = ((- 2147483648) : int) }
+  
+  val function last : int
+    ensures { result = (2147483647 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = integer,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type integer__ref = { mutable integer__content : integer }
+  
+  function integer__ref_integer__content__projection (a: integer__ref) : integer =
+    a.integer__content
+  
+  meta "model_projection" function integer__ref_integer__content__projection
+  
+  meta "inline:no" function integer__ref_integer__content__projection
+  
+  val integer__havoc (x: integer__ref) : unit
+    writes { x }
+end
+
+module Standard__integer___axiom [@GNAT-comment:Module giving axioms for type "integer", created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__integer as Standard__integer
+  
+  predicate dynamic_invariant (temp___expr_18: int) (temp___is_init_14: bool) (temp___skip_constant_15: bool) (temp___do_toplevel_16: bool) (temp___do_typ_inv_17: bool) =
+    [@rac:call_id:1]
+    (Standard__integer.dynamic_property
+       Standard__integer.first
+       Standard__integer.last
+       temp___expr_18)
+  
+  val dynamic_invariant (temp___expr_18: int) (temp___is_init_14: bool) (temp___skip_constant_15: bool) (temp___do_toplevel_16: bool) (temp___do_typ_inv_17: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_18 : int)
+                   (temp___is_init_14 : bool)
+                   (temp___skip_constant_15 : bool)
+                   (temp___do_toplevel_16 : bool)
+                   (temp___do_typ_inv_17 : bool)) }
+end
+
+module Probe__state [@GNAT-comment:Module for defining a ref holding the value of variable "state" defined at probe.ads:2, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val state [@model_trace:895] [@model_projected] [@name:State] [#"probe.ads" 2 0 2 0] : 
+    int__ref
+end
+
+module Probe__seed [@GNAT-comment:Module for defining a ref holding the value of variable "seed" defined at probe.ads:4, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val seed [@name:Seed] [@model_trace:908] [@model_projected] [#"probe.ads" 4 0 4 0] : 
+    int__ref
+end
+
+module Probe__spec_value [@GNAT-comment:Module for defining a ref holding the value of variable "spec_value" defined at probe.ads:5, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val spec_value [@model_projected] [@model_trace:912] [@name:Spec_Value] [#"probe.ads" 5 0 5 0] : 
+    int__ref
+end
+
+module Probe__body_value [@GNAT-comment:Module for defining a ref holding the value of variable "body_value" defined at probe.adb:2, created in Gnat2Why.Decls.Translate_Variable]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  val body_value [@model_projected] [@name:Body_Value] [@model_trace:831] [#"probe.adb" 2 0 2 0] : 
+    int__ref
+end
+
+module Probe__small [@GNAT-comment:Module for axiomatizing type "small" defined at probe.ads:3, created in Gnat2Why.Types.Translate_Type]
+  use _gnatprove_standard.Main
+  use int.Int
+  
+  type small = <range 0 10>
+  
+  val function first : int
+    ensures { result = (0 : int) }
+  
+  val function last : int
+    ensures { result = (10 : int) }
+  
+  predicate in_range [@GP_Inline] (x: int) =
+    (([@GP_Pretty_Ada:-1] (first <= x)) /\ ([@GP_Pretty_Ada:-2] (x <= last)))
+  
+  val in_range [@GP_Inline] (x: int) : bool
+    ensures { result <-> (in_range (x : int)) }
+  
+  clone export ada__model.Static_Discrete with
+    axiom .,
+    type t = small,
+    function first = first,
+    function last = last,
+    predicate in_range = in_range
+  
+  type small__ref = { mutable small__content : small }
+  
+  function small__ref_small__content__projection (a: small__ref) : small =
+    a.small__content
+  
+  meta "model_projection" function small__ref_small__content__projection
+  
+  meta "inline:no" function small__ref_small__content__projection
+  
+  val small__havoc (x: small__ref) : unit
+    writes { x }
+end
+
+module Probe__small___axiom [@GNAT-comment:Module giving axioms for type "small" defined at probe.ads:3, created in Gnat2Why.Types.Generate_Type_Completion]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Probe__small as Probe__small
+  
+  predicate dynamic_invariant (temp___expr_172: int) (temp___is_init_168: bool) (temp___skip_constant_169: bool) (temp___do_toplevel_170: bool) (temp___do_typ_inv_171: bool) =
+    [@rac:call_id:2]
+    (Probe__small.dynamic_property
+       Probe__small.first
+       Probe__small.last
+       temp___expr_172)
+  
+  val dynamic_invariant (temp___expr_172: int) (temp___is_init_168: bool) (temp___skip_constant_169: bool) (temp___do_toplevel_170: bool) (temp___do_typ_inv_171: bool) : 
+    bool
+    ensures { result
+                <->
+                (dynamic_invariant
+                   (temp___expr_172 : int)
+                   (temp___is_init_168 : bool)
+                   (temp___skip_constant_169 : bool)
+                   (temp___do_toplevel_170 : bool)
+                   (temp___do_typ_inv_171 : bool)) }
+end
+
+module Probe__package_def [@GNAT-comment:Module for checking absence of run-time errors and package initial condition on package elaboration of "probe" defined at probe.ads:1, created in Gnat2Why.Subprograms.Generate_VCs_For_Package_Elaboration]
+  use _gnatprove_standard.Main
+  use int.Int
+  use Standard__integer___axiom as Standard__integer___axiom
+  use Probe__state as Probe__state
+  use Probe__seed as Probe__seed
+  use Probe__spec_value as Probe__spec_value
+  use Probe__body_value as Probe__body_value
+  use Probe__small as Probe__small
+  use Probe__small___axiom as Probe__small___axiom
+  use Standard__integer as Standard__integer
+  
+  let def [#"probe.ads" 1 0 1 0] (__void_param : unit)
+    requires { [#"probe.ads" 1 0 1 0] true }
+  = [@vc:divergent]
+    (([#"probe.ads" 1 0 1 0] ());
+     ([#"probe.ads" 2 0 2 0]
+      (([#"probe.ads" 2 0 2 0] (Probe__state.state.int__content <- (0 : int)));
+       ([#"probe.ads" 2 0 2 0]
+        assume {
+          [#"probe.ads" 2 0 2 0]
+          [@rac:call_id:3]
+          (Standard__integer___axiom.dynamic_invariant
+             (Probe__state.state.int__content)
+             True
+             False
+             True
+             True) })));
+     ([#"probe.ads" 3 0 3 0] ());
+     ([#"probe.ads" 4 0 4 0]
+      (([#"probe.ads" 4 0 4 0] (Probe__seed.seed.int__content <- (1 : int)));
+       ([#"probe.ads" 4 0 4 0]
+        assume {
+          [#"probe.ads" 4 0 4 0]
+          [@rac:call_id:4]
+          (Standard__integer___axiom.dynamic_invariant
+             (Probe__seed.seed.int__content)
+             True
+             False
+             True
+             True) })));
+     ([#"probe.ads" 5 0 5 0] ());
+     ([#"probe.ads" 5 0 5 0]
+      (([#"probe.ads" 5 0 5 0]
+        (Probe__spec_value.spec_value.int__content <-
+           ([#"probe.ads" 5 0 5 0]
+            [@vc:annotation]
+            [@GP_Shape:spec_value_decl__typeconv]
+            [@GP_Check:2:VC_RANGE_CHECK:probe.ads:5:33]
+            [@rac:call_id:5]
+            (Probe__small.range_check_ (Probe__seed.seed.int__content)))));
+       assume {
+         [@rac:call_id:6]
+         (Probe__small___axiom.dynamic_invariant
+            (Probe__spec_value.spec_value.int__content)
+            True
+            False
+            True
+            True) }));
+     ([#"probe.ads" 7 0 7 0] ());
+     ([#"probe.ads" 11 0 11 0] ());
+     ([#"probe.ads" 10 0 10 0] ());
+     ([#"probe.ads" 9 0 9 0] ());
+     ([#"probe.ads" 8 0 8 0] ());
+     ([#"probe.ads" 13 0 13 0] ());
+     ([#"probe.ads" 16 0 16 0] ());
+     ([#"probe.ads" 15 0 15 0] ());
+     ([#"probe.ads" 14 0 14 0] ());
+     ([#"probe.ads" 18 0 18 0] ());
+     ([#"probe.ads" 20 0 20 0] ());
+     ([#"probe.ads" 19 0 19 0] ());
+     ([#"probe.adb" 1 0 1 0] ());
+     ([#"probe.adb" 2 0 2 0] ());
+     ([#"probe.adb" 2 0 2 0]
+      (([#"probe.adb" 2 0 2 0]
+        (Probe__body_value.body_value.int__content <-
+           ([#"probe.adb" 2 0 2 0]
+            [@vc:annotation]
+            [@GP_Check:1:VC_RANGE_CHECK:probe.adb:2:33]
+            [@GP_Shape:body_value_decl__typeconv]
+            [@rac:call_id:7]
+            (Probe__small.range_check_ (Probe__seed.seed.int__content)))));
+       assume {
+         [@rac:call_id:8]
+         (Probe__small___axiom.dynamic_invariant
+            (Probe__body_value.body_value.int__content)
+            True
+            False
+            True
+            True) }));
+     ([#"probe.adb" 4 0 4 0] ());
+     ([#"probe.adb" 9 0 9 0] ());
+     ([#"probe.adb" 14 0 14 0] ());
+     ([#"probe.adb" 19 0 19 0] ());
+     ([#"probe.adb" 19 0 19 0] ());
+     ([#"probe.adb" 19 0 19 0]
+      [#"probe.adb" 19 0 19 0]
+      (Probe__body_value.body_value.int__content <-
+         ([#"probe.adb" 19 0 19 0]
+          [@vc:annotation]
+          [@GP_Shape:body_value_assign__typeconv]
+          [@GP_Check:0:VC_RANGE_CHECK:probe.adb:19:25]
+          [@rac:call_id:9]
+          (Probe__small.range_check_ (Probe__seed.seed.int__content))))))
+end

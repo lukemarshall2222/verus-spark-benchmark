@@ -77,10 +77,10 @@ def test_required_confirmation_must_be_confirmed(tmp_path: Path) -> None:
     repo, commit = _committed_config(tmp_path)
     config = load_config(repo, commit)
 
-    with pytest.raises(UnconfirmedError, match="gnatprove_invocation"):
-        config.confirmation("gnatprove_invocation")
+    with pytest.raises(UnconfirmedError, match="verus_invocation"):
+        config.confirmation("verus_invocation")
 
-    assert config.confirmation("gnatprove_invocation", required=False).status == "unconfirmed"
+    assert config.confirmation("verus_invocation", required=False).status == "unconfirmed"
 
 
 def test_prover_settings_missing_schema_key_fails() -> None:
