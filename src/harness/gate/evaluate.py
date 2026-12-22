@@ -99,6 +99,30 @@ class ProtocolGate:
         }
 
         run_kind = run.get("run_kind")
+        if run.get("execution_profile") == "development_confirmation":
+            reasons.append(
+                ExclusionReason(
+                    ExclusionClass.UNSCORED,
+                    "development-noncomparable",
+                    {"timing_comparability": str(run.get("timing_comparability"))},
+                )
+            )
+            activity = run.get("activity")
+            allowed = {
+                "fixture_acceptance",
+                "parser_suite",
+                "image_construction_probe",
+                "confirmation_harness_development",
+                "functional_integration",
+            }
+            if activity not in allowed:
+                reasons.append(
+                    ExclusionReason(
+                        ExclusionClass.INVALID,
+                        "development-profile-prohibited-activity",
+                        {"activity": str(activity), "run_kind": str(run_kind)},
+                    )
+                )
         if run_kind in {"verification", "mutated"}:
             if context.extractor is None and context.frozen_specification is not None:
                 reasons.append(

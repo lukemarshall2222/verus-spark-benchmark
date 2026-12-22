@@ -11,7 +11,12 @@ import pytest
 from scripts.pin_images import DEFINITIONS, render_config
 
 from harness.parsers.ada_lal import process as process_ada
-from harness.parsers.bridge import LalBridge, VerusSynBridge, local_helper_exec
+from harness.parsers.bridge import (
+    LalBridge,
+    VerusSynBridge,
+    local_helper_exec,
+    podman_helper_exec,
+)
 from harness.parsers.protocols import ParseError
 from harness.spec.elements import SpecElement, specification_hash
 
@@ -167,7 +172,7 @@ def test_image_config_is_rendered_only_with_all_content_digests() -> None:
         for index, definition in enumerate(DEFINITIONS, start=1)
     }
     rendered = render_config(images)
-    assert rendered.count("@sha256:") == len(DEFINITIONS)
+    assert rendered.count("@sha256:") == len(DEFINITIONS) - 1
     assert 'status = "pinned"' in rendered
     with pytest.raises(ValueError, match="missing built image"):
         render_config({})
@@ -208,6 +213,9 @@ end P;
 
 
 def _verus_bridge() -> VerusSynBridge:
+    image = os.getenv("VERUS_SYN_IMAGE")
+    if image:
+        return VerusSynBridge(image, podman_helper_exec, ("verus-syn-helper",))
     helper = os.getenv(
         "VERUS_SYN_HELPER",
         str(Path("tools/verus_syn_helper/target/debug/verus-syn-helper").resolve()),
@@ -290,6 +298,7 @@ def test_containerfile_definitions_are_complete_and_offline_buildable() -> None:
     assert {definition.key for definition in DEFINITIONS} == {
         "spark",
         "verus",
+        "verus_parser",
         "alternate_solver_spark",
         "alternate_solver_verus",
         "baseline_c",

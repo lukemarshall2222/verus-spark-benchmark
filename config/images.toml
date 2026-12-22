@@ -1,6 +1,64 @@
-schema_version = 1
-status = "unbuilt"
+schema_version = 2
 
-# scripts/pin_images.py replaces this file atomically after all six images
-# build successfully and the OCI runtime reports their content digests.
-[images]
+[[locks]]
+execution_profile = "development_confirmation"
+tool = "verus"
+image_role = "parser"
+platform = "linux/arm64"
+image_reference = "localhost/verus-parser@sha256:a4302cef8f9bed71df3bc9227b4e5c692fef739ca84deb3c845f915108c37a74"
+platform_manifest_digest = "sha256:a4302cef8f9bed71df3bc9227b4e5c692fef739ca84deb3c845f915108c37a74"
+index_digest = "not-applicable"
+local_image_id_non_execution = "sha256:457da5fa2bac937295dbdcd83f33d6241a1d11e28ee23d7a507883ffbd2f7e11"
+base_platform_manifest_digest = "sha256:6e3329f59af4c1c3042695498d5c6695fcd3aa959f43ec8f14c7afe5574d394c"
+input_closure_hash = "sha256:f07d9b4e1fa98024f72113b00aeaef3a72fe730aaa811cd8629370d971a0e3f7"
+[locks.observed_versions]
+"compiler" = "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
+"parser" = "verus-syn-helper 0.1.0 (verus_syn 0.0.0-2026-12-06-0432)"
+
+[[external_prerequisites]]
+case_id = "task23-c-baseline-linux-arm64"
+image_role = "baseline"
+tool = "baseline"
+platform = "linux/arm64"
+prerequisite = "Completed SPARK development image providing the study GCC toolchain"
+status = "blocked-external-prerequisite"
+
+[[external_prerequisites]]
+case_id = "task23-r-statistics-linux-arm64"
+image_role = "statistics"
+tool = "statistics"
+platform = "linux/arm64"
+prerequisite = "Digest-pinned native linux/arm64 R base image with the declared R and lme4 payload available offline"
+status = "blocked-external-prerequisite"
+
+[[external_prerequisites]]
+case_id = "task23-spark-alternate-solvers-linux-arm64"
+image_role = "alternate_solver"
+tool = "spark"
+platform = "linux/arm64"
+prerequisite = "Hash-declared native linux/arm64 alternate-Solver payload and the completed SPARK development image"
+status = "blocked-external-prerequisite"
+
+[[external_prerequisites]]
+case_id = "task23-spark-tool-linux-arm64"
+image_role = "tool"
+tool = "spark"
+platform = "linux/arm64"
+prerequisite = "Hash-declared proprietary SPARK/GNAT distribution with GNAT, GNATprove, formatter, Python, and Libadalang runtime closure"
+status = "blocked-external-prerequisite"
+
+[[external_prerequisites]]
+case_id = "task23-verus-alternate-solvers-linux-arm64"
+image_role = "alternate_solver"
+tool = "verus"
+platform = "linux/arm64"
+prerequisite = "Hash-declared native linux/arm64 alternate-Solver payload and the completed Verus development image"
+status = "blocked-external-prerequisite"
+
+[[external_prerequisites]]
+case_id = "task23-verus-tool-linux-arm64"
+image_role = "tool"
+tool = "verus"
+platform = "linux/arm64"
+prerequisite = "Digest-pinned native linux/arm64 Verus distribution containing verus, verusfmt, rustc, and the pinned Z3"
+status = "blocked-external-prerequisite"

@@ -50,6 +50,39 @@ def local_helper_exec(image: str, argv: Sequence[str], files: Mapping[str, bytes
     return completed.stdout
 
 
+def podman_helper_exec(image: str, argv: Sequence[str], files: Mapping[str, bytes]) -> bytes:
+    """Run a parser helper only inside a digest-pinned, networkless Linux image."""
+    with tempfile.TemporaryDirectory(prefix="harness-parser-") as directory:
+        root = Path(directory)
+        for name, content in files.items():
+            relative = Path(name)
+            if relative.is_absolute() or ".." in relative.parts:
+                raise ValueError(f"unsafe parser source path {name!r}")
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+        completed = subprocess.run(
+            [
+                "podman",
+                "run",
+                "--rm",
+                "--network=none",
+                "--workdir",
+                "/work",
+                "--mount",
+                f"type=bind,src={root},dst=/work,ro=true",
+                image,
+                *argv,
+            ],
+            check=False,
+            capture_output=True,
+        )
+    if completed.returncode != 0:
+        detail = completed.stderr.decode("utf-8", errors="replace").strip()
+        raise RuntimeError(detail or f"parser helper exited with status {completed.returncode}")
+    return completed.stdout
+
+
 def _schema() -> Mapping[str, Any]:
     resource = resource_files("harness.schemas").joinpath("helper_output.schema.json")
     return cast(Mapping[str, Any], json.loads(resource.read_text(encoding="utf-8")))

@@ -1,0 +1,5 @@
+project Fixture is
+   for Source_Dirs use ("../../sources");
+   for Object_Dir use "obj";
+   for Global_Configuration_Pragmas use "gnat.adc";
+end Fixture;

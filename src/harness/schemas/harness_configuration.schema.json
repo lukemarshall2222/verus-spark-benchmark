@@ -4,10 +4,12 @@
   "title": "Harness Configuration",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "provisional", "images", "hardware_class", "cores", "solver_sets", "goal_status_maps", "goal_categories", "line_classification", "escape_hatches", "in_source_limits", "runtime_limits", "study_phases", "counterbalancing", "participant_targets", "training", "time_budgets", "effort", "mutation", "alternate_solvers", "performance", "tolerances", "retention", "query_archiving", "call_graph", "exit_status_maps", "raw_artifacts", "reviewers", "chain", "test_vectors", "decimal_precision", "statistics", "reproduction", "io_format", "floating_point_types", "baselines", "annotation_lines", "runtime_check_goals", "capacity_model", "formal_methods_tools", "parsers"],
+  "required": ["schema_version", "provisional", "image_lock_file", "image_lock_sha256", "images", "hardware_class", "cores", "solver_sets", "goal_status_maps", "goal_categories", "line_classification", "escape_hatches", "in_source_limits", "runtime_limits", "study_phases", "counterbalancing", "participant_targets", "training", "time_budgets", "effort", "mutation", "alternate_solvers", "performance", "tolerances", "retention", "query_archiving", "call_graph", "exit_status_maps", "raw_artifacts", "reviewers", "chain", "test_vectors", "decimal_precision", "statistics", "reproduction", "io_format", "floating_point_types", "baselines", "annotation_lines", "runtime_check_goals", "capacity_model", "formal_methods_tools", "parsers"],
   "properties": {
     "schema_version": {"const": 1},
     "provisional": {"type": "boolean"},
+    "image_lock_file": {"type": "string", "pattern": "^config/[A-Za-z0-9_.-]+$"},
+    "image_lock_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
     "images": {
       "type": "object", "additionalProperties": false,
       "required": ["spark", "verus", "alternate_solver", "baseline_c", "statistics_r"],

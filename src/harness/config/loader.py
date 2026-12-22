@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import tomllib
 from collections.abc import Mapping
@@ -12,6 +13,7 @@ from typing import Any, Protocol, cast
 from jsonschema import Draft202012Validator, FormatChecker
 
 from harness.config.model import AnalysisMetric, Config, Confirmation
+from harness.development.platforms import ImageLockError, load_image_locks
 
 
 class ConfigError(ValueError):
@@ -58,6 +60,22 @@ def load_config(repo: CommitReader, commit: str) -> Config:
     main_path = "config/harness.toml"
     raw = _toml(repo.read_file(commit, main_path), main_path)
     _validate(raw, "harness_configuration.schema.json", main_path)
+
+    lock_path_value = raw.get("image_lock_file")
+    lock_hash_value = raw.get("image_lock_sha256")
+    if not isinstance(lock_path_value, str) or not lock_path_value.startswith("config/"):
+        raise ConfigError("config/harness.toml:image_lock_file must name a config/ path")
+    lock_bytes = repo.read_file(commit, lock_path_value)
+    actual_lock_hash = hashlib.sha256(lock_bytes).hexdigest()
+    if lock_hash_value != actual_lock_hash:
+        raise ConfigError(
+            f"{lock_path_value}: SHA-256 mismatch: expected {lock_hash_value}, "
+            f"observed {actual_lock_hash}"
+        )
+    try:
+        image_locks = load_image_locks(lock_bytes)
+    except ImageLockError as error:
+        raise ConfigError(f"{lock_path_value}: {error}") from error
 
     analysis_path = "config/analysis_plan.toml"
     analysis_raw = _toml(repo.read_file(commit, analysis_path), analysis_path)
@@ -124,6 +142,7 @@ def load_config(repo: CommitReader, commit: str) -> Config:
         confirmations=MappingProxyType(confirmations),
         analysis_plan=MappingProxyType(metrics),
         manual_record_fields=MappingProxyType(manual_fields),
+        image_locks=image_locks,
     )
 
 

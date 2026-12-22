@@ -1,0 +1,216 @@
+schema_version = 1
+format = "corpus-fixture-catalog"
+
+# Every entry names the Corpus-format parts used by the Task 23 integration loader.
+# Candidate constructs remain separate fixtures even when they share a source file.
+[[fixtures]]
+id = "trivially-provable"
+kind = "core"
+spark_source = "sources/core.ads"
+verus_source = "sources/core.rs"
+expected_task_outcome = "fully_verified"
+expected_goal_count = 0
+
+[[fixtures]]
+id = "known-unproved"
+kind = "core"
+spark_source = "sources/core.ads"
+verus_source = "sources/core.rs"
+expected_task_outcome = "partially_verified"
+expected_goal_count = 1
+
+[[fixtures]]
+id = "runtime-failure"
+kind = "core"
+spark_source = "sources/runtime.adb"
+verus_source = "sources/runtime.rs"
+expected_test_vector = "fail"
+
+[[fixtures]]
+id = "track7-shared-counter"
+kind = "track7"
+spark_source = "sources/shared_counter.adb"
+verus_source = "sources/shared_counter.rs"
+stress_test = "stress_tests/shared-counter.toml"
+
+[[fixtures]]
+id = "analysis-coverage"
+kind = "coverage"
+spark_source = "sources/coverage.adb"
+verus_source = "sources/coverage.rs"
+
+[[fixtures]]
+id = "ada-overload"
+kind = "parser"
+spark_source = "sources/overload.ads"
+verus_source = "sources/core.rs"
+
+[[fixtures]]
+id = "verus-body-one"
+kind = "semantic-freeze"
+spark_source = "sources/semantic.ads"
+verus_source = "sources/spec_one.rs"
+
+[[fixtures]]
+id = "verus-body-two"
+kind = "semantic-freeze"
+spark_source = "sources/semantic.ads"
+verus_source = "sources/spec_two.rs"
+
+[[fixtures]]
+id = "spark-semantic-controls"
+kind = "semantic-freeze"
+spark_source = "sources/semantic.ads"
+verus_source = "sources/spec_one.rs"
+
+[[fixtures]]
+id = "elaboration-object-initializer"
+kind = "elaboration"
+spark_source = "sources/elaboration.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "elaboration-constrained-constant"
+kind = "elaboration"
+spark_source = "sources/elaboration.ads"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "elaboration-body-statements"
+kind = "elaboration"
+spark_source = "sources/elaboration.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "elaboration-nested-package"
+kind = "elaboration"
+spark_source = "sources/elaboration.adb"
+verus_source = "sources/core.rs"
+
+[[fixtures]]
+id = "spark-pragma-assume"
+kind = "escape-hatch"
+candidate = "pragma Assume"
+spark_source = "sources/spark_escape_hatches.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "spark-false-positive"
+kind = "escape-hatch"
+candidate = "pragma Annotate GNATprove False_Positive"
+spark_source = "sources/spark_escape_hatches.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "spark-intentional"
+kind = "escape-hatch"
+candidate = "pragma Annotate GNATprove Intentional"
+spark_source = "sources/spark_escape_hatches.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "spark-mode-off"
+kind = "escape-hatch"
+candidate = "SPARK_Mode Off region"
+spark_source = "sources/spark_escape_hatches.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "spark-skip-proof"
+kind = "escape-hatch"
+candidate = "GNATprove Skip_Proof annotation"
+spark_source = "sources/spark_escape_hatches.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "spark-skip-flow-proof"
+kind = "escape-hatch"
+candidate = "GNATprove Skip_Flow_And_Proof annotation"
+spark_source = "sources/spark_escape_hatches.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "spark-imported-contract"
+kind = "escape-hatch"
+candidate = "imported subprogram with contract and no body"
+spark_source = "sources/spark_escape_hatches.ads"
+verus_source = "sources/core.rs"
+
+[[fixtures]]
+id = "verus-assume"
+kind = "escape-hatch"
+candidate = "assume"
+spark_source = "sources/core.ads"
+verus_source = "sources/verus_escape_hatches.rs"
+[[fixtures]]
+id = "verus-admit"
+kind = "escape-hatch"
+candidate = "admit"
+spark_source = "sources/core.ads"
+verus_source = "sources/verus_escape_hatches.rs"
+[[fixtures]]
+id = "verus-external-body"
+kind = "escape-hatch"
+candidate = "verifier external_body"
+spark_source = "sources/core.ads"
+verus_source = "sources/verus_escape_hatches.rs"
+[[fixtures]]
+id = "verus-external"
+kind = "escape-hatch"
+candidate = "verifier external"
+spark_source = "sources/core.ads"
+verus_source = "sources/verus_escape_hatches.rs"
+[[fixtures]]
+id = "verus-assume-specification"
+kind = "escape-hatch"
+candidate = "assume_specification"
+spark_source = "sources/core.ads"
+verus_source = "sources/verus_escape_hatches.rs"
+[[fixtures]]
+id = "verus-external-fn-specification"
+kind = "escape-hatch"
+candidate = "external_fn_specification"
+spark_source = "sources/core.ads"
+verus_source = "sources/verus_escape_hatches.rs"
+[[fixtures]]
+id = "verus-external-type-specification"
+kind = "escape-hatch"
+candidate = "external_type_specification"
+spark_source = "sources/core.ads"
+verus_source = "sources/verus_escape_hatches.rs"
+[[fixtures]]
+id = "verus-no-decreases"
+kind = "escape-hatch"
+candidate = "exec_allows_no_decreases_clause"
+spark_source = "sources/core.ads"
+verus_source = "sources/verus_escape_hatches.rs"
+
+[[fixtures]]
+id = "spark-two-unit-ownership-error"
+kind = "experiment-M"
+spark_source = "sources/two_unit_error.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "spark-data-flow-contracts"
+kind = "experiment-F"
+spark_source = "sources/flow_contracts.ads"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "verus-runtime-obligations"
+kind = "experiment-H"
+spark_source = "sources/core.ads"
+verus_source = "sources/runtime_obligations.rs"
+[[fixtures]]
+id = "verus-module-items"
+kind = "experiment-E"
+spark_source = "sources/core.ads"
+verus_source = "sources/module_items.rs"
+[[fixtures]]
+id = "spark-tool-error"
+kind = "experiment-K"
+spark_source = "sources/tool_error.adb"
+verus_source = "sources/core.rs"
+[[fixtures]]
+id = "verus-tool-error"
+kind = "experiment-K"
+spark_source = "sources/core.ads"
+verus_source = "sources/tool_error.rs"
+
+[shared]
+neutral_specification = "neutral_spec/spec.md"
+spark_build_files = ["build_files/spark/fixture.gpr", "build_files/spark/gnat.adc"]
+verus_build_files = ["build_files/verus/Cargo.toml", "build_files/verus/.cargo/config.toml"]
+spark_test_driver = "test_drivers/spark/main.adb"
+verus_test_driver = "test_drivers/verus/main.rs"
+test_vectors = ["test_vectors/basic.io"]

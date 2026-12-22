@@ -10,7 +10,14 @@
       "properties": {
         "record_type": {"const": "run_record"},
         "run_record_id": {"type": "string", "minLength": 1},
-        "run_kind": {"enum": ["verification", "test_vector", "mutated", "performance", "reproduction"]}
+        "run_kind": {"enum": ["verification", "test_vector", "mutated", "performance", "reproduction"]},
+        "execution_profile": {"enum": ["ordinary", "development_confirmation"]},
+        "timing_comparability": {"enum": ["benchmark-comparable", "development-noncomparable"]},
+        "activity": {"type": "string"},
+        "controller": {"type": "object"},
+        "worker": {"type": "object"},
+        "oci_platform_identity": {"type": "object"},
+        "observed_versions": {"type": "object"}
       }
     }
   ]

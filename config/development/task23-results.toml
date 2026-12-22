@@ -1,0 +1,63 @@
+schema_version = 1
+execution_profile = "development_confirmation"
+timing_comparability = "development-noncomparable"
+eligible = false
+confirmation_status = "unconfirmed"
+recorded_at = "2026-12-22"
+
+[controller]
+operating_system = "darwin"
+architecture = "arm64"
+
+[worker]
+provider = "podman-machine"
+provider_version = "6.2.1"
+machine_name = "scbench-study"
+guest_kernel = "7.2.11-300.fc45.aarch64"
+guest_operating_system = "fedora 45"
+guest_architecture = "arm64"
+virtualization_mode = "libkrun"
+emulation_mode = "none-for-selected-linux-arm64"
+emulated_platforms_available = ["linux/386", "linux/amd64", "linux/arm64be"]
+allocated_cpu_count = 6
+allocated_memory_bytes = 12884901888
+cgroup_version = "v2"
+
+[image]
+tool = "verus"
+image_role = "parser"
+platform = "linux/arm64"
+platform_manifest_digest = "sha256:a4302cef8f9bed71df3bc9227b4e5c692fef739ca84deb3c845f915108c37a74"
+index_digest = "not-applicable"
+local_image_id_non_execution = "sha256:457da5fa2bac937295dbdcd83f33d6241a1d11e28ee23d7a507883ffbd2f7e11"
+base_platform_manifest_digest = "sha256:6e3329f59af4c1c3042695498d5c6695fcd3aa959f43ec8f14c7afe5574d394c"
+input_closure_hash = "sha256:f07d9b4e1fa98024f72113b00aeaef3a72fe730aaa811cd8629370d971a0e3f7"
+
+[observed_versions]
+compiler = "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
+parser = "verus-syn-helper 0.1.0 (verus_syn 0.0.0-2026-12-06-0432)"
+
+[[outcomes]]
+case_id = "verus-parser-image-build"
+status = "passed"
+evidence_sha256 = "3157c60d9db760b8b05abd11c69d3163299ab696a43f9a2c25f323594157464f"
+
+[[outcomes]]
+case_id = "verus-property-6-in-image"
+status = "passed"
+detail = "Complete-body, contract, semantic-change, comment, whitespace, and { 1 } versus { 2 } checks ran through the pinned Linux image."
+
+[[outcomes]]
+case_id = "verus-helper-schema-and-incomplete-semantics"
+status = "passed"
+detail = "Helper-output schema, invalid syntax, and incomplete-semantics rejection checks passed."
+
+[[outcomes]]
+case_id = "spark-libadalang-properties-6-and-7"
+status = "blocked-external-prerequisite"
+detail = "The hash-declared proprietary SPARK/Libadalang distribution was unavailable; no parser result or image digest was fabricated."
+
+[[outcomes]]
+case_id = "spark-and-verus-functional-tool-runs"
+status = "blocked-external-prerequisite"
+detail = "Complete pinned SPARK and Verus tool distributions were unavailable; fixture acceptance and tool outcomes were not reported as passed."

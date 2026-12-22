@@ -1,5 +1,7 @@
 schema_version = 1
 provisional = true
+image_lock_file = "config/images.toml"
+image_lock_sha256 = "f24da2e40a4bbbe7e955929c43f532133a61c27bfb382600d82dd24e9a430b97"
 decimal_precision = 6
 formal_methods_tools = ["SPARK", "Verus", "Dafny", "Why3", "Coq", "Lean", "Isabelle", "Other"]
 

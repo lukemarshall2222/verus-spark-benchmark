@@ -1065,6 +1065,13 @@ fn parse_args() -> Result<(String, Vec<String>), String> {
 }
 
 fn main() {
+    if env::args().nth(1).as_deref() == Some("--version") {
+        println!(
+            "verus-syn-helper {} (verus_syn 0.0.0-2026-12-06-0432)",
+            env!("CARGO_PKG_VERSION")
+        );
+        return;
+    }
     let (mode, files) = match parse_args() {
         Ok(value) => value,
         Err(message) => {

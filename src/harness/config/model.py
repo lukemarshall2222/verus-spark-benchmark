@@ -6,6 +6,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from harness.development.platforms import ImageLockSet
+
 
 class UnconfirmedError(RuntimeError):
     """Raised when code requests an unconfirmed tool behavior."""
@@ -53,6 +55,7 @@ class Config:
     confirmations: Mapping[str, Confirmation]
     analysis_plan: Mapping[str, AnalysisMetric]
     manual_record_fields: Mapping[str, Any]
+    image_locks: ImageLockSet
 
     def confirmation(self, item: str, *, required: bool = True) -> Confirmation:
         """Return a behavior confirmation, rejecting required unconfirmed items."""

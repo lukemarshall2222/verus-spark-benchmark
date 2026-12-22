@@ -13,7 +13,7 @@ from hypothesis import example, given
 from hypothesis import strategies as st
 
 from harness.parsers.ada_lal import process as process_ada
-from harness.parsers.bridge import VerusSynBridge, local_helper_exec
+from harness.parsers.bridge import VerusSynBridge, local_helper_exec, podman_helper_exec
 from harness.spec.elements import SourceSpan, SpecElement, specification_hash
 
 
@@ -75,6 +75,9 @@ end Limits;
 
 
 def _verus_bridge() -> VerusSynBridge:
+    image = os.getenv("VERUS_SYN_IMAGE")
+    if image:
+        return VerusSynBridge(image, podman_helper_exec, ("verus-syn-helper",))
     helper = os.getenv(
         "VERUS_SYN_HELPER",
         str(Path("tools/verus_syn_helper/target/debug/verus-syn-helper").resolve()),

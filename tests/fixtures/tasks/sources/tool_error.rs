@@ -1,0 +1,1 @@
+verus! { exec fn broken( { }

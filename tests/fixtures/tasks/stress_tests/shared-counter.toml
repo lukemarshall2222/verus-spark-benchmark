@@ -1,0 +1,3 @@
+identifier = "shared-counter"
+invariants = ["counter equals successful increments"]
+schedule_count = 100

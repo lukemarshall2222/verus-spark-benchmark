@@ -6,6 +6,9 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from harness.canonical import NOT_APPLICABLE, NOT_AVAILABLE
+from harness.development.comparability import DevelopmentClassification, classify
+from harness.development.platforms import OCIPlatformIdentity
+from harness.development.provider import ControllerObservation, WorkerInspection
 from harness.metrics.markers import MarkerKind, Markers
 
 
@@ -71,6 +74,43 @@ def _required(value: str | None, name: str, missing: list[str]) -> str:
         missing.append(name)
         return NOT_AVAILABLE
     return value
+
+
+@dataclass(frozen=True, slots=True)
+class DevelopmentEnvironmentCapture:
+    controller: ControllerObservation
+    worker: WorkerInspection
+    oci_platform_identity: OCIPlatformIdentity
+    observed_versions: Mapping[str, str]
+    timing_comparability: str
+    classification: DevelopmentClassification
+    markers: Markers
+
+
+def development_environment_fields(
+    controller: ControllerObservation,
+    worker: WorkerInspection,
+    lock: OCIPlatformIdentity,
+    observed_versions: Mapping[str, str],
+) -> DevelopmentEnvironmentCapture:
+    """Capture every Decision 235 provenance fact and mark defects fail-closed."""
+    result = classify(controller, worker, lock, observed_versions=observed_versions)
+    markers = Markers()
+    details = [
+        *(f"missing:{field}" for field in result.missing_facts),
+        *(f"contradictory:{field}" for field in result.contradictions),
+    ]
+    if details:
+        markers = markers.add(MarkerKind.ENVIRONMENT, *details)
+    return DevelopmentEnvironmentCapture(
+        controller=controller,
+        worker=worker,
+        oci_platform_identity=lock,
+        observed_versions=dict(observed_versions),
+        timing_comparability="development-noncomparable",
+        classification=result,
+        markers=markers,
+    )
 
 
 def environment_fields(observed: ObservedEnvironment, run: EnvironmentRun) -> EnvironmentCapture:

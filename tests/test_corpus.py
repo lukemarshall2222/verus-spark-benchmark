@@ -165,6 +165,7 @@ def _approval_config(*, omit_default: bool = False) -> Config:
         MappingProxyType(confirmations),
         base.analysis_plan,
         base.manual_record_fields,
+        base.image_locks,
     )
 
 
