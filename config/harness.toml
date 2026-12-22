@@ -3,6 +3,9 @@ provisional = true
 decimal_precision = 6
 formal_methods_tools = ["SPARK", "Verus", "Dafny", "Why3", "Coq", "Lean", "Isabelle", "Other"]
 
+[statistics]
+quantile_method = "linear"
+
 [images]
 spark = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
 verus = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"

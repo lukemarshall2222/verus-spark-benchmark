@@ -4,7 +4,7 @@
   "title": "Harness Configuration",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "provisional", "images", "hardware_class", "cores", "solver_sets", "goal_status_maps", "goal_categories", "line_classification", "escape_hatches", "in_source_limits", "runtime_limits", "study_phases", "counterbalancing", "participant_targets", "training", "time_budgets", "effort", "mutation", "alternate_solvers", "performance", "tolerances", "retention", "query_archiving", "call_graph", "exit_status_maps", "raw_artifacts", "reviewers", "chain", "test_vectors", "decimal_precision", "reproduction", "io_format", "floating_point_types", "baselines", "annotation_lines", "runtime_check_goals", "capacity_model", "formal_methods_tools", "parsers"],
+  "required": ["schema_version", "provisional", "images", "hardware_class", "cores", "solver_sets", "goal_status_maps", "goal_categories", "line_classification", "escape_hatches", "in_source_limits", "runtime_limits", "study_phases", "counterbalancing", "participant_targets", "training", "time_budgets", "effort", "mutation", "alternate_solvers", "performance", "tolerances", "retention", "query_archiving", "call_graph", "exit_status_maps", "raw_artifacts", "reviewers", "chain", "test_vectors", "decimal_precision", "statistics", "reproduction", "io_format", "floating_point_types", "baselines", "annotation_lines", "runtime_check_goals", "capacity_model", "formal_methods_tools", "parsers"],
   "properties": {
     "schema_version": {"const": 1},
     "provisional": {"type": "boolean"},
@@ -62,6 +62,7 @@
     "chain": {"type": "object", "additionalProperties": false, "required": ["verification_interval_records"], "properties": {"verification_interval_records": {"$ref": "#/$defs/positiveInt"}}},
     "test_vectors": {"type": "object", "additionalProperties": false, "required": ["deferred_timeout_ms"], "properties": {"deferred_timeout_ms": {"$ref": "#/$defs/positiveInt"}}},
     "decimal_precision": {"type": "integer", "minimum": 1, "maximum": 18},
+    "statistics": {"type": "object", "additionalProperties": false, "required": ["quantile_method"], "properties": {"quantile_method": {"const": "linear"}}},
     "reproduction": {"type": "object", "additionalProperties": false, "required": ["minimum_match_rate", "provisional"], "properties": {"minimum_match_rate": {"type": "string", "pattern": "^0\\.[0-9]+$"}, "provisional": {"const": true}}},
     "io_format": {"type": "object", "additionalProperties": false, "required": ["integers", "bytes", "equality"], "properties": {"integers": {"const": "decimal_strings"}, "bytes": {"const": "hexadecimal_strings"}, "equality": {"const": "exact"}}},
     "floating_point_types": {"type": "object", "required": ["spark", "verus", "c", "rust"], "additionalProperties": false, "properties": {"spark": {"$ref": "#/$defs/stringList"}, "verus": {"$ref": "#/$defs/stringList"}, "c": {"$ref": "#/$defs/stringList"}, "rust": {"$ref": "#/$defs/stringList"}}},
