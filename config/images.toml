@@ -15,50 +15,103 @@ input_closure_hash = "sha256:f07d9b4e1fa98024f72113b00aeaef3a72fe730aaa811cd8629
 "compiler" = "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
 "parser" = "verus-syn-helper 0.1.0 (verus_syn 0.0.0-2026-12-06-0432)"
 
+[[locks]]
+execution_profile = "ordinary"
+tool = "verus"
+image_role = "parser"
+platform = "linux/arm64"
+image_reference = "localhost/verus-parser@sha256:3d3c39533600e7717d7148f25db7449682f288fcaa85cc6e80569a1bfbbb97b5"
+platform_manifest_digest = "sha256:3d3c39533600e7717d7148f25db7449682f288fcaa85cc6e80569a1bfbbb97b5"
+index_digest = "not-applicable"
+local_image_id_non_execution = "sha256:fff09d9cc0aaa73087769d657763f6a69226fe599b776761e15ae2ea4404e27b"
+base_platform_manifest_digest = "sha256:cfa5b2d86ad70da2c8ef05a4a84bda23f2bef2e34e55108346da80d0dc3d2665"
+input_closure_hash = "sha256:6fa95d74f7530e80453da3a7d302e6cbd1b54114d7fe9ad1165ded8a6910dd71"
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
+[locks.observed_versions]
+"compiler" = "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
+"parser" = "verus-syn-helper 0.1.0 (verus_syn 0.0.0-2026-12-06-0432)"
+
 [[external_prerequisites]]
-case_id = "task23-c-baseline-linux-arm64"
+case_id = "task24.3-c-baseline-linux-arm64"
+execution_profile = "ordinary"
 image_role = "baseline"
 tool = "baseline"
 platform = "linux/arm64"
-prerequisite = "Completed SPARK development image providing the study GCC toolchain"
+closure = "C baseline compiler closure using the same GCC toolchain as the scored SPARK image"
+prerequisite = "The C baseline depends on the unavailable scored SPARK/GNAT closure"
+required_inputs = ["completed scored SPARK image platform-manifest digest", "observed GCC version", "GCC/GNAT target equality probe"]
+sources = ["Task 24.3 scored SPARK tool image", "images/baseline/Containerfile"]
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
 status = "blocked-external-prerequisite"
 
 [[external_prerequisites]]
-case_id = "task23-r-statistics-linux-arm64"
+case_id = "task24.3-r-statistics-linux-arm64"
+execution_profile = "ordinary"
 image_role = "statistics"
 tool = "statistics"
 platform = "linux/arm64"
-prerequisite = "Digest-pinned native linux/arm64 R base image with the declared R and lme4 payload available offline"
+closure = "R runtime and lme4 package closure for mixed-effects models"
+prerequisite = "No digest-pinned native ARM64 R base with an offline hash-declared lme4 closure is available"
+required_inputs = ["R_BASE platform-manifest digest", "declared R version", "declared lme4 version", "offline lme4 package closure hashes"]
+sources = ["researcher-approved OCI R base", "CRAN lme4 source closure supplied as verified offline inputs", "images/r/Containerfile"]
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
 status = "blocked-external-prerequisite"
 
 [[external_prerequisites]]
-case_id = "task23-spark-alternate-solvers-linux-arm64"
+case_id = "task24.3-spark-alternate-solvers-linux-arm64"
+execution_profile = "ordinary"
 image_role = "alternate_solver"
 tool = "spark"
 platform = "linux/arm64"
-prerequisite = "Hash-declared native linux/arm64 alternate-Solver payload and the completed SPARK development image"
+closure = "Per-SPARK alternate-Solver payload layered on the scored SPARK tool image"
+prerequisite = "Neither the scored SPARK image nor a hash-declared native ARM64 alternate-Solver payload is available"
+required_inputs = ["completed scored SPARK image platform-manifest digest", "alternate Solver binaries and SHA-256 values", "solver manifest with declared versions"]
+sources = ["Task 24.3 scored SPARK tool image", "researcher-supplied verified alternate-Solver archive", "images/spark-alternate/Containerfile"]
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
 status = "blocked-external-prerequisite"
 
 [[external_prerequisites]]
-case_id = "task23-spark-tool-linux-arm64"
+case_id = "task24.3-spark-tool-linux-arm64"
+execution_profile = "ordinary"
 image_role = "tool"
 tool = "spark"
 platform = "linux/arm64"
-prerequisite = "Hash-declared proprietary SPARK/GNAT distribution with GNAT, GNATprove, formatter, Python, and Libadalang runtime closure"
+closure = "SPARK toolchain with GNAT, GNATprove, Ada formatter, Python, Libadalang, and bundled Solvers"
+prerequisite = "The licensed proprietary native ARM64 SPARK/GNAT distribution and its declared runtime closure are unavailable"
+required_inputs = ["licensed SPARK/GNAT archive SHA-256", "regular-file runtime closure manifest", "GNAT version", "GNATprove version", "Ada formatter executable and version", "Libadalang version", "bundled Solver versions", "digest-pinned SPARK_BASE platform manifest"]
+sources = ["researcher-supplied AdaCore licensed archive via verified secret mount", "researcher-approved SPARK base OCI image", "images/spark/Containerfile"]
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
 status = "blocked-external-prerequisite"
 
 [[external_prerequisites]]
-case_id = "task23-verus-alternate-solvers-linux-arm64"
+case_id = "task24.3-verus-alternate-solvers-linux-arm64"
+execution_profile = "ordinary"
 image_role = "alternate_solver"
 tool = "verus"
 platform = "linux/arm64"
-prerequisite = "Hash-declared native linux/arm64 alternate-Solver payload and the completed Verus development image"
+closure = "Per-Verus alternate-Solver payload layered on the scored Verus tool image"
+prerequisite = "Neither the scored Verus image nor a hash-declared native ARM64 alternate-Solver payload is available"
+required_inputs = ["completed scored Verus image platform-manifest digest", "alternate Solver binaries and SHA-256 values", "solver manifest with declared versions"]
+sources = ["Task 24.3 scored Verus tool image", "researcher-supplied verified alternate-Solver archive", "images/verus-alternate/Containerfile"]
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
 status = "blocked-external-prerequisite"
 
 [[external_prerequisites]]
-case_id = "task23-verus-tool-linux-arm64"
+case_id = "task24.3-verus-tool-linux-arm64"
+execution_profile = "ordinary"
 image_role = "tool"
 tool = "verus"
 platform = "linux/arm64"
-prerequisite = "Digest-pinned native linux/arm64 Verus distribution containing verus, verusfmt, rustc, and the pinned Z3"
+closure = "Verus verifier with verusfmt, rustc, verus_syn parser helper, and pinned Z3"
+prerequisite = "No complete hash-declared native ARM64 Verus distribution is available"
+required_inputs = ["Verus distribution archive SHA-256", "regular-file runtime closure manifest", "Verus version", "verusfmt version", "rustc version", "pinned Z3 version", "digest-pinned VERUS_BASE platform manifest"]
+sources = ["researcher-supplied verified official Verus release archive", "researcher-approved Verus base OCI image", "images/verus/Containerfile"]
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
 status = "blocked-external-prerequisite"

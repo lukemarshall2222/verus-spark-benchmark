@@ -1,0 +1,74 @@
+schema_version = 1
+task = "24.3"
+status = "completed-available-or-structured-prerequisite"
+recorded_at = "2026-12-22T17:14:15Z"
+execution_profile = "ordinary"
+platform = "linux/arm64"
+podman_connection = "scbench-study-root"
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
+image_lock_sha256 = "76527e98dd5fcb22a910ee5361a1d532197bbaaa8caf63b3d1d70b53c287ba35"
+gnatprove_confirmation_experiments_run = false
+adapter_confirmation_changes = []
+
+[[closures]]
+case_id = "task24.3-verus-parser-linux-arm64"
+tool = "verus"
+image_role = "parser"
+status = "built-locked"
+image_reference = "localhost/verus-parser@sha256:3d3c39533600e7717d7148f25db7449682f288fcaa85cc6e80569a1bfbbb97b5"
+platform_manifest_digest = "sha256:3d3c39533600e7717d7148f25db7449682f288fcaa85cc6e80569a1bfbbb97b5"
+index_digest = "not-applicable"
+local_image_id_non_execution = "sha256:fff09d9cc0aaa73087769d657763f6a69226fe599b776761e15ae2ea4404e27b"
+base_platform_manifest_digest = "sha256:cfa5b2d86ad70da2c8ef05a4a84bda23f2bef2e34e55108346da80d0dc3d2665"
+input_closure_hash = "sha256:6fa95d74f7530e80453da3a7d302e6cbd1b54114d7fe9ad1165ded8a6910dd71"
+[closures.observed_versions]
+compiler = "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
+parser = "verus-syn-helper 0.1.0 (verus_syn 0.0.0-2026-12-06-0432)"
+
+[[closures]]
+case_id = "task24.3-spark-tool-linux-arm64"
+tool = "spark"
+image_role = "tool"
+status = "blocked-external-prerequisite"
+record = "config/images.toml#task24.3-spark-tool-linux-arm64"
+
+[[closures]]
+case_id = "task24.3-verus-tool-linux-arm64"
+tool = "verus"
+image_role = "tool"
+status = "blocked-external-prerequisite"
+record = "config/images.toml#task24.3-verus-tool-linux-arm64"
+
+[[closures]]
+case_id = "task24.3-spark-alternate-solvers-linux-arm64"
+tool = "spark"
+image_role = "alternate_solver"
+status = "blocked-external-prerequisite"
+record = "config/images.toml#task24.3-spark-alternate-solvers-linux-arm64"
+
+[[closures]]
+case_id = "task24.3-verus-alternate-solvers-linux-arm64"
+tool = "verus"
+image_role = "alternate_solver"
+status = "blocked-external-prerequisite"
+record = "config/images.toml#task24.3-verus-alternate-solvers-linux-arm64"
+
+[[closures]]
+case_id = "task24.3-c-baseline-linux-arm64"
+tool = "baseline"
+image_role = "baseline"
+status = "blocked-external-prerequisite"
+record = "config/images.toml#task24.3-c-baseline-linux-arm64"
+
+[[closures]]
+case_id = "task24.3-r-statistics-linux-arm64"
+tool = "statistics"
+image_role = "statistics"
+status = "blocked-external-prerequisite"
+record = "config/images.toml#task24.3-r-statistics-linux-arm64"
+
+[[raw_artifacts]]
+kind = "podman_image_and_runtime_probe"
+path = "config/scored/evidence/task24.3/verus-parser-probe.json"
+sha256 = "fa854ae23dfe506a1ad7f6f3573f593eaf843a2b365f9e830f98961158bd5469"

@@ -17,11 +17,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from harness.development.inputs import (  # noqa: E402
+    secret_mount_argument,
+    validate_tar_archive,
+    verify_secret_input,
+)
 from harness.development.platforms import (  # noqa: E402
     OCIPlatformIdentity,
     load_image_locks,
     render_image_locks,
 )
+from harness.worker.hardware_manifest import load_hardware_manifest  # noqa: E402
 
 _DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
 
@@ -37,6 +43,14 @@ class ImageDefinition:
     version_commands: Mapping[str, tuple[str, ...]]
 
 
+@dataclass(frozen=True)
+class SecretInputSpec:
+    identifier: str
+    path: Path
+    sha256: str
+    archive_manifest: Path | None = None
+
+
 DEFINITIONS = (
     ImageDefinition(
         "spark",
@@ -48,6 +62,7 @@ DEFINITIONS = (
         {
             "tool": ("gnatprove", "--version"),
             "compiler": ("gnat", "--version"),
+            "formatter": ("{ADA_FORMATTER}", "--version"),
             "parser": ("python3", "-c", "import libadalang; print(libadalang.__version__)"),
             "solver": ("z3", "--version"),
         },
@@ -62,6 +77,7 @@ DEFINITIONS = (
         {
             "tool": ("verus", "--version"),
             "compiler": ("rustc", "--version"),
+            "formatter": ("verusfmt", "--version"),
             "parser": ("verus-syn-helper", "--version"),
             "solver": ("z3", "--version"),
         },
@@ -72,7 +88,7 @@ DEFINITIONS = (
         "parser",
         "verus-parser",
         "images/verus-parser/Containerfile",
-        ("RUST_BASE",),
+        ("RUST_BASE", "EXECUTION_PROFILE"),
         {"compiler": ("rustc", "--version"), "parser": ("verus-syn-helper", "--version")},
     ),
     ImageDefinition(
@@ -109,7 +125,14 @@ DEFINITIONS = (
         "r-lme4",
         "images/r/Containerfile",
         ("R_BASE", "R_VERSION", "LME4_VERSION"),
-        {"tool": ("R", "--version")},
+        {
+            "r": ("R", "--version"),
+            "lme4": (
+                "Rscript",
+                "-e",
+                'cat(as.character(packageVersion("lme4")), "\\n")',
+            ),
+        },
     ),
 )
 
@@ -122,6 +145,55 @@ def _arguments(values: Sequence[str]) -> dict[str, str]:
             raise ValueError(f"build argument must be NAME=VALUE: {value!r}")
         result[key] = item
     return result
+
+
+def _secret_input(value: str) -> SecretInputSpec:
+    """Parse ID=PATH,SHA256[,ARCHIVE_MANIFEST] without exposing payload contents."""
+    identifier, separator, details = value.partition("=")
+    fields = details.split(",") if separator else []
+    if not identifier or len(fields) not in {2, 3} or not fields[0] or not fields[1]:
+        raise ValueError("secret input must be ID=PATH,SHA256[,ARCHIVE_MANIFEST]")
+    return SecretInputSpec(
+        identifier=identifier,
+        path=Path(fields[0]),
+        sha256=fields[1],
+        archive_manifest=Path(fields[2]) if len(fields) == 3 and fields[2] else None,
+    )
+
+
+def _validated_secret_mounts(
+    specs: Sequence[SecretInputSpec], *, root: Path
+) -> tuple[tuple[str, str], ...]:
+    mounts: list[tuple[str, str]] = []
+    identifiers: set[str] = set()
+    for spec in specs:
+        if spec.identifier in identifiers:
+            raise ValueError(f"duplicate secret input identifier {spec.identifier!r}")
+        identifiers.add(spec.identifier)
+        path = spec.path if spec.path.is_absolute() else root / spec.path
+        verified = verify_secret_input(path, spec.sha256)
+        if spec.archive_manifest is not None:
+            manifest_path = (
+                spec.archive_manifest
+                if spec.archive_manifest.is_absolute()
+                else root / spec.archive_manifest
+            )
+            try:
+                raw_manifest = json.loads(manifest_path.read_bytes())
+            except (OSError, json.JSONDecodeError) as error:
+                raise ValueError(
+                    f"archive manifest for secret {spec.identifier!r} is invalid"
+                ) from error
+            if not isinstance(raw_manifest, dict) or not all(
+                isinstance(name, str) and isinstance(digest, str)
+                for name, digest in raw_manifest.items()
+            ):
+                raise ValueError(
+                    f"archive manifest for secret {spec.identifier!r} must map paths to hashes"
+                )
+            validate_tar_archive(path, raw_manifest)
+        mounts.append(secret_mount_argument(verified, spec.identifier))
+    return tuple(mounts)
 
 
 def _require_digest_reference(name: str, value: str) -> None:
@@ -140,9 +212,9 @@ def _run(command: Sequence[str], *, cwd: Path) -> bytes:
     return completed.stdout
 
 
-def image_identity(runtime: str, reference: str, *, cwd: Path) -> tuple[str, str]:
+def image_identity(runtime: Sequence[str], reference: str, *, cwd: Path) -> tuple[str, str]:
     """Return (platform manifest digest, local config ID) from independent fields."""
-    raw = _run((runtime, "image", "inspect", reference, "--format", "json"), cwd=cwd)
+    raw = _run((*runtime, "image", "inspect", reference, "--format", "json"), cwd=cwd)
     value = json.loads(raw)
     record = value[0] if isinstance(value, list) else value
     if not isinstance(record, dict):
@@ -198,12 +270,20 @@ def _input_closure(root: Path, definition: ImageDefinition, arguments: Mapping[s
 
 
 def _probe_versions(
-    runtime: str, image: str, definition: ImageDefinition, platform: str, root: Path
+    runtime: Sequence[str],
+    image: str,
+    definition: ImageDefinition,
+    platform: str,
+    root: Path,
+    arguments: Mapping[str, str],
 ) -> dict[str, str]:
     versions: dict[str, str] = {}
-    for name, command in definition.version_commands.items():
+    for name, command_template in definition.version_commands.items():
+        command = tuple(
+            part.format_map(arguments) if "{" in part else part for part in command_template
+        )
         output = _run(
-            (runtime, "run", "--rm", "--network=none", "--platform", platform, image, *command),
+            (*runtime, "run", "--rm", "--network=none", "--platform", platform, image, *command),
             cwd=root,
         )
         first = output.decode(errors="replace").splitlines()
@@ -215,14 +295,20 @@ def _probe_versions(
 
 def build_image(
     root: Path,
-    runtime: str,
+    runtime: Sequence[str],
     definition: ImageDefinition,
     supplied_args: Mapping[str, str],
     *,
     profile: str,
     platform: str,
+    secret_mounts: Sequence[tuple[str, str]] = (),
+    hardware_manifest_id: str | None = None,
+    hardware_manifest_content_hash: str | None = None,
 ) -> OCIPlatformIdentity:
     arguments = dict(supplied_args)
+    if "EXECUTION_PROFILE" in arguments and arguments["EXECUTION_PROFILE"] != profile:
+        raise ValueError("EXECUTION_PROFILE build argument cannot contradict --profile")
+    arguments["EXECUTION_PROFILE"] = profile
     for key, value in arguments.items():
         _require_digest_reference(key, value)
     missing = [name for name in definition.required_args if not arguments.get(name)]
@@ -230,7 +316,7 @@ def build_image(
         raise ValueError(f"{definition.key} requires build arguments: {', '.join(missing)}")
     tag = f"localhost/{definition.name}:{profile}-{platform.replace('/', '-')}"
     command = [
-        runtime,
+        *runtime,
         "build",
         "--pull=never",
         "--network=none",
@@ -243,11 +329,13 @@ def build_image(
     ]
     for name in definition.required_args:
         command.extend(("--build-arg", f"{name}={arguments[name]}"))
+    for option, value in secret_mounts:
+        command.extend((option, value))
     command.append(".")
     _run(command, cwd=root)
     manifest_digest, image_id = image_identity(runtime, tag, cwd=root)
     image_reference = f"localhost/{definition.name}@{manifest_digest}"
-    versions = _probe_versions(runtime, image_reference, definition, platform, root)
+    versions = _probe_versions(runtime, image_reference, definition, platform, root, arguments)
     return OCIPlatformIdentity(
         execution_profile=profile,
         tool=definition.tool,
@@ -260,6 +348,8 @@ def build_image(
         base_platform_manifest_digest=_base_digest(arguments, definition),
         input_closure_hash=_input_closure(root, definition, arguments),
         observed_versions=versions,
+        hardware_manifest_id=hardware_manifest_id,
+        hardware_manifest_content_hash=hardware_manifest_content_hash,
     )
 
 
@@ -296,12 +386,28 @@ def write_config(path: Path, content: str) -> None:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runtime", default="podman")
+    parser.add_argument(
+        "--connection",
+        help="Podman connection; scored builds use the approved rootful guest connection",
+    )
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--output", type=Path, default=Path("config/images.toml"))
     parser.add_argument(
         "--profile", required=True, choices=("development_confirmation", "ordinary")
     )
     parser.add_argument("--platform", required=True)
+    parser.add_argument(
+        "--hardware-manifest",
+        type=Path,
+        help="Approved scored hardware manifest; required for ordinary locks",
+    )
+    parser.add_argument(
+        "--secret-input",
+        action="append",
+        default=[],
+        metavar="ID=PATH,SHA256[,ARCHIVE_MANIFEST]",
+        help="Hash-verified Buildah secret; optional archive manifests are validated safely",
+    )
     parser.add_argument(
         "--image", action="append", choices=tuple(item.key for item in DEFINITIONS), required=True
     )
@@ -320,21 +426,49 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise SystemExit(
             "pin_images: development profile supports linux/arm64 or emulated linux/amd64"
         )
-    if options.profile == "ordinary" and options.platform != "linux/amd64":
-        raise SystemExit("pin_images: ordinary scored locks require linux/amd64")
+    if options.profile == "ordinary" and options.platform != "linux/arm64":
+        raise SystemExit("pin_images: ordinary scored locks require native linux/arm64")
+    if options.profile == "ordinary" and options.hardware_manifest is None:
+        raise SystemExit("pin_images: ordinary scored locks require --hardware-manifest")
+    if options.profile == "development_confirmation" and options.hardware_manifest is not None:
+        raise SystemExit("pin_images: development locks cannot claim a scored hardware manifest")
     try:
         arguments = _arguments(options.build_arg)
+        runtime: tuple[str, ...] = (options.runtime,)
+        if options.connection:
+            runtime += ("--connection", options.connection)
+        secret_mounts = _validated_secret_mounts(
+            tuple(_secret_input(value) for value in options.secret_input), root=root
+        )
+        hardware_manifest_id: str | None = None
+        hardware_manifest_content_hash: str | None = None
+        if options.hardware_manifest is not None:
+            manifest_path = (
+                options.hardware_manifest
+                if options.hardware_manifest.is_absolute()
+                else root / options.hardware_manifest
+            )
+            manifest = load_hardware_manifest(manifest_path.read_bytes())
+            hardware_manifest_id = manifest.manifest_id
+            hardware_manifest_content_hash = manifest.content_hash
+            if manifest.oci_platform != options.platform:
+                raise ValueError(
+                    "approved hardware manifest platform contradicts requested platform"
+                )
         current = load_image_locks(output.read_bytes())
         by_key = {definition.key: definition for definition in DEFINITIONS}
         updated = current
         for key in options.image:
             lock = build_image(
                 root,
-                options.runtime,
+                runtime,
                 by_key[key],
                 arguments,
                 profile=options.profile,
                 platform=options.platform,
+                secret_mounts=secret_mounts,
+                hardware_manifest_id=hardware_manifest_id,
+                hardware_manifest_content_hash=hardware_manifest_content_hash,
             )
             updated = updated.with_lock(lock)
         write_config(output, render_image_locks(updated))

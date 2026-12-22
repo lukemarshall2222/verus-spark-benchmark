@@ -42,6 +42,8 @@ class OCIPlatformIdentity:
     base_platform_manifest_digest: str
     input_closure_hash: str
     observed_versions: Mapping[str, str]
+    hardware_manifest_id: str | None = None
+    hardware_manifest_content_hash: str | None = None
 
     def __post_init__(self) -> None:
         if self.execution_profile not in _PROFILE:
@@ -67,6 +69,12 @@ class OCIPlatformIdentity:
             not key or not value for key, value in self.observed_versions.items()
         ):
             raise ImageLockError("observed_versions must contain non-empty version facts")
+        if self.execution_profile == "ordinary" and self.platform != "linux/arm64":
+            raise ImageLockError("ordinary scored locks require native linux/arm64")
+        if self.execution_profile == "development_confirmation" and (
+            self.hardware_manifest_id is not None or self.hardware_manifest_content_hash is not None
+        ):
+            raise ImageLockError("development locks cannot claim a scored hardware manifest")
 
     @property
     def key(self) -> tuple[str, str, str, str]:
@@ -76,17 +84,49 @@ class OCIPlatformIdentity:
 @dataclass(frozen=True, slots=True)
 class ExternalPrerequisite:
     case_id: str
+    execution_profile: str
     image_role: str
     tool: str
     platform: str
+    closure: str
     prerequisite: str
+    required_inputs: tuple[str, ...]
+    sources: tuple[str, ...]
+    hardware_manifest_id: str | None = None
+    hardware_manifest_content_hash: str | None = None
     status: str = "blocked-external-prerequisite"
 
     def __post_init__(self) -> None:
         if self.status != "blocked-external-prerequisite":
             raise ImageLockError("external prerequisite status must remain blocked")
-        if not all((self.case_id, self.image_role, self.tool, self.platform, self.prerequisite)):
+        if self.execution_profile not in _PROFILE:
+            raise ImageLockError("external prerequisite execution profile is invalid")
+        if not all(
+            (
+                self.case_id,
+                self.image_role,
+                self.tool,
+                self.platform,
+                self.closure,
+                self.prerequisite,
+            )
+        ):
             raise ImageLockError("external prerequisite fields must be non-empty")
+        if not self.required_inputs or any(not item for item in self.required_inputs):
+            raise ImageLockError("external prerequisite required_inputs must be non-empty")
+        if not self.sources or any(not item for item in self.sources):
+            raise ImageLockError("external prerequisite sources must be non-empty")
+        if self.execution_profile == "ordinary":
+            if self.platform != "linux/arm64":
+                raise ImageLockError("ordinary external prerequisites require linux/arm64")
+            if not self.hardware_manifest_id:
+                raise ImageLockError("ordinary external prerequisites require hardware_manifest_id")
+            if not isinstance(self.hardware_manifest_content_hash, str) or not re.fullmatch(
+                r"[0-9a-f]{64}", self.hardware_manifest_content_hash
+            ):
+                raise ImageLockError(
+                    "ordinary external prerequisites require hardware_manifest_content_hash"
+                )
 
 
 @dataclass(frozen=True, slots=True)
@@ -101,6 +141,15 @@ class ImageLockSet:
         keys = [lock.key for lock in self.locks]
         if len(keys) != len(set(keys)):
             raise ImageLockError("image lock composite keys must be unique")
+        for lock in self.locks:
+            if lock.execution_profile != "ordinary":
+                continue
+            if not lock.hardware_manifest_id:
+                raise ImageLockError("ordinary scored locks require hardware_manifest_id")
+            if not isinstance(lock.hardware_manifest_content_hash, str) or not re.fullmatch(
+                r"[0-9a-f]{64}", lock.hardware_manifest_content_hash
+            ):
+                raise ImageLockError("ordinary scored locks require hardware_manifest_content_hash")
 
     def exact(self, profile: str, tool: str, image_role: str, platform: str) -> OCIPlatformIdentity:
         matches = tuple(
@@ -161,6 +210,14 @@ def load_image_locks(data: bytes) -> ImageLockSet:
                 base_platform_manifest_digest=str(value.get("base_platform_manifest_digest", "")),
                 input_closure_hash=str(value.get("input_closure_hash", "")),
                 observed_versions={str(key): str(item) for key, item in versions.items()},
+                hardware_manifest_id=(
+                    str(value["hardware_manifest_id"]) if "hardware_manifest_id" in value else None
+                ),
+                hardware_manifest_content_hash=(
+                    str(value["hardware_manifest_content_hash"])
+                    if "hardware_manifest_content_hash" in value
+                    else None
+                ),
             )
         )
     prerequisites: list[ExternalPrerequisite] = []
@@ -170,10 +227,22 @@ def load_image_locks(data: bytes) -> ImageLockSet:
         prerequisites.append(
             ExternalPrerequisite(
                 case_id=str(value.get("case_id", "")),
+                execution_profile=str(value.get("execution_profile", "")),
                 image_role=str(value.get("image_role", "")),
                 tool=str(value.get("tool", "")),
                 platform=str(value.get("platform", "")),
+                closure=str(value.get("closure", "")),
                 prerequisite=str(value.get("prerequisite", "")),
+                required_inputs=tuple(str(item) for item in value.get("required_inputs", ())),
+                sources=tuple(str(item) for item in value.get("sources", ())),
+                hardware_manifest_id=(
+                    str(value["hardware_manifest_id"]) if "hardware_manifest_id" in value else None
+                ),
+                hardware_manifest_content_hash=(
+                    str(value["hardware_manifest_content_hash"])
+                    if "hardware_manifest_content_hash" in value
+                    else None
+                ),
                 status=str(value.get("status", "")),
             )
         )
@@ -200,6 +269,15 @@ def render_image_locks(lock_set: ImageLockSet) -> str:
                 f"local_image_id_non_execution = {_quote(lock.local_image_id_non_execution)}",
                 f"base_platform_manifest_digest = {_quote(lock.base_platform_manifest_digest)}",
                 f"input_closure_hash = {_quote(lock.input_closure_hash)}",
+                *(
+                    (
+                        f"hardware_manifest_id = {_quote(lock.hardware_manifest_id)}",
+                        "hardware_manifest_content_hash = "
+                        f"{_quote(lock.hardware_manifest_content_hash or '')}",
+                    )
+                    if lock.hardware_manifest_id is not None
+                    else ()
+                ),
                 "[locks.observed_versions]",
                 *(
                     f"{_quote(key)} = {_quote(value)}"
@@ -213,10 +291,25 @@ def render_image_locks(lock_set: ImageLockSet) -> str:
             [
                 "[[external_prerequisites]]",
                 f"case_id = {_quote(item.case_id)}",
+                f"execution_profile = {_quote(item.execution_profile)}",
                 f"image_role = {_quote(item.image_role)}",
                 f"tool = {_quote(item.tool)}",
                 f"platform = {_quote(item.platform)}",
+                f"closure = {_quote(item.closure)}",
                 f"prerequisite = {_quote(item.prerequisite)}",
+                "required_inputs = ["
+                + ", ".join(_quote(value) for value in item.required_inputs)
+                + "]",
+                "sources = [" + ", ".join(_quote(value) for value in item.sources) + "]",
+                *(
+                    (
+                        f"hardware_manifest_id = {_quote(item.hardware_manifest_id)}",
+                        "hardware_manifest_content_hash = "
+                        f"{_quote(item.hardware_manifest_content_hash or '')}",
+                    )
+                    if item.hardware_manifest_id is not None
+                    else ()
+                ),
                 f"status = {_quote(item.status)}",
                 "",
             ]

@@ -208,6 +208,11 @@ def scored_config(config: Config) -> Config:
         "",
     )
     manifest, _ = approve_hardware_manifest(candidate, ("fixture-reviewer",))
+    lock = replace(
+        lock,
+        hardware_manifest_id=manifest.manifest_id,
+        hardware_manifest_content_hash=manifest.content_hash,
+    )
     return replace(
         config,
         image_locks=ImageLockSet(2, (*config.image_locks.locks, lock)),

@@ -1,14 +1,16 @@
 # syntax=docker/dockerfile:1
 # RUST_BASE is a locally available linux/arm64 image pinned by platform digest.
 ARG RUST_BASE
+ARG EXECUTION_PROFILE
 FROM ${RUST_BASE} AS build
 COPY tools/verus_syn_helper /build/verus_syn_helper
 WORKDIR /build/verus_syn_helper
 RUN cargo build --release --locked --offline
 
 FROM ${RUST_BASE}
+ARG EXECUTION_PROFILE
 COPY --from=build /build/verus_syn_helper/target/release/verus-syn-helper /usr/local/bin/verus-syn-helper
 RUN verus-syn-helper --version
-LABEL org.opencontainers.image.title="Pinned verus_syn development parser" \
-      org.verus-spark-benchmark.execution-profile="development_confirmation" \
+LABEL org.opencontainers.image.title="Pinned verus_syn parser" \
+      org.verus-spark-benchmark.execution-profile="${EXECUTION_PROFILE}" \
       org.verus-spark-benchmark.network="disabled-at-runtime"

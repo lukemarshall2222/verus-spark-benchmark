@@ -316,6 +316,11 @@ def configured_corpus() -> tuple[Config, Any, Any]:
         "",
     )
     manifest, _ = approve_hardware_manifest(candidate, ("fixture-reviewer",))
+    lock = replace(
+        lock,
+        hardware_manifest_id=manifest.manifest_id,
+        hardware_manifest_content_hash=manifest.content_hash,
+    )
     return (
         replace(
             config,

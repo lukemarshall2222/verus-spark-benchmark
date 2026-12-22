@@ -65,6 +65,8 @@ def _lock(
         base_platform_manifest_digest=_digest("4"),
         input_closure_hash=_digest("5"),
         observed_versions={"parser": "verus_syn fixture"},
+        hardware_manifest_id="fixture-manifest" if profile == "ordinary" else None,
+        hardware_manifest_content_hash="a" * 64 if profile == "ordinary" else None,
     )
 
 
@@ -88,7 +90,7 @@ def _worker(
 
 def test_image_lock_round_trip_keeps_every_identity_field_distinct() -> None:
     development = _lock()
-    scored = _lock(profile="ordinary", platform="linux/amd64")
+    scored = _lock(profile="ordinary", platform="linux/arm64")
     alternate = _lock(role="alternate_solver", tool="spark")
     original = ImageLockSet(2, (development, scored, alternate))
     restored = load_image_locks(render_image_locks(original).encode())
@@ -96,7 +98,7 @@ def test_image_lock_round_trip_keeps_every_identity_field_distinct() -> None:
         lock.key: lock for lock in original.locks
     }
     assert restored.exact("development_confirmation", "verus", "tool", "linux/arm64") == development
-    assert restored.exact("ordinary", "verus", "tool", "linux/amd64") == scored
+    assert restored.exact("ordinary", "verus", "tool", "linux/arm64") == scored
     replacement = _lock(role="parser")
     updated = original.with_lock(replacement)
     assert scored in updated.locks
