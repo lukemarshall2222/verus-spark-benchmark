@@ -632,8 +632,8 @@ Out of scope for this coding plan: real human participants, recruitment, consent
 - [x] 22. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 23. Create integration fixtures and the confirmation harness
-  - [ ] 23.1 Write the fixture Tasks
+- [x] 23. Create integration fixtures and the confirmation harness
+  - [x] 23.1 Write the fixture Tasks
     - `tests/fixtures/tasks/` in Corpus format, each with SPARK and Verus Translations, Build_Files, Test_Drivers, Test_Vectors, and expected results
     - Core fixtures: trivially provable; known unproved goal; runtime error or panic under a Test_Vector; Track 7 shared counter with a Stress_Test; an unanalyzed SPARK subprogram and a Verus exec item outside `verus!`; an overloaded Ada subprogram; paired Verus spec functions whose bodies are `{ 1 }` and `{ 2 }`; and equivalent SPARK expression-function, predicate, contract, and type-invariant semantic-change fixtures with comment/whitespace-only controls
     - Package elaboration fixtures: a library-level object initializer that needs a range check, a constrained library-level constant, a package body statement part, and a package nested in a subprogram
@@ -641,33 +641,33 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - Experiment-specific fixtures: a two-unit SPARK project with an ownership error in one unit (M), data and flow contracts (F), Verus overflow, bounds, and unwrap obligations (H), Verus module-level items such as exec `const`/`static` initializers, trait impls, type invariants, and `broadcast` groups (E), and a Tool-error case for each Tool (K)
     - _Requirements: 1.5, 1.6, 10.13, 15.7, 15.19, 15.20, 15.21_
 
-  - [ ] 23.2 Implement the development-profile controller, Linux worker boundary, platform locks, and restricted confirmation harness
+  - [x] 23.2 Implement the development-profile controller, Linux worker boundary, platform locks, and restricted confirmation harness
     - Add project-local modules `src/harness/development/provider.py`, `platforms.py`, `comparability.py`, and `guest_probe.py`, following the interface patterns of sibling `src/scbench/worker/provider.py`, `platforms.py`, and `comparability.py` without importing sibling code. Support a macOS controller with a Podman Linux guest and a remote Linux worker; run guest probes inside Linux, not against macOS `/proc` or `/sys`.
     - Make `config/images.toml` active validated configuration referenced with a SHA-256 from `config/harness.toml`. Load locks by `(Execution_Profile, Tool, image role, OCI platform)`; keep development `linux/arm64` and scored `linux/amd64` locks separate; define alternate-Solver locks per Tool. Record selected platform-manifest digest, optional index digest, local image ID as a non-execution identifier, base-image platform-manifest digest, input-closure hash, observed versions, and platform. Reject fallback from an absent manifest digest to a local config image ID.
     - Extend `src/harness/confirm/runner.py` and the necessary Runner/config/image-lock paths so `run_experiment(item, profile)` permits only fixture acceptance, parser suites, image construction/probes, confirmation-harness development, and functional integration checks under the Development_Confirmation_Profile. Refuse participant, scored, mutation, performance, maintenance, and benchmark-reproduction activity. Archive evidence and golden output, but keep confirmation status `unconfirmed`.
     - Record controller OS/architecture, provider/version, guest kernel/OS/architecture, virtualization and emulation mode, CPU/RAM allocation, cgroup version, OCI platform identity, versions, and `development-noncomparable`; fail closed on missing or contradictory facts.
     - _Requirements: 5.17, 5.18, 5.19, 5.20, 5.21, 5.22, 5.23, 8.19, 8.20, 16.11, 16.12, 16.13, 16.14, 23.12, 23.13, 23.14, 23.15_
 
-  - [ ] 23.3 Write development-profile integration tests for fixture acceptance and basic functional runs
+  - [x] 23.3 Write development-profile integration tests for fixture acceptance and basic functional runs
     - Under the Development_Confirmation_Profile, run every fixture Task through Corpus acceptance with the real parser helpers and formatters in pinned Linux images. On macOS, dispatch through the Podman Linux guest; a remote Linux worker uses the same provider interface. The trivially provable and known-unproved fixtures produce the expected functional outcomes and goal counts.
     - Include complete-semantics freeze regressions in both Tool images: Verus `{ 1 }` versus `{ 2 }` and equivalent SPARK expression-function, predicate, contract, and type-invariant changes must change the applicable hashes, while comment and whitespace changes must not.
     - Assert every resulting Run_Record carries complete development provenance, `development-noncomparable`, an unscored `development-noncomparable` Gate_Decision, and not-Eligible status. Assert retained timing never enters a Track_Report, Headline_Results, statistical test, or pilot report and appears only in the development-confirmation report or appendix.
     - _Requirements: 1.16, 1.17, 1.26, 11.16, 11.18, 21.2, 23.12, 23.13, 26.21, 37.30, 37.31, 37.32_
 
-  - [ ] 23.4 Build and lock native `linux/arm64` development images
+  - [x] 23.4 Build and lock native `linux/arm64` development images
     - Extend `scripts/pin_images.py` with explicit `profile` and `--platform` selection. Build the SPARK, Verus, per-Tool alternate-Solver, baseline, and R images for native development `linux/arm64` inside the Podman Linux guest or a remote Linux ARM64 worker. Do not create, replace, or approve scored `linux/amd64` locks.
     - Obtain image identity from raw registry/OCI descriptors with `skopeo inspect --raw` or an equivalent API. Record the selected platform-manifest digest and optional index digest separately from the local image ID, plus the base-image platform-manifest digest, input-closure hash, observed Tool/compiler/parser/Solver versions, and OCI platform. Round-trip the validated lock through the active `config/images.toml` reference.
     - Supply proprietary SPARK and Libadalang inputs through secret mounts or equivalent ephemeral descriptors after SHA-256 verification. Keep credentials outside commands and manifests. Reject archives with traversal, absolute paths, links, devices or special files, duplicate normalized paths, undeclared members, missing closure files, or an unexpected runtime closure before building or locking the image.
     - Missing registries or proprietary inputs may block only the affected image-specific case with a recorded external-prerequisite result. Such a result is not a successful image build, Tool run, or Tool Adapter confirmation; platform/provider/lock tests that do not require the missing input remain required.
     - _Requirements: 5.17, 5.19, 5.21, 5.22, 8.19, 16.11, 16.13, 16.14_
 
-  - [ ] 23.5 Run Libadalang and `verus_syn` parser suites inside pinned Linux images
+  - [x] 23.5 Run Libadalang and `verus_syn` parser suites inside pinned Linux images
     - With the available development images from 23.4, run the `libadalang`, `verus_helper`, and container parser tests inside the pinned SPARK and Verus Linux images, including Properties 6 and 7, helper-output schema validation, full-body/expression/contract extraction, the `{ 1 }` versus `{ 2 }` regression, and rejection of `incomplete_semantics`.
     - Host-native macOS Libadalang tests are optional developer conveniences and cannot satisfy this sub-task. Record actual guest, image, parser, and Tool versions and evidence as development-profile artifacts without changing any Tool Adapter confirmation status; Tasks 24–26 remain the only confirmation experiments.
     - Where a proprietary image input is unavailable, record the exact external prerequisite for that image-specific parser case and leave the case blocked; do not report the case as passed or confirmed.
     - _Requirements: 1.16, 1.26, 5.19, 8.19, 16.11, 16.14, 21.2, 21.16_
 
-  - [ ] 23.6 Validate development-profile provenance, timing exclusion, image locks, and failure behavior
+  - [x] 23.6 Validate development-profile provenance, timing exclusion, image locks, and failure behavior
     - Add unit and integration tests for controller/guest/provider/resource/cgroup/platform provenance; native ARM64 and emulated amd64 classification; mandatory unscored and not-Eligible gate behavior; development-report-only selection; and exclusion from every benchmark statistic.
     - Round-trip development and scored lock entries without field aliasing. Verify separate per-Tool alternate-Solver locks; raw-descriptor platform selection; optional index digest handling; local image ID separation; base digest and input-closure retention; profile/platform mismatch rejection; and that a development build cannot replace a scored `linux/amd64` lock.
     - Test failures for a macOS-local scientific process, prohibited run kind, unsupported platform, missing guest fact, malformed descriptor, absent platform manifest, attempted config-ID fallback, missing or hash-mismatched secret input, unsafe archive member, and unexpected runtime closure. External-prerequisite results remain blocked and cannot set confirmation status to `confirmed`.

@@ -1278,6 +1278,58 @@
         "executionId": "5c4a4a75-331e-4801-b3e1-6edafc9ee2bd",
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1797916142382
+      },
+      {
+        "executionId": "2bfb46c2-f218-4c80-b755-9f397d07c66e",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797917790837
+      },
+      {
+        "executionId": "2bfb46c2-f218-4c80-b755-9f397d07c66e",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797918701963
+      }
+    ],
+    "23.1 Write the fixture Tasks": [
+      {
+        "executionId": "2bfb46c2-f218-4c80-b755-9f397d07c66e",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797918700009
+      }
+    ],
+    "23.2 Implement the development-profile controller, Linux worker boundary, platform locks, and restricted confirmation harness": [
+      {
+        "executionId": "2bfb46c2-f218-4c80-b755-9f397d07c66e",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797918700341
+      }
+    ],
+    "23.3 Write development-profile integration tests for fixture acceptance and basic functional runs": [
+      {
+        "executionId": "2bfb46c2-f218-4c80-b755-9f397d07c66e",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797918700826
+      }
+    ],
+    "23.4 Build and lock native `linux/arm64` development images": [
+      {
+        "executionId": "2bfb46c2-f218-4c80-b755-9f397d07c66e",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797918700968
+      }
+    ],
+    "23.5 Run Libadalang and `verus_syn` parser suites inside pinned Linux images": [
+      {
+        "executionId": "2bfb46c2-f218-4c80-b755-9f397d07c66e",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797918701329
+      }
+    ],
+    "23.6 Validate development-profile provenance, timing exclusion, image locks, and failure behavior": [
+      {
+        "executionId": "2bfb46c2-f218-4c80-b755-9f397d07c66e",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797918701735
       }
     ]
   }
