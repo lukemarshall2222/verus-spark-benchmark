@@ -31,6 +31,10 @@ class RawTimingFile:
     per_executable_cpu_us: Mapping[str, int] | None = None
     solver_executables: Mapping[str, tuple[str, ...]] | None = None
     tool_reported_solver_ms: Mapping[str, int] | None = None
+    cpu_accounting_method: str | None = None
+    solver_cpu_source: str | None = None
+    solver_cpu_unattributable_reason: str | None = None
+    verus_z3_cross_check: Mapping[str, int | str | bool | None] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,6 +45,10 @@ class Times:
     solver_cpu_ms: int | str
     per_solver_cpu_ms: Mapping[str, int] | str
     tool_reported_per_solver_ms: Mapping[str, int]
+    cpu_accounting_method: str | None
+    solver_cpu_source: str
+    solver_cpu_unattributable_reason: str | None
+    verus_z3_cross_check: Mapping[str, int | str | bool | None]
     cores: int
     verification_time_ms: int | str
     truncated_by_termination: bool
@@ -86,6 +94,27 @@ def _executable_mapping(value: object) -> dict[str, tuple[str, ...]] | None:
     return result
 
 
+def _crosscheck_mapping(value: object) -> dict[str, int | str | bool | None] | None:
+    if value is None:
+        return None
+    if not isinstance(value, Mapping):
+        raise ValueError("Verus Z3 cross-check must be a mapping")
+    result: dict[str, int | str | bool | None] = {}
+    for key, item in value.items():
+        if not isinstance(key, str) or not (item is None or isinstance(item, (bool, int, str))):
+            raise ValueError("Verus Z3 cross-check entries must contain canonical scalars")
+        result[key] = item
+    return result
+
+
+def _optional_string(value: object, field: str) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value:
+        raise ValueError(f"{field} must be a non-empty string when present")
+    return value
+
+
 def _from_mapping(value: Mapping[str, object]) -> RawTimingFile:
     tool = value.get("tool")
     cores = value.get("cores")
@@ -108,6 +137,15 @@ def _from_mapping(value: Mapping[str, object]) -> RawTimingFile:
         per_executable_cpu_us=_int_mapping(value.get("per_executable_cpu_us")),
         solver_executables=_executable_mapping(value.get("solver_executables")),
         tool_reported_solver_ms=_int_mapping(value.get("tool_reported_solver_ms")),
+        cpu_accounting_method=_optional_string(
+            value.get("cpu_accounting_method"), "cpu_accounting_method"
+        ),
+        solver_cpu_source=_optional_string(value.get("solver_cpu_source"), "solver_cpu_source"),
+        solver_cpu_unattributable_reason=_optional_string(
+            value.get("solver_cpu_unattributable_reason"),
+            "solver_cpu_unattributable_reason",
+        ),
+        verus_z3_cross_check=_crosscheck_mapping(value.get("verus_z3_cross_check")),
     )
 
 
@@ -206,6 +244,12 @@ def derive_times(
         raise InvariantViolation(f"Solver CPU {solver_cpu} ms exceeds total CPU {total_cpu} ms")
     verification_time = solver_cpu if query_run else wall_clock
     truncated = raw.termination_cause != "completed"
+    cpu_accounting_method = raw.cpu_accounting_method
+    if cpu_accounting_method is None and (
+        raw.cgroup_usage_before_us is not None and raw.cgroup_usage_after_us is not None
+    ):
+        cpu_accounting_method = "cgroup_v2"
+    solver_source = raw.solver_cpu_source or NOT_AVAILABLE
     return Times(
         wall_clock_ms=wall_clock,
         container_startup_ms=container_startup,
@@ -213,6 +257,10 @@ def derive_times(
         solver_cpu_ms=solver_cpu,
         per_solver_cpu_ms=per_solver,
         tool_reported_per_solver_ms=raw.tool_reported_solver_ms or {},
+        cpu_accounting_method=cpu_accounting_method,
+        solver_cpu_source=solver_source,
+        solver_cpu_unattributable_reason=raw.solver_cpu_unattributable_reason,
+        verus_z3_cross_check=raw.verus_z3_cross_check or {},
         cores=raw.cores,
         verification_time_ms=verification_time,
         truncated_by_termination=truncated,
