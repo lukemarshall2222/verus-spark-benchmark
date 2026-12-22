@@ -1331,6 +1331,19 @@
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1797918701735
       }
+    ],
+    "24. Run the confirmation experiments for the GNATprove adapter": [
+      {
+        "executionId": "df31d29a-c742-452f-8d40-ea5688b20cae",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797919112883
+      },
+      {
+        "executionId": "df31d29a-c742-452f-8d40-ea5688b20cae",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797919180148,
+        "error": "Task 24 remains not_started because the final SPARK linux/amd64 lock, approved x86-64 Hardware_Class, SPARK/GNAT/Libadalang inputs, Verus pinned Z3, and remote worker configuration are missing."
+      }
     ]
   }
 }
