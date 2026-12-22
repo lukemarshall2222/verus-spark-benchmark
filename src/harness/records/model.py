@@ -137,6 +137,28 @@ class RepairMetricRecord(BaseRecord):
 class EffortProxyRecord(BaseRecord):
     RECORD_TYPE: ClassVar[str] = "effort_proxy_record"
 
+    participant_id: str
+    task_id: str
+    tool: str
+    property_level: str | None
+    first_fully_verified_commit: str
+    verification_run_id: str | None
+    task_start_event_id: str
+    first_attempt_timestamp: int
+    commit_time: int | str
+    commit_vcs_timestamp: int | str
+    invocations_counted: int
+    counted_invocation_timestamps: tuple[int, ...]
+    iterations: int | str
+    calendar_time_ms: int | str
+    active_time_ms: int | str
+    elapsed_to_last_invocation_ms: int | str
+    post_verification_invocations: tuple[str, ...]
+    work_period_end_time: int | str
+    work_period_end_cause: str
+    commit_timestamps: tuple[Mapping[str, CanonicalValue], ...]
+    metric_collector_version: str
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class CorrectionRecord(BaseRecord):
