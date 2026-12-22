@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "signed_chain_head.schema.json",
+  "title": "SignedChainHead",
+  "allOf": [
+    {"$ref": "record.schema.json"},
+    {"type": "object", "required": ["head_record_id", "head_record_hash", "head_sequence", "signature", "signer_key_id", "time"],
+     "properties": {"record_type": {"const": "signed_chain_head"}, "head_record_id": {"type": "string", "minLength": 1},
+       "head_record_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "head_sequence": {"type": "integer", "minimum": 1},
+       "signature": {"type": "string", "minLength": 1}, "signer_key_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+       "time": {"type": "integer", "minimum": 0}}}
+  ]
+}

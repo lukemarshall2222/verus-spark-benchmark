@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"equivalence_sign_off.schema.json","title":"EquivalenceSignOff","allOf":[{"$ref":"record.schema.json"},{"properties":{"record_type":{"const":"equivalence_sign_off"}}}]}

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"participant_record.schema.json","title":"ParticipantRecord","allOf":[{"$ref":"record.schema.json"},{"properties":{"record_type":{"const":"participant_record"}}}]}

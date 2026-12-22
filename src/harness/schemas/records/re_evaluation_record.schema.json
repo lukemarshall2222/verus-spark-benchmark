@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"re_evaluation_record.schema.json","title":"ReEvaluationRecord","allOf":[{"$ref":"record.schema.json"},{"properties":{"record_type":{"const":"re_evaluation_record"}}}]}

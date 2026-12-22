@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "correction_record.schema.json",
+  "title": "CorrectionRecord",
+  "allOf": [
+    {"$ref": "record.schema.json"},
+    {"type": "object", "required": ["supersedes", "content", "reason", "steward_name"],
+     "properties": {"record_type": {"const": "correction_record"}, "supersedes": {"type": "string", "minLength": 1},
+       "content": {"type": "object"}, "reason": {"type": "string", "minLength": 1}, "steward_name": {"type": "string", "minLength": 1}}}
+  ]
+}

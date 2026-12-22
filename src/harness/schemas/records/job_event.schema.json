@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "job_event.schema.json",
+  "title": "JobEvent",
+  "allOf": [
+    {"$ref": "record.schema.json"},
+    {"type": "object", "required": ["job_id", "job_kind", "priority", "event", "time"],
+     "properties": {"record_type": {"const": "job_event"}, "job_id": {"type": "string", "minLength": 1},
+       "job_kind": {"type": "string", "minLength": 1}, "priority": {"type": "integer"},
+       "event": {"enum": ["enqueued", "reserved", "started", "finished", "abandoned"]}, "time": {"type": "integer", "minimum": 0}}}
+  ]
+}

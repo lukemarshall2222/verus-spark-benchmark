@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"commit_receipt.schema.json","title":"CommitReceipt","allOf":[{"$ref":"record.schema.json"},{"properties":{"record_type":{"const":"commit_receipt"}}}]}

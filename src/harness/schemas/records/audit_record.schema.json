@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "audit_record.schema.json",
+  "title": "AuditRecord",
+  "allOf": [
+    {"$ref": "record.schema.json"},
+    {"type": "object", "required": ["requester_name", "target_id", "operation", "time", "detail"],
+     "properties": {"record_type": {"const": "audit_record"}, "requester_name": {"type": "string", "minLength": 1},
+       "target_id": {"type": "string"}, "operation": {"enum": ["modify", "delete", "reject", "rederive"]},
+       "time": {"type": "integer", "minimum": 0}}}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "refusal_entry.schema.json",
+  "title": "RefusalEntry",
+  "allOf": [
+    {"$ref": "record.schema.json"},
+    {"type": "object", "required": ["request", "refusal_time", "reasons"],
+     "properties": {"record_type": {"const": "refusal_entry"}, "request": {"type": "object"},
+       "refusal_time": {"type": "integer", "minimum": 0}, "reasons": {"type": "array", "items": {"type": "string"}, "minItems": 1}}}
+  ]
+}

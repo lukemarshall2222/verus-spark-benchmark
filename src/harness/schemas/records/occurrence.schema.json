@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "occurrence.schema.json",
+  "title": "Occurrence",
+  "type": "object",
+  "required": ["kind", "file", "line", "enclosing_unit"],
+  "properties": {
+    "kind": {"type": "string"}, "file": {"type": "string"}, "line": {"type": "integer"},
+    "enclosing_unit": {"type": "string"}, "span_first_line": {"type": ["integer", "null"]},
+    "span_last_line": {"type": ["integer", "null"]}
+  },
+  "additionalProperties": false
+}

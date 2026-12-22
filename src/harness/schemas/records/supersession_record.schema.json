@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"supersession_record.schema.json","title":"SupersessionRecord","allOf":[{"$ref":"record.schema.json"},{"properties":{"record_type":{"const":"supersession_record"}}}]}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run_record.schema.json",
+  "title": "RunRecord",
+  "allOf": [
+    {"$ref": "record.schema.json"},
+    {
+      "type": "object",
+      "required": ["run_record_id", "run_kind"],
+      "properties": {
+        "record_type": {"const": "run_record"},
+        "run_record_id": {"type": "string", "minLength": 1},
+        "run_kind": {"enum": ["verification", "test_vector", "mutated", "performance", "reproduction"]}
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "proof_goal_record.schema.json",
+  "title": "ProofGoalRecord",
+  "type": "object",
+  "required": ["tool", "file", "line", "enclosing_unit", "check_kind", "position_ordinal", "goal_category"],
+  "properties": {
+    "tool": {"type": "string"}, "file": {"type": "string"},
+    "line": {"type": ["integer", "string"]}, "enclosing_unit": {"type": "string"},
+    "check_kind": {"type": "string"}, "position_ordinal": {"type": ["integer", "string"]},
+    "goal_category": {"type": "string"}, "goal_outcome": {"type": ["string", "null"]},
+    "unmapped_status": {"type": ["string", "null"]}
+  },
+  "additionalProperties": false
+}
