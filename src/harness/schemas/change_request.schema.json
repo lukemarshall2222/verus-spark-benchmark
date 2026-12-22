@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Change Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["identifier", "task_id", "position", "description", "changes_neutral_specification", "tool_patches", "changed_specification_parts", "added_test_vectors", "reference_repaired_versions"],
+  "properties": {
+    "identifier": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "position": {"type": "integer", "minimum": 1},
+    "description": {"type": "string", "minLength": 1},
+    "changes_neutral_specification": {"type": "boolean"},
+    "tool_patches": {"type": "object", "propertyNames": {"enum": ["spark", "verus"]}, "additionalProperties": {"type": "string", "minLength": 1}},
+    "changed_specification_parts": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "added_test_vectors": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "reference_repaired_versions": {"type": "object", "propertyNames": {"enum": ["spark", "verus"]}, "additionalProperties": {"type": "string", "minLength": 1}}
+  }
+}

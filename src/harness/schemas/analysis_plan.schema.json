@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pre-registered analysis plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "metrics"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "metrics": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "primary_model", "sample_allows_primary", "secondary_paired_test", "wilcoxon_aggregation", "effect_size", "bootstrap_confidence_level", "bootstrap_resamples", "holm_family"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "primary_model": {"enum": ["lmer", "glmer_binomial_logit", "none"]},
+          "sample_allows_primary": {"type": "boolean"},
+          "secondary_paired_test": {"enum": ["wilcoxon_signed_rank", "mcnemar"]},
+          "mcnemar_binary": {"type": "string", "minLength": 1},
+          "wilcoxon_aggregation": {"enum": ["median_per_task_tool", "proportion_per_task_tool"]},
+          "effect_size": {"enum": ["cliffs_delta", "hodges_lehmann", "matched_odds_ratio"]},
+          "bootstrap_confidence_level": {"type": "string", "pattern": "^0\\.[0-9]+$"},
+          "bootstrap_resamples": {"type": "integer", "minimum": 1000},
+          "holm_family": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

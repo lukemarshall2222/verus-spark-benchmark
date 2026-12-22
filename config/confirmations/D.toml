@@ -1,0 +1,9 @@
+item = "D"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+verus_z3_accepted_by_why3 = false
+z3_only_source = "gnatprove_bundled"
+why3_configuration_switch = "--why3-conf"

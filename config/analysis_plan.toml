@@ -1,0 +1,35 @@
+schema_version = 1
+
+[[metrics]]
+name = "verification_time"
+primary_model = "lmer"
+sample_allows_primary = true
+secondary_paired_test = "wilcoxon_signed_rank"
+wilcoxon_aggregation = "median_per_task_tool"
+effect_size = "hodges_lehmann"
+bootstrap_confidence_level = "0.95"
+bootstrap_resamples = 10000
+holm_family = "continuous_primary_metrics"
+
+[[metrics]]
+name = "fully_verified"
+primary_model = "glmer_binomial_logit"
+sample_allows_primary = true
+secondary_paired_test = "mcnemar"
+mcnemar_binary = "verified by the majority of participants"
+wilcoxon_aggregation = "proportion_per_task_tool"
+effect_size = "matched_odds_ratio"
+bootstrap_confidence_level = "0.95"
+bootstrap_resamples = 10000
+holm_family = "binary_primary_metrics"
+
+[[metrics]]
+name = "active_effort"
+primary_model = "lmer"
+sample_allows_primary = true
+secondary_paired_test = "wilcoxon_signed_rank"
+wilcoxon_aggregation = "median_per_task_tool"
+effect_size = "cliffs_delta"
+bootstrap_confidence_level = "0.95"
+bootstrap_resamples = 10000
+holm_family = "continuous_primary_metrics"

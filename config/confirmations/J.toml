@@ -1,0 +1,9 @@
+item = "J"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+spark_candidates = ["GNATprove Skip_Proof annotation", "GNATprove Skip_Flow_And_Proof annotation", "imported subprogram with contract and no body"]
+verus_candidates = ["assume_specification", "external_fn_specification", "external_type_specification", "exec_allows_no_decreases_clause"]
+oracle = "verus --no-cheating and false-check fixtures"

@@ -1,0 +1,12 @@
+item = "N"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+query_log_switch = "--log smt"
+transcript_switch = "--log smt-transcript"
+use_log_all = false
+incremental_script = true
+split_per_check_sat = true
+rlimit_scaling = "pilot-to-confirm"

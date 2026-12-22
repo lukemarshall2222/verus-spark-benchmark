@@ -1,0 +1,10 @@
+item = "O"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+replay_exact_command_line = true
+replay_exact_resource_limits = true
+altergo_format = "pilot-to-confirm"
+goal_pass_rule = "any applicable solver proves"

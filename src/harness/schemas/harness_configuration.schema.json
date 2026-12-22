@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verus-spark-benchmark.invalid/schemas/harness-configuration.json",
+  "title": "Harness Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "provisional", "images", "hardware_class", "cores", "solver_sets", "goal_status_maps", "goal_categories", "line_classification", "escape_hatches", "in_source_limits", "runtime_limits", "study_phases", "counterbalancing", "participant_targets", "training", "time_budgets", "effort", "mutation", "alternate_solvers", "performance", "tolerances", "retention", "query_archiving", "call_graph", "exit_status_maps", "raw_artifacts", "reviewers", "chain", "test_vectors", "decimal_precision", "reproduction", "io_format", "floating_point_types", "baselines", "annotation_lines", "runtime_check_goals", "capacity_model", "formal_methods_tools", "parsers"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "provisional": {"type": "boolean"},
+    "images": {
+      "type": "object", "additionalProperties": false,
+      "required": ["spark", "verus", "alternate_solver", "baseline_c", "statistics_r"],
+      "properties": {
+        "spark": {"$ref": "#/$defs/digest"}, "verus": {"$ref": "#/$defs/digest"},
+        "alternate_solver": {"$ref": "#/$defs/digest"}, "baseline_c": {"$ref": "#/$defs/digest"},
+        "statistics_r": {"$ref": "#/$defs/digest"}, "provisional": {"type": "boolean"}
+      }
+    },
+    "hardware_class": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "hardware_ids", "architecture", "operating_system", "cpu_model", "core_count", "minimum_memory_gib", "frequency_governor", "turbo_enabled", "smt_enabled", "exclusive_load", "provisional"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1}, "hardware_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "architecture": {"const": "x86_64"}, "operating_system": {"const": "linux"}, "cpu_model": {"type": "string", "minLength": 1},
+        "core_count": {"type": "integer", "minimum": 1}, "minimum_memory_gib": {"type": "integer", "minimum": 32},
+        "frequency_governor": {"type": "string", "minLength": 1}, "turbo_enabled": {"const": false}, "smt_enabled": {"const": false},
+        "exclusive_load": {"const": true}, "provisional": {"const": true}
+      }
+    },
+    "cores": {
+      "type": "object", "additionalProperties": false,
+      "required": ["verification_runs", "performance", "track7_performance", "provisional"],
+      "properties": {"verification_runs": {"type": "integer", "minimum": 1}, "performance": {"type": "integer", "minimum": 0}, "track7_performance": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}}, "provisional": {"const": true}}
+    },
+    "solver_sets": {"$ref": "#/$defs/solverSets"},
+    "goal_status_maps": {"$ref": "#/$defs/versionedToolMap"},
+    "goal_categories": {"$ref": "#/$defs/versionedToolMap"},
+    "line_classification": {"$ref": "#/$defs/versionedToolMap"},
+    "escape_hatches": {
+      "type": "object", "additionalProperties": false, "required": ["version", "spark", "verus"],
+      "properties": {"version": {"type": "string", "minLength": 1}, "spark": {"$ref": "#/$defs/escapeList"}, "verus": {"$ref": "#/$defs/escapeList"}}
+    },
+    "in_source_limits": {"$ref": "#/$defs/versionedToolList"},
+    "runtime_limits": {"type": "object", "required": ["verification_run_ms", "test_vector_ms", "mutated_run_ms", "performance_run_ms", "reproduction_run_ms", "participant_invocation_ms", "provisional"], "additionalProperties": false, "properties": {"verification_run_ms": {"$ref": "#/$defs/positiveInt"}, "test_vector_ms": {"$ref": "#/$defs/positiveInt"}, "mutated_run_ms": {"$ref": "#/$defs/positiveInt"}, "performance_run_ms": {"$ref": "#/$defs/positiveInt"}, "reproduction_run_ms": {"$ref": "#/$defs/positiveInt"}, "participant_invocation_ms": {"$ref": "#/$defs/positiveInt"}, "provisional": {"const": true}}},
+    "study_phases": {"type": "object", "additionalProperties": false, "required": ["participants", "ownerless_periods"], "properties": {"participants": {"type": "object", "additionalProperties": {"enum": ["pilot", "main"]}}, "ownerless_periods": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["start_ms", "end_ms", "phase"], "properties": {"start_ms": {"type": "integer", "minimum": 0}, "end_ms": {"type": "integer", "minimum": 0}, "phase": {"enum": ["pilot", "main"]}}}}}},
+    "counterbalancing": {"type": "object", "additionalProperties": false, "required": ["method", "cells", "entry_sequence", "expert_order", "provisional"], "properties": {"method": {"const": "balanced_latin_square"}, "cells": {"type": "array", "minItems": 4, "items": {"type": "string", "minLength": 1}}, "entry_sequence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "expert_order": {"const": "randomized_and_recorded"}, "provisional": {"type": "boolean"}}},
+    "participant_targets": {"type": "object", "additionalProperties": false, "required": ["expert_minimum_per_tool", "expert_target_per_tool", "novices", "pilot_experts_per_tool", "pilot_novices", "pilot_tasks_per_track", "provisional"], "properties": {"expert_minimum_per_tool": {"type": "integer", "minimum": 1}, "expert_target_per_tool": {"type": "integer", "minimum": 1}, "novices": {"type": "integer", "minimum": 1}, "pilot_experts_per_tool": {"type": "integer", "minimum": 1}, "pilot_novices": {"type": "integer", "minimum": 1}, "pilot_tasks_per_track": {"type": "integer", "minimum": 1}, "provisional": {"const": true}}},
+    "training": {"type": "object", "additionalProperties": false, "required": ["hours_per_tool", "tolerance_percent", "materials_version", "provisional"], "properties": {"hours_per_tool": {"type": "integer", "minimum": 1}, "tolerance_percent": {"type": "integer", "minimum": 0, "maximum": 100}, "materials_version": {"type": "string", "minLength": 1}, "provisional": {"const": true}}},
+    "time_budgets": {"type": "object", "additionalProperties": false, "required": ["track_minutes", "change_request_default_minutes", "provisional"], "properties": {"track_minutes": {"type": "object", "required": ["1", "2", "3", "4", "7"], "additionalProperties": false, "properties": {"1": {"$ref": "#/$defs/positiveInt"}, "2": {"$ref": "#/$defs/positiveInt"}, "3": {"$ref": "#/$defs/positiveInt"}, "4": {"$ref": "#/$defs/positiveInt"}, "7": {"$ref": "#/$defs/positiveInt"}}}, "change_request_default_minutes": {"$ref": "#/$defs/positiveInt"}, "provisional": {"const": true}}},
+    "effort": {"type": "object", "additionalProperties": false, "required": ["idle_gap_minutes", "provisional"], "properties": {"idle_gap_minutes": {"type": "integer", "minimum": 1}, "provisional": {"const": true}}},
+    "mutation": {"type": "object", "additionalProperties": false, "required": ["source_per_kind", "query_per_kind_per_query", "solver_seeds_per_query", "default_seed_reruns", "provisional"], "properties": {"source_per_kind": {"$ref": "#/$defs/positiveInt"}, "query_per_kind_per_query": {"$ref": "#/$defs/positiveInt"}, "solver_seeds_per_query": {"$ref": "#/$defs/positiveInt"}, "default_seed_reruns": {"const": 1}, "provisional": {"const": true}}},
+    "alternate_solvers": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string", "minLength": 1}}},
+    "performance": {"type": "object", "additionalProperties": false, "required": ["repetitions", "warm_up_launches", "in_process_warm_up_iterations", "minimum_repetition_ms", "per_repetition_limit_baseline_multiplier", "interleaving_scheme", "interleaving_seed", "compiler_flags", "provisional"], "properties": {"repetitions": {"const": 30}, "warm_up_launches": {"const": 5}, "in_process_warm_up_iterations": {"type": "integer", "minimum": 0}, "minimum_repetition_ms": {"type": "integer", "minimum": 1}, "per_repetition_limit_baseline_multiplier": {"type": "integer", "minimum": 1}, "interleaving_scheme": {"type": "string", "minLength": 1}, "interleaving_seed": {"type": "integer", "minimum": 0}, "compiler_flags": {"type": "object", "required": ["spark_checks_on", "spark_checks_off", "verus_release", "verus_release_overflow", "c_baseline", "rust_baseline"], "additionalProperties": false, "properties": {"spark_checks_on": {"$ref": "#/$defs/stringList"}, "spark_checks_off": {"$ref": "#/$defs/stringList"}, "verus_release": {"$ref": "#/$defs/stringList"}, "verus_release_overflow": {"$ref": "#/$defs/stringList"}, "c_baseline": {"$ref": "#/$defs/stringList"}, "rust_baseline": {"$ref": "#/$defs/stringList"}}}, "provisional": {"const": true}}},
+    "tolerances": {"type": "object", "additionalProperties": false, "required": ["timing_percent", "performance_median_percent", "seed_spread_percent", "provisional"], "properties": {"timing_percent": {"type": "integer", "minimum": 0}, "performance_median_percent": {"type": "integer", "minimum": 0}, "seed_spread_percent": {"type": "integer", "minimum": 0}, "provisional": {"const": true}}},
+    "retention": {"type": "object", "additionalProperties": false, "required": ["years_after_publication"], "properties": {"years_after_publication": {"type": "integer", "minimum": 5}}},
+    "query_archiving": {"type": "object", "additionalProperties": false, "required": ["scope", "compression"], "properties": {"scope": {"enum": ["all_scored_commits", "reference_and_track5"]}, "compression": {"const": "zstandard"}}},
+    "call_graph": {"type": "object", "additionalProperties": false, "required": ["extraction_version"], "properties": {"extraction_version": {"type": "string", "minLength": 1}}},
+    "exit_status_maps": {"$ref": "#/$defs/versionedToolMap"},
+    "raw_artifacts": {"type": "object", "additionalProperties": false, "required": ["expected", "required_for_reproduction"], "properties": {"expected": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/stringList"}}}, "required_for_reproduction": {"type": "object", "additionalProperties": {"$ref": "#/$defs/stringList"}}}},
+    "reviewers": {"type": "object", "additionalProperties": false, "required": ["equivalence_per_community", "expressibility_total", "escape_list_per_community"], "properties": {"equivalence_per_community": {"type": "object", "required": ["track1", "other_tracks"], "additionalProperties": false, "properties": {"track1": {"const": 1}, "other_tracks": {"const": 2}}}, "expressibility_total": {"const": 2}, "escape_list_per_community": {"const": 1}}},
+    "chain": {"type": "object", "additionalProperties": false, "required": ["verification_interval_records"], "properties": {"verification_interval_records": {"$ref": "#/$defs/positiveInt"}}},
+    "test_vectors": {"type": "object", "additionalProperties": false, "required": ["deferred_timeout_ms"], "properties": {"deferred_timeout_ms": {"$ref": "#/$defs/positiveInt"}}},
+    "decimal_precision": {"type": "integer", "minimum": 1, "maximum": 18},
+    "reproduction": {"type": "object", "additionalProperties": false, "required": ["minimum_match_rate", "provisional"], "properties": {"minimum_match_rate": {"type": "string", "pattern": "^0\\.[0-9]+$"}, "provisional": {"const": true}}},
+    "io_format": {"type": "object", "additionalProperties": false, "required": ["integers", "bytes", "equality"], "properties": {"integers": {"const": "decimal_strings"}, "bytes": {"const": "hexadecimal_strings"}, "equality": {"const": "exact"}}},
+    "floating_point_types": {"type": "object", "required": ["spark", "verus", "c", "rust"], "additionalProperties": false, "properties": {"spark": {"$ref": "#/$defs/stringList"}, "verus": {"$ref": "#/$defs/stringList"}, "c": {"$ref": "#/$defs/stringList"}, "rust": {"$ref": "#/$defs/stringList"}}},
+    "baselines": {"type": "object", "additionalProperties": false, "required": ["track1", "track2", "track3", "track4", "track7", "provisional"], "properties": {"track1": {"$ref": "#/$defs/stringList"}, "track2": {"$ref": "#/$defs/stringList"}, "track3": {"$ref": "#/$defs/stringList"}, "track4": {"$ref": "#/$defs/stringList"}, "track7": {"$ref": "#/$defs/stringList"}, "provisional": {"const": true}}},
+    "annotation_lines": {"type": "object", "additionalProperties": false, "required": ["version", "categories"], "properties": {"version": {"type": "string", "minLength": 1}, "categories": {"type": "array", "uniqueItems": true, "items": {"enum": ["specification", "flow_contract", "proof_annotation", "trusted_escape_hatch"]}}}},
+    "runtime_check_goals": {"$ref": "#/$defs/versionedToolMap"},
+    "capacity_model": {"type": "object", "additionalProperties": false, "required": ["commits_per_solution", "verification_minutes", "z3_only_minutes", "test_vector_minutes", "performance_launch_minutes", "source_discard_rate", "query_discard_rate", "reference_solutions", "provisional"], "properties": {"commits_per_solution": {"type": "integer", "minimum": 0}, "verification_minutes": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}, "z3_only_minutes": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}, "test_vector_minutes": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}, "performance_launch_minutes": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}, "source_discard_rate": {"type": "string", "pattern": "^0\\.[0-9]+$"}, "query_discard_rate": {"type": "string", "pattern": "^0\\.[0-9]+$"}, "reference_solutions": {"type": "integer", "minimum": 0}, "provisional": {"const": true}}},
+    "formal_methods_tools": {"$ref": "#/$defs/stringList"},
+    "parsers": {"type": "object", "additionalProperties": false, "required": ["spark", "verus"], "properties": {"spark": {"type": "object", "required": ["name", "version"], "properties": {"name": {"const": "libadalang"}, "version": {"type": "string", "minLength": 1}}, "additionalProperties": false}, "verus": {"type": "object", "required": ["name", "version"], "properties": {"name": {"const": "verus_syn"}, "version": {"type": "string", "minLength": 1}}, "additionalProperties": false}}}
+  },
+  "$defs": {
+    "positiveInt": {"type": "integer", "minimum": 1},
+    "digest": {"type": "string", "pattern": "^[^@\\s]+@sha256:[0-9a-f]{64}$"},
+    "stringList": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "solverSets": {"type": "object", "additionalProperties": false, "required": ["spark", "verus"], "properties": {"spark": {"type": "object", "additionalProperties": false, "required": ["primary", "z3_only"], "properties": {"primary": {"$ref": "#/$defs/stringList"}, "z3_only": {"$ref": "#/$defs/stringList"}}}, "verus": {"type": "object", "additionalProperties": false, "required": ["primary"], "properties": {"primary": {"$ref": "#/$defs/stringList"}}}}},
+    "versionedToolMap": {"type": "object", "additionalProperties": false, "required": ["version", "spark", "verus"], "properties": {"version": {"type": "string", "minLength": 1}, "spark": {"type": "object"}, "verus": {"type": "object"}}},
+    "versionedToolList": {"type": "object", "additionalProperties": false, "required": ["version", "spark", "verus"], "properties": {"version": {"type": "string", "minLength": 1}, "spark": {"$ref": "#/$defs/stringList"}, "verus": {"$ref": "#/$defs/stringList"}}},
+    "escapeList": {"type": "array", "minItems": 5, "items": {"type": "object", "additionalProperties": false, "required": ["kind", "candidate"], "properties": {"kind": {"type": "string", "minLength": 1}, "candidate": {"type": "boolean"}}}}
+  }
+}

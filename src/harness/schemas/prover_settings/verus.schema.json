@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verus Prover Settings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rlimit", "timeout_seconds", "num_threads", "multiple_errors", "auto_recommends_check", "output_json", "smt_random_seed"],
+  "properties": {
+    "rlimit": {"type": "integer", "minimum": 1},
+    "timeout_seconds": {"type": "integer", "minimum": 1},
+    "num_threads": {"type": "integer", "minimum": 1},
+    "multiple_errors": {"type": "integer", "minimum": 0},
+    "auto_recommends_check": {"type": "boolean"},
+    "output_json": {"const": true},
+    "smt_random_seed": {"type": "integer", "minimum": 0}
+  }
+}

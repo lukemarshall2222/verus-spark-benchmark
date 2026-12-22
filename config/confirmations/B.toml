@@ -1,0 +1,10 @@
+item = "B"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+query_capture_switch = "--debug-save-vcs"
+statistics_switch = "--report=statistics"
+saved_query_pattern = "pilot-to-confirm"
+all_tried_provers_emitted = false

@@ -1,0 +1,324 @@
+schema_version = 1
+provisional = true
+decimal_precision = 6
+formal_methods_tools = ["SPARK", "Verus", "Dafny", "Why3", "Coq", "Lean", "Isabelle", "Other"]
+
+[images]
+spark = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+verus = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+alternate_solver = "alternate-solvers@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+baseline_c = "c-baseline@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+statistics_r = "r-lme4@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+provisional = true
+
+[hardware_class]
+name = "dedicated-x86_64-linux"
+hardware_ids = []
+architecture = "x86_64"
+operating_system = "linux"
+cpu_model = "pilot-to-confirm"
+core_count = 8
+minimum_memory_gib = 32
+frequency_governor = "performance"
+turbo_enabled = false
+smt_enabled = false
+exclusive_load = true
+provisional = true
+
+[cores]
+verification_runs = 8
+performance = 0
+track7_performance = [0, 1, 2, 3, 4, 5, 6, 7]
+provisional = true
+
+[solver_sets.spark]
+primary = ["cvc5", "z3", "altergo"]
+z3_only = ["z3"]
+[solver_sets.verus]
+primary = ["z3"]
+
+[goal_status_maps]
+version = "1"
+[goal_status_maps.spark]
+valid = "proved"
+invalid = "unproved"
+timeout = "timeout"
+error = "error"
+[goal_status_maps.verus]
+verified = "proved"
+error = "unproved"
+timeout = "timeout"
+tool_error = "error"
+
+[goal_categories]
+version = "1"
+[goal_categories.spark]
+categories = ["data_dependencies", "flow_dependencies", "initialization", "runtime_checks", "assertions", "functional_contracts", "termination"]
+[goal_categories.spark.check_kind_map]
+range_check = "runtime_checks"
+overflow_check = "runtime_checks"
+precondition = "functional_contracts"
+postcondition = "functional_contracts"
+assertion = "assertions"
+initialization = "initialization"
+[goal_categories.verus]
+categories = ["verified", "error"]
+[goal_categories.verus.check_kind_map]
+
+[line_classification]
+version = "1"
+[line_classification.spark]
+precedence = ["trusted_escape_hatch", "proof_annotation", "specification", "flow_contract", "executable"]
+formatter = "gnatformat"
+[line_classification.verus]
+precedence = ["trusted_escape_hatch", "proof_annotation", "specification", "flow_contract", "executable"]
+formatter = "verusfmt"
+
+[escape_hatches]
+version = "1"
+[[escape_hatches.spark]]
+kind = "pragma Assume"
+candidate = false
+[[escape_hatches.spark]]
+kind = "pragma Annotate GNATprove False_Positive"
+candidate = false
+[[escape_hatches.spark]]
+kind = "pragma Annotate GNATprove Intentional"
+candidate = false
+[[escape_hatches.spark]]
+kind = "SPARK_Mode Off region"
+candidate = false
+[[escape_hatches.spark]]
+kind = "unanalyzed unit"
+candidate = false
+[[escape_hatches.spark]]
+kind = "GNATprove Skip_Proof annotation"
+candidate = true
+[[escape_hatches.spark]]
+kind = "GNATprove Skip_Flow_And_Proof annotation"
+candidate = true
+[[escape_hatches.spark]]
+kind = "imported subprogram with contract and no body"
+candidate = true
+[[escape_hatches.verus]]
+kind = "assume"
+candidate = false
+[[escape_hatches.verus]]
+kind = "admit"
+candidate = false
+[[escape_hatches.verus]]
+kind = "verifier external_body"
+candidate = false
+[[escape_hatches.verus]]
+kind = "verifier external"
+candidate = false
+[[escape_hatches.verus]]
+kind = "code outside verus!"
+candidate = false
+[[escape_hatches.verus]]
+kind = "assume_specification"
+candidate = true
+[[escape_hatches.verus]]
+kind = "external_fn_specification"
+candidate = true
+[[escape_hatches.verus]]
+kind = "external_type_specification"
+candidate = true
+[[escape_hatches.verus]]
+kind = "exec_allows_no_decreases_clause"
+candidate = true
+
+[in_source_limits]
+version = "1"
+spark = ["proof timeout", "proof steps"]
+verus = ["verifier rlimit"]
+
+[runtime_limits]
+verification_run_ms = 10800000
+test_vector_ms = 60000
+mutated_run_ms = 10800000
+performance_run_ms = 10800000
+reproduction_run_ms = 10800000
+participant_invocation_ms = 900000
+provisional = true
+
+[study_phases.participants]
+[[study_phases.ownerless_periods]]
+start_ms = 0
+end_ms = 4102444800000
+phase = "pilot"
+
+[counterbalancing]
+method = "balanced_latin_square"
+cells = ["spark-first:A-B", "spark-first:B-A", "verus-first:A-B", "verus-first:B-A"]
+entry_sequence = ["spark-first:A-B", "verus-first:B-A", "spark-first:B-A", "verus-first:A-B"]
+expert_order = "randomized_and_recorded"
+provisional = true
+
+[participant_targets]
+expert_minimum_per_tool = 2
+expert_target_per_tool = 3
+novices = 16
+pilot_experts_per_tool = 1
+pilot_novices = 2
+pilot_tasks_per_track = 1
+provisional = true
+
+[training]
+hours_per_tool = 8
+tolerance_percent = 10
+materials_version = "pilot-v1"
+provisional = true
+
+[time_budgets.track_minutes]
+1 = 480
+2 = 480
+3 = 480
+4 = 960
+7 = 480
+[time_budgets]
+change_request_default_minutes = 240
+provisional = true
+
+[effort]
+idle_gap_minutes = 15
+provisional = true
+
+[mutation]
+source_per_kind = 5
+query_per_kind_per_query = 10
+solver_seeds_per_query = 10
+default_seed_reruns = 1
+provisional = true
+
+[alternate_solvers]
+z3 = ["previous", "next"]
+cvc5 = ["previous", "next"]
+altergo = ["previous", "next"]
+
+[performance]
+repetitions = 30
+warm_up_launches = 5
+in_process_warm_up_iterations = 1
+minimum_repetition_ms = 100
+per_repetition_limit_baseline_multiplier = 10
+interleaving_scheme = "seeded-balanced-round-robin"
+interleaving_seed = 20261215
+provisional = true
+[performance.compiler_flags]
+spark_checks_on = ["-O2", "-gnato"]
+spark_checks_off = ["-O2", "-gnatp"]
+verus_release = ["--release", "overflow-checks=false", "lto=false"]
+verus_release_overflow = ["--release", "overflow-checks=true", "lto=false"]
+c_baseline = ["-O2"]
+rust_baseline = ["--release", "lto=false"]
+
+[tolerances]
+timing_percent = 10
+performance_median_percent = 10
+seed_spread_percent = 10
+provisional = true
+
+[retention]
+years_after_publication = 5
+
+[query_archiving]
+scope = "all_scored_commits"
+compression = "zstandard"
+
+[call_graph]
+extraction_version = "1"
+
+[exit_status_maps]
+version = "1"
+[exit_status_maps.spark]
+"0" = "success"
+"1" = "unproved"
+"2" = "error"
+[exit_status_maps.verus]
+"0" = "success"
+"1" = "unproved"
+"2" = "error"
+
+[raw_artifacts.expected.spark]
+verification = ["gnatprove.out", "spark_files", "tool_log", "raw_timing"]
+mutated = ["gnatprove.out", "spark_files", "tool_log", "saved_queries", "raw_timing"]
+test_vector = ["test_vector_output", "raw_timing"]
+performance = ["performance_output", "raw_timing"]
+[raw_artifacts.expected.verus]
+verification = ["stdout", "stderr", "structured_output", "raw_timing"]
+mutated = ["stdout", "stderr", "structured_output", "smt_queries", "raw_timing"]
+test_vector = ["test_vector_output", "raw_timing"]
+performance = ["performance_output", "raw_timing"]
+[raw_artifacts.required_for_reproduction]
+verification = ["solution_commit", "container_image"]
+query_mutation = ["base_queries"]
+source_mutation = ["base_sources", "mutation_parameters"]
+performance = ["source_commit", "container_image"]
+
+[reviewers.equivalence_per_community]
+track1 = 1
+other_tracks = 2
+[reviewers]
+expressibility_total = 2
+escape_list_per_community = 1
+
+[chain]
+verification_interval_records = 100
+
+[test_vectors]
+deferred_timeout_ms = 60000
+
+[reproduction]
+minimum_match_rate = "0.95"
+provisional = true
+
+[io_format]
+integers = "decimal_strings"
+bytes = "hexadecimal_strings"
+equality = "exact"
+
+[floating_point_types]
+spark = ["Float", "Long_Float", "Long_Long_Float"]
+verus = ["f16", "f32", "f64", "f128"]
+c = ["float", "double", "long double"]
+rust = ["f16", "f32", "f64", "f128"]
+
+[baselines]
+track1 = ["c", "rust"]
+track2 = ["c", "rust"]
+track3 = ["c", "rust"]
+track4 = ["c"]
+track7 = ["c"]
+provisional = true
+
+[annotation_lines]
+version = "1"
+categories = ["specification", "flow_contract", "proof_annotation", "trusted_escape_hatch"]
+
+[runtime_check_goals]
+version = "1"
+[runtime_check_goals.spark]
+category = "runtime_checks"
+exclude_user_assertions = true
+[runtime_check_goals.verus]
+source = "per_assertion_when_confirmed"
+exclude_user_assertions = true
+
+[capacity_model]
+commits_per_solution = 20
+verification_minutes = "10"
+z3_only_minutes = "8"
+test_vector_minutes = "1"
+performance_launch_minutes = "0.2"
+source_discard_rate = "0.05"
+query_discard_rate = "0.01"
+reference_solutions = 0
+provisional = true
+
+[parsers.spark]
+name = "libadalang"
+version = "pinned-image"
+[parsers.verus]
+name = "verus_syn"
+version = "pinned-image"

@@ -1,0 +1,12 @@
+item = "A"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+summary_path = "gnatprove/gnatprove.out"
+spark_files_path = "gnatprove/*.spark"
+sarif_path = "gnatprove/gnatprove.sarif"
+preferred_goal_source = "sarif"
+output_header = true
+elaboration_node_mapping = "pilot-to-confirm"

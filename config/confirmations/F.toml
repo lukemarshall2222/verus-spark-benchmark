@@ -1,0 +1,8 @@
+item = "F"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+data_and_flow_dependencies = "separate"
+flow_checks_have_solver = false

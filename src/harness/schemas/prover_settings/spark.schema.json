@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SPARK Prover Settings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provers", "steps", "timeout_seconds", "memory_limit_mb", "proof_mode", "counterexamples", "proof_warnings", "checks_as_errors", "keep_going", "force", "analyze_all_units", "cores"],
+  "properties": {
+    "provers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "steps": {"type": "integer", "minimum": 1},
+    "timeout_seconds": {"type": "integer", "minimum": 1},
+    "memory_limit_mb": {"type": "integer", "minimum": 1},
+    "proof_mode": {"const": "per_check:lazy"},
+    "counterexamples": {"const": false},
+    "proof_warnings": {"const": false},
+    "checks_as_errors": {"type": "boolean"},
+    "keep_going": {"const": true},
+    "force": {"const": true},
+    "analyze_all_units": {"const": true},
+    "cores": {"type": "integer", "minimum": 1}
+  }
+}

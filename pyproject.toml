@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "verus-spark-benchmark"
+version = "0.1.0"
+description = "Reproducible SPARK versus Verus benchmark harness"
+requires-python = ">=3.12"
+dependencies = [
+  "cryptography>=43",
+  "jsonschema>=4.23",
+  "numpy>=2.1",
+  "rfc8785>=0.1.4",
+  "scipy>=1.14",
+  "statsmodels>=0.14",
+  "zstandard>=0.23",
+]
+
+[project.optional-dependencies]
+dev = [
+  "hypothesis>=6.112",
+  "mypy>=1.11",
+  "pytest>=8.3",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+harness = "harness.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/harness"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests"]
+warn_unreachable = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["jsonschema.*", "hypothesis.*"]
+ignore_missing_imports = true

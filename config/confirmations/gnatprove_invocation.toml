@@ -1,0 +1,14 @@
+item = "gnatprove_invocation"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+use_level = false
+proof_mode = "per_check:lazy"
+force_reanalysis = true
+keep_going = true
+analyze_all_units = true
+checks_as_errors = true
+cache_disabled = true
+explicit_switches = ["prover", "steps", "timeout", "memlimit", "counterexamples", "proof-warnings", "cores"]

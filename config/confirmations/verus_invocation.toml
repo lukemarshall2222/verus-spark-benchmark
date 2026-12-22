@@ -1,0 +1,12 @@
+item = "verus_invocation"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+thread_switch = "--num-threads"
+rlimit_switch = "--rlimit"
+multiple_errors = 0
+auto_recommends_check = false
+structured_output_switch = "--output-json"
+seed_switch = "--smt-option smt.random_seed=N"

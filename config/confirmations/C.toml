@@ -1,0 +1,10 @@
+item = "C"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+primary_solvers = ["cvc5", "z3", "altergo"]
+explicit_steps = true
+parallel_prover_nondeterminism = true
+colibri_participates = false

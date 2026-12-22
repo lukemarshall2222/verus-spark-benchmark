@@ -1,0 +1,11 @@
+item = "I"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+spark_formatter = "gnatformat"
+verus_formatter = "verusfmt"
+idempotence_required = true
+determinism_required = true
+freeze_check = false

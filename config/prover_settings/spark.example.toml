@@ -1,0 +1,12 @@
+provers = ["cvc5", "z3", "altergo"]
+steps = 100000
+timeout_seconds = 300
+memory_limit_mb = 4096
+proof_mode = "per_check:lazy"
+counterexamples = false
+proof_warnings = false
+checks_as_errors = true
+keep_going = true
+force = true
+analyze_all_units = true
+cores = 8

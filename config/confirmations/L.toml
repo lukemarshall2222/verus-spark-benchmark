@@ -1,0 +1,13 @@
+item = "L"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+spark_parser = "libadalang"
+verus_parser = "verus_syn"
+element_kinds = ["signature", "contract", "spec_function", "predicate", "type_invariant"]
+qualified_names_unique = true
+comments_and_whitespace_removed = true
+ada_case_folded = true
+literals_preserved = true

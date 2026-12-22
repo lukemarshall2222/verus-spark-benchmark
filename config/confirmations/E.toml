@@ -1,0 +1,11 @@
+item = "E"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+summary_line = "verification results:: N verified, M errors"
+structured_output = true
+function_details = true
+function_path_form = "pilot-to-confirm"
+module_level_node_required = false

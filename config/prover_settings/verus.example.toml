@@ -1,0 +1,7 @@
+rlimit = 100
+timeout_seconds = 300
+num_threads = 8
+multiple_errors = 0
+auto_recommends_check = false
+output_json = true
+smt_random_seed = 0

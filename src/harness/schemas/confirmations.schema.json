@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tool behavior confirmation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["item", "status", "tool_version", "image_digest", "evidence_artifact_hashes", "values"],
+  "properties": {
+    "item": {"enum": ["gnatprove_invocation", "verus_invocation", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P"]},
+    "status": {"enum": ["unconfirmed", "confirmed"]},
+    "tool_version": {"type": "string", "minLength": 1},
+    "image_digest": {"type": "string", "pattern": "^[^@\\s]+@sha256:[0-9a-f]{64}$"},
+    "evidence_artifact_hashes": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}},
+    "values": {"type": "object"}
+  }
+}

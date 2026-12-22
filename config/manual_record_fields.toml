@@ -1,0 +1,27 @@
+version = "1"
+
+[expressibility_judgment]
+required_fields = ["task_id", "neutral_specification_hash", "tool", "classification", "rationale", "reviewers", "date"]
+[expressibility_judgment.allowed_values]
+tool = ["spark", "verus"]
+classification = ["expressible", "partially expressible", "not expressible"]
+
+[equivalence_sign_off]
+required_fields = ["task_id", "specification_hashes", "integer_semantics", "property_levels", "reviewers", "date"]
+[equivalence_sign_off.allowed_values]
+integer_semantics = ["machine", "mathematical"]
+property_levels = ["absence_of_runtime_errors", "functional_correctness"]
+
+[participant_record]
+required_fields = ["anonymized_id", "arm", "years_programming", "years_ada", "years_rust", "formal_methods_tools", "hours_spark", "hours_verus", "spark_skill", "verus_skill", "formal_methods_background", "spark_developer", "verus_developer", "spark_training_hours", "verus_training_hours", "training_materials_version", "consent_form_version"]
+[participant_record.allowed_values]
+arm = ["Expert_Arm", "Novice_Arm"]
+formal_methods_background = ["none", "course", "research"]
+[participant_record.ranges]
+years_programming = [0, 100]
+years_ada = [0, 100]
+years_rust = [0, 100]
+hours_spark = [0, 100000]
+hours_verus = [0, 100000]
+spark_skill = [1, 5]
+verus_skill = [1, 5]

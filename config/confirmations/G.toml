@@ -1,0 +1,10 @@
+item = "G"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+z3_separate_process = true
+solver_cpu_available = true
+chosen_cpu_source = "os_process_tree"
+cross_check_source = "verus_output_json"

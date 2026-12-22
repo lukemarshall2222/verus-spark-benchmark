@@ -1,0 +1,20 @@
+item = "P"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "spark-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values.z3]
+query_format = "smtlib"
+seed_support = true
+[values.cvc5]
+query_format = "smtlib"
+seed_support = true
+[values.colibri]
+query_format = "smtlib"
+seed_support = false
+[values.altergo]
+query_format = "pilot-to-confirm"
+seed_support = false
+[values.verus_z3]
+query_format = "smtlib"
+seed_support = true

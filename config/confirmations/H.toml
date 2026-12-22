@@ -1,0 +1,9 @@
+item = "H"
+status = "unconfirmed"
+tool_version = "pilot-to-pin"
+image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+evidence_artifact_hashes = []
+[values]
+per_assertion_results = false
+runtime_check_counts_available = false
+fallback = "fully_proved_function_rate"
