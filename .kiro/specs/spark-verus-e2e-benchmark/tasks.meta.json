@@ -1161,6 +1161,46 @@
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1797912508805
       }
+    ],
+    "20. Implement CPU time accounting": [
+      {
+        "executionId": "55ec8f4f-4258-42a5-b35d-26baf01412c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797913179598
+      },
+      {
+        "executionId": "55ec8f4f-4258-42a5-b35d-26baf01412c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797913570871
+      }
+    ],
+    "20.1 Implement cgroup v2 total CPU sampling": [
+      {
+        "executionId": "55ec8f4f-4258-42a5-b35d-26baf01412c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797913569877
+      }
+    ],
+    "20.2 Implement per-Solver CPU attribution": [
+      {
+        "executionId": "55ec8f4f-4258-42a5-b35d-26baf01412c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797913570138
+      }
+    ],
+    "20.3 Implement the Verus Z3 child-process cross-check": [
+      {
+        "executionId": "55ec8f4f-4258-42a5-b35d-26baf01412c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797913570400
+      }
+    ],
+    "20.4 Write unit tests for CPU accounting": [
+      {
+        "executionId": "55ec8f4f-4258-42a5-b35d-26baf01412c3",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797913570627
+      }
     ]
   }
 }

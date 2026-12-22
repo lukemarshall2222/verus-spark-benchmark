@@ -586,20 +586,20 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - Refusal-reason assembly with mocked digest, hardware, Git, and network probes, one test per reason, and a multi-reason refusal
     - _Requirements: 5.6, 5.9, 5.16, 6.3, 16.7_
 
-- [ ] 20. Implement CPU time accounting
-  - [ ] 20.1 Implement cgroup v2 total CPU sampling
+- [x] 20. Implement CPU time accounting
+  - [x] 20.1 Implement cgroup v2 total CPU sampling
     - `src/harness/cpu/cgroup.py::sample(container_cgroup)` reading `cpu.stat` `usage_usec` immediately before and after the Tool invocation; writes the samples into the run's raw timing file for 7.7
     - _Requirements: 13.3, 40.1_
 
-  - [ ] 20.2 Implement per-Solver CPU attribution
+  - [x] 20.2 Implement per-Solver CPU attribution
     - `src/harness/cpu/ebpf/solver_cpu.bpf.c` and `src/harness/cpu/ebpf_loader.py`: a cgroup-scoped accumulator on the `sched_process_exit` tracepoint that sums each exited task's run time by executable path (`z3`, `cvc5`, `alt-ergo`, `colibri`); `src/harness/cpu/taskstats.py` as the fallback; when neither works, the timing file records per-Solver CPU as unattributable
     - _Requirements: 13.5, 13.11_
 
-  - [ ] 20.3 Implement the Verus Z3 child-process cross-check
+  - [x] 20.3 Implement the Verus Z3 child-process cross-check
     - `src/harness/cpu/verus_z3.py`: per-process CPU of Verus's Z3 children from the accumulator, cross-checked against `RUSAGE_CHILDREN` for the direct parent/child case and against Verus's reported SMT time; the source used is recorded
     - _Requirements: 13.6_
 
-  - [ ] 20.4 Write unit tests for CPU accounting
+  - [x] 20.4 Write unit tests for CPU accounting
     - `cpu.stat` parsing, accumulator output parsing, the fallback path that marks only Solver CPU unattributable
     - _Requirements: 13.3, 13.11_
 
