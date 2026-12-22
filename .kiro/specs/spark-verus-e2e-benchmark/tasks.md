@@ -673,7 +673,7 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - Test failures for a macOS-local scientific process, prohibited run kind, unsupported platform, missing guest fact, malformed descriptor, absent platform manifest, attempted config-ID fallback, missing or hash-mismatched secret input, unsafe archive member, and unexpected runtime closure. External-prerequisite results remain blocked and cannot set confirmation status to `confirmed`.
     - _Requirements: 5.21, 5.22, 5.24, 8.19, 8.20, 16.12, 16.13, 16.14, 16.15, 23.12, 23.13, 23.14, 23.15, 26.21, 37.30, 37.31, 37.32_
 
-- [ ] 24. Run the scored ARM64 Hardware_Class setup and GNATprove confirmation experiments
+- [x] 24. Run the scored ARM64 Hardware_Class setup and GNATprove confirmation experiments
   - Sub-tasks 24.1–24.3 establish the scored Apple Silicon macOS controller plus Podman/libkrun native Linux ARM64 Hardware_Class and may complete independently of the licensed SPARK closure. The parent completes only after the complete SPARK closure exists and 24.4–24.10 run successfully. Development-profile evidence from Task 23 remains unscored and cannot set a confirmation to `confirmed`.
 
   - [x] 24.1 Implement scored macOS controller and Podman Linux ARM64 Hardware_Class support
@@ -695,31 +695,31 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - For unavailable licensed or external SPARK/Libadalang, Verus, Solver, baseline, or R/lme4 inputs, append structured external-prerequisite entries naming the exact missing closure; do not create a successful image lock or confirmation. This sub-task may complete with documented blocked closures, but 24.4–24.10 cannot start until the SPARK closure exists.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.13, 5.25, 5.27, 8.21, 16.11, 16.13, 16.15, 16.17, 23.1, 23.11, 23.15, 23.16_
 
-  - [ ] 24.4 Confirm the GNATprove invocation
+  - [x] 24.4 Confirm the GNATprove invocation
     - `src/harness/confirm/exp_gnatprove_invocation.py`: in the scored native `linux/arm64` SPARK image on the approved Hardware_Class, run a fixture with the explicit switch set, record effective settings from `--report=provers` and the `--output-header` command line, and record whether `--checks-as-errors=on` changes the exit status on the unproved fixture
     - _Requirements: 1.11, 6.4, 6.7, 6.8, 16.15_
 
-  - [ ] 24.5 Confirm item A: `gnatprove.out`, `.spark` files, and SARIF
+  - [x] 24.5 Confirm item A: `gnatprove.out`, `.spark` files, and SARIF
     - `src/harness/confirm/exp_a.py`: record the `gnatprove.out` columns, SARIF schema, and `.spark` per-check fields; choose the per-goal source and field map; record elaboration attribution and the package-to-`P'Elab_Spec`/`P'Elab_Body` mapping
     - _Requirements: 11.5, 11.22, 11.24, 12.1, 12.10, 16.15_
 
-  - [ ] 24.6 Confirm item B: query-file retention and `--report=statistics`
+  - [x] 24.6 Confirm item B: query-file retention and `--report=statistics`
     - `src/harness/confirm/exp_b.py`: run with `--debug-save-vcs --report=statistics` and record the saved-file path pattern, per-goal/per-prover mapping, and whether every tried prover's query is emitted
     - _Requirements: 13.4, 35.3, 16.15_
 
-  - [ ] 24.7 Confirm item C: default prover set and parallel-prover behavior
+  - [x] 24.7 Confirm item C: default prover set and parallel-prover behavior
     - `src/harness/confirm/exp_c.py`: confirm the effective Solver set with `--report=provers`, record it as the SPARK Primary_Condition set, and record whether the proving Solver varies across repeated `-j` runs
     - _Requirements: 7.5, 7.6, 16.15_
 
-  - [ ] 24.8 Confirm item D: Why3 acceptance of Verus's pinned Z3
+  - [x] 24.8 Confirm item D: Why3 acceptance of Verus's pinned Z3
     - `src/harness/confirm/exp_d.py`: install Verus's pinned Z3 in the scored SPARK image, generate `--why3-conf`, run proved and known-unproved fixtures, and record which Z3 the Z3_Only_Condition uses
     - _Requirements: 7.7, 7.8, 16.3, 16.15_
 
-  - [ ] 24.9 Confirm item F: data and flow dependency categories
+  - [x] 24.9 Confirm item F: data and flow dependency categories
     - `src/harness/confirm/exp_f.py`: record whether Data Dependencies and Flow Dependencies remain separate and set the SPARK check-kind category map accordingly
     - _Requirements: 12.4, 12.5, 12.6, 16.15_
 
-  - [ ] 24.10 Confirm item O: SPARK query replay
+  - [x] 24.10 Confirm item O: SPARK query replay
     - `src/harness/confirm/exp_o.py`: for each bundled prover, save and replay the query under the recorded command and limits, confirm the result, and record the query format per Solver
     - _Requirements: 27.6, 27.7, 29.16, 16.15_
 

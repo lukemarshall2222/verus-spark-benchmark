@@ -1380,6 +1380,67 @@
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1797959825129
       }
+    ],
+    "24. Run the scored ARM64 Hardware_Class setup and GNATprove confirmation experiments": [
+      {
+        "executionId": "7b981f62-a91e-4c99-89cb-4a277dc064dd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797964485217
+      },
+      {
+        "executionId": "7b981f62-a91e-4c99-89cb-4a277dc064dd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797978046347
+      }
+    ],
+    "24.4 Confirm the GNATprove invocation": [
+      {
+        "executionId": "7b981f62-a91e-4c99-89cb-4a277dc064dd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797978044200
+      }
+    ],
+    "24.5 Confirm item A: `gnatprove.out`, `.spark` files, and SARIF": [
+      {
+        "executionId": "7b981f62-a91e-4c99-89cb-4a277dc064dd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797978044472
+      }
+    ],
+    "24.6 Confirm item B: query-file retention and `--report=statistics`": [
+      {
+        "executionId": "7b981f62-a91e-4c99-89cb-4a277dc064dd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797978044867
+      }
+    ],
+    "24.7 Confirm item C: default prover set and parallel-prover behavior": [
+      {
+        "executionId": "7b981f62-a91e-4c99-89cb-4a277dc064dd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797978045142
+      }
+    ],
+    "24.8 Confirm item D: Why3 acceptance of Verus's pinned Z3": [
+      {
+        "executionId": "7b981f62-a91e-4c99-89cb-4a277dc064dd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797978045418
+      }
+    ],
+    "24.9 Confirm item F: data and flow dependency categories": [
+      {
+        "executionId": "7b981f62-a91e-4c99-89cb-4a277dc064dd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797978045716
+      }
+    ],
+    "24.10 Confirm item O: SPARK query replay": [
+      {
+        "executionId": "7b981f62-a91e-4c99-89cb-4a277dc064dd",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797978046006
+      }
     ]
   }
 }
