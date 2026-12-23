@@ -49,10 +49,10 @@ def test_public_verus_closures_are_regular_complete_and_deterministic(tmp_path: 
     with zipfile.ZipFile(release, "w") as archive:
         for name in ("verus", "rust_verify", "cargo-verus", "z3"):
             info = zipfile.ZipInfo(f"verus-arm64-linux/{name}")
-            info.external_attr = (0o100755 << 16)
+            info.external_attr = 0o100755 << 16
             archive.writestr(info, name.encode())
         info = zipfile.ZipInfo("verus-arm64-linux/version.json")
-        info.external_attr = (0o100644 << 16)
+        info.external_attr = 0o100644 << 16
         archive.writestr(info, b"{}")
     license_file = tmp_path / "LICENSE"
     license_file.write_bytes(b"MIT\n")
@@ -100,7 +100,7 @@ def test_verus_closure_rejects_unsafe_release_path(tmp_path: Path) -> None:
     release = tmp_path / "unsafe.zip"
     with zipfile.ZipFile(release, "w") as archive:
         info = zipfile.ZipInfo("../escape")
-        info.external_attr = (0o100644 << 16)
+        info.external_attr = 0o100644 << 16
         archive.writestr(info, b"bad")
     license_file = tmp_path / "LICENSE"
     license_file.write_bytes(b"MIT")
@@ -174,9 +174,7 @@ def _confirmation_evidence() -> dict[str, object]:
                 "structured_output": structured,
                 "replay": [{"matches": True, "actual": "unsat"}],
             },
-            "solver_version_change": {
-                "command": [*base_command, "-V", "no-solver-version-check"]
-            },
+            "solver_version_change": {"command": [*base_command, "-V", "no-solver-version-check"]},
             "cpu_runs": cpu_runs,
             "entry_points": list(ENTRY_POINTS),
             "rlimit_scale": RLIMIT_PER_SECOND_Z3,

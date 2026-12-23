@@ -188,8 +188,7 @@ def _run(
                 accounting_records.append(value)
     if accounting_records:
         z3_cpu_us = sum(
-            _as_int(value["user_us"], "user_us")
-            + _as_int(value["system_us"], "system_us")
+            _as_int(value["user_us"], "user_us") + _as_int(value["system_us"], "system_us")
             for value in accounting_records
         )
         z3_process_count = len(accounting_records)
@@ -218,9 +217,7 @@ def _run(
         "process_observation": {
             "clock_ticks_per_second": clock_ticks,
             "observed_descendant_pids": sorted(observed_children),
-            "samples": sorted(
-                samples.values(), key=lambda value: _as_int(value["pid"], "pid")
-            ),
+            "samples": sorted(samples.values(), key=lambda value: _as_int(value["pid"], "pid")),
             "accounting_records": accounting_records,
             "z3_process_count": z3_process_count,
             "z3_cpu_us": z3_cpu_us,
@@ -351,9 +348,9 @@ def run_suite() -> dict[str, object]:
         nonzero_rlimits = sorted({value for value in rlimits if value})
         if nonzero_rlimits != [RLIMIT * RLIMIT_PER_SECOND_Z3]:
             raise RuntimeError(f"unexpected Verus rlimit scaling: {nonzero_rlimits}")
-        function_breakdown = (
-            structured["times-ms"]["smt"]["smt-run-module-times"][0]["function-breakdown"]
-        )
+        function_breakdown = structured["times-ms"]["smt"]["smt-run-module-times"][0][
+            "function-breakdown"
+        ]
         if not isinstance(function_breakdown, list):
             raise RuntimeError("Verus function breakdown is unavailable")
         breakdown_names = {
@@ -377,9 +374,7 @@ def run_suite() -> dict[str, object]:
                 "rustc": subprocess.check_output(("rustc", "--version"), text=True),
                 "cargo": subprocess.check_output(("cargo", "--version"), text=True),
                 "z3": subprocess.check_output(("z3", "--version"), text=True),
-                "parser": subprocess.check_output(
-                    ("verus-syn-helper", "--version"), text=True
-                ),
+                "parser": subprocess.check_output(("verus-syn-helper", "--version"), text=True),
             },
             "invocation": invocation,
             "solver_version_change": version_change,

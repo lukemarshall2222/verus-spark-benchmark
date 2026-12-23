@@ -449,9 +449,7 @@ def _write_exit_maps(repository: Path, values: Mapping[str, object]) -> None:
             "success": cast(int, values["spark_proved_checks_on"]),
             "unproved": cast(int, values["spark_unproved_checks_on"]),
             "tool_error": cast(int, values["spark_tool_error_checks_on"]),
-            "checks_as_errors_off_unproved": cast(
-                int, values["spark_unproved_checks_off"]
-            ),
+            "checks_as_errors_off_unproved": cast(int, values["spark_unproved_checks_off"]),
         },
         "verus": {
             "success": cast(int, values["verus_proved"]),

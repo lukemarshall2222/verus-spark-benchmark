@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 import pytest
@@ -29,7 +29,7 @@ from harness.worker.provider import ProviderCommandOutput, ScoredWorkerProvider
 
 
 class _StableFormatter:
-    def format(self, tool: str, files: dict[str, bytes]) -> dict[str, bytes]:
+    def format(self, tool: str, files: Mapping[str, bytes]) -> Mapping[str, bytes]:
         del tool
         return {path: content.strip() + b"\n" for path, content in files.items()}
 
@@ -38,7 +38,7 @@ class _AlternatingFormatter:
     def __init__(self) -> None:
         self.calls = 0
 
-    def format(self, tool: str, files: dict[str, bytes]) -> dict[str, bytes]:
+    def format(self, tool: str, files: Mapping[str, bytes]) -> Mapping[str, bytes]:
         del tool
         self.calls += 1
         suffix = b"a" if self.calls % 2 else b"b"
@@ -119,8 +119,12 @@ def test_escape_and_exit_derivation_records_status_collisions() -> None:
     evidence = _cross_evidence()
     escape = _escape_values(evidence)
     exits = _exit_values(evidence)
-    assert len(escape["spark_confirmed"]) == 3
-    assert len(escape["verus_confirmed"]) == 4
+    spark_confirmed = escape["spark_confirmed"]
+    verus_confirmed = escape["verus_confirmed"]
+    assert isinstance(spark_confirmed, list)
+    assert isinstance(verus_confirmed, list)
+    assert len(spark_confirmed) == 3
+    assert len(verus_confirmed) == 4
     assert exits["spark_checks_as_errors_changes_unproved"] is True
     assert exits["spark_unproved_and_error_distinct"] is False
     assert exits["verus_unproved_and_error_distinct"] is False
