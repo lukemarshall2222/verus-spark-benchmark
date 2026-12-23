@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "task": "25",
+  "execution_profile": "ordinary",
+  "platform": "linux/arm64",
+  "hardware_manifest_id": "mac16-7-m4pro-scbench-study-v1",
+  "hardware_manifest_content_hash": "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590",
+  "image": {
+    "reference": "localhost/verus-toolchain@sha256:95c27b694e2194526597ec9fd2f43354856f843d7813b9d55cf2d20a8a506311",
+    "platform_manifest_digest": "sha256:95c27b694e2194526597ec9fd2f43354856f843d7813b9d55cf2d20a8a506311",
+    "local_config_id_non_execution": "sha256:7c61599c1409892c22b0e96d4f83930ff548c2a159ea89f0d030c658bfba2979",
+    "base_platform_manifest_digest": "sha256:f011e4a8eead1964d8547901334557509b63fb7510bfca00b49b691165197e01",
+    "input_closure_hash": "sha256:10ab9d8db3981200352e313452283247ff916b6a94135250c5a1a4bfdc417ef1",
+    "architecture": "arm64",
+    "operating_system": "linux",
+    "size_bytes": 1774555865
+  },
+  "base_image": {
+    "reference": "docker.io/library/rust:1.100.1-trixie",
+    "platform_manifest_digest": "sha256:f011e4a8eead1964d8547901334557509b63fb7510bfca00b49b691165197e01",
+    "local_config_id_non_execution": "sha256:15755a261f25962b83da15486aaea166b592caaef829863ce856de5117972b54",
+    "platform": "linux/arm64",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "glibc": "Debian GLIBC 2.41-12"
+  },
+  "public_inputs": [
+    {
+      "id": "verus-release",
+      "url": "https://github.com/verus-lang/verus/releases/download/release/0.2026.12.06.d8ac11a/verus-0.2026.12.06.d8ac11a-arm64-linux.zip",
+      "sha256": "c3efc923d46dbfa1020ef208474613302580981d8f8f289b71172382f68b7828",
+      "release_commit": "d8ac11accc6e2977d3f2b528d81cca437b47f18f",
+      "source_commit_signature_verified_by_github": true,
+      "rust_toolchain": "1.100.1-aarch64-unknown-linux-gnu",
+      "z3_version": "4.16.0",
+      "license": "MIT",
+      "license_url": "https://raw.githubusercontent.com/verus-lang/verus/d8ac11accc6e2977d3f2b528d81cca437b47f18f/LICENSE",
+      "license_sha256": "ab78fc657425500bc64f617e36bb6819c6b0d039c573642f603dd594b12fe0d3"
+    },
+    {
+      "id": "verusfmt-source",
+      "url": "https://github.com/verus-lang/verusfmt/releases/download/v0.7.5/source.tar.gz",
+      "sha256": "f934b61053cb55c5a5086906ecf0bbc2e555ab9a0e2090d7df2afbf26393bd6e",
+      "version": "0.7.5",
+      "release_commit": "342e5a408b8e3f333dfa362652ef3bd8f3c49fe3",
+      "cargo_lock_sha256": "27e7e1536799fe5714437b60399c1c94ff95e5f27e9f31409ced846f15022c6e",
+      "license": "MIT"
+    }
+  ],
+  "sealed_inputs": [
+    {
+      "id": "verus_closure",
+      "archive_sha256": "b268552e04e01cfd0c9af63e32c96124f1c5834e461deeae5a2496ef6db1d778",
+      "manifest_sha256": "8e036dddc2977e2d5d2e0f59652a395a7174b9c56ca6bd6cdf81a340407ee835",
+      "regular_file_count": 11
+    },
+    {
+      "id": "verusfmt_closure",
+      "archive_sha256": "f75b0d0dadafe3438ab9f0151d0d012662992f8b807f37dbe7bd29135dd981f6",
+      "manifest_sha256": "02085a8db5e08d95ec7ef20088e28adeb1c8309425cdff1ab35f290a602ef082",
+      "regular_file_count": 16145,
+      "cargo_build_flags": ["--release", "--locked", "--offline"]
+    }
+  ],
+  "parser_helper": {
+    "version": "verus-syn-helper 0.1.0 (verus_syn 0.0.0-2026-12-06-0432)",
+    "cargo_lock_sha256": "7157d907ce8a1a3b09320635595c57a681f7eb409c8476f3fbec576fcd0f0cc6",
+    "vendor_tree": "5d1f7094c8d24cd61a15f900710f66e58ba82ae5",
+    "source_tree": "9566052feb4e91bcf6b560d50c1125ebf8259530",
+    "cargo_build_flags": ["--release", "--locked", "--offline"]
+  },
+  "observed_versions": {
+    "verus": "0.2026.12.06.d8ac11a",
+    "verusfmt": "0.7.5",
+    "rustc": "1.100.1 (20ddd0171 2026-11-25)",
+    "cargo": "1.100.1 (3acc79c0c 2026-11-05)",
+    "z3": "4.16.0",
+    "verus_syn": "0.0.0-2026-12-06-0432"
+  },
+  "archive_policy": "Every sealed input is regular-file-only and has a complete per-member SHA-256 manifest. Absolute paths, traversal, links, devices, special files, duplicate normalized paths, undeclared files, missing files, and changed bytes are rejected before build.",
+  "build_network": "none",
+  "runtime_network": "none",
+  "runtime_library_probe": "ldd on Verus, rust_verify, cargo-verus, Z3, verusfmt, and verus-syn-helper; build fails on any not-found library",
+  "secret_mount_ids": ["verus_closure", "verusfmt_closure"]
+}

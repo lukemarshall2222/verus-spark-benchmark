@@ -129,6 +129,7 @@ def test_verus_command_has_exact_switches_and_core_count() -> None:
         "--multiple-errors",
         "2",
         "--no-auto-recommends-check",
+        "--time",
         "--output-json",
         "--smt-option",
         "smt.random_seed=19",

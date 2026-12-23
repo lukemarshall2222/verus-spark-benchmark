@@ -1,10 +1,14 @@
 item = "G"
-status = "unconfirmed"
-tool_version = "pilot-to-pin"
-image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
-evidence_artifact_hashes = []
+status = "confirmed"
+tool_version = "0.2026.12.06.d8ac11a"
+image_digest = "localhost/verus-toolchain@sha256:95c27b694e2194526597ec9fd2f43354856f843d7813b9d55cf2d20a8a506311"
+evidence_artifact_hashes = ["17988d57f629f2a007f4f6c0e0f06e60d04329530e9792a65a0690b5f362e187", "17f65e3614502f6c4216ea1ccf99917bc8ad0bd764513ff72a37f0ead0dca67a", "1ed5a9569b57b8f11214eab150d89be4b31518a0f52fcf895eb9de4a649b6445", "29976b70b3ff8d3a61ca433a00e4d17ad14c48cde1b9e9f3bd8bf284e716a0f1", "3ce63e770012ad290439336155e0940be6dc66cf871d98b26b7cb06dfc23c279", "4e4e894111f332b2705f825570b5f28333233a6a146312e1b55df37cf9d1686d", "59b022fba9359a8c7005e8b4a55980d84e41755d7fe6e61b5ac4a72409abf4e5", "d7c7bad1583cf1ed29e7d033553dbe15dc5003ca89af967a742c3d5453907533", "d7cf817c165d0163463a5e77d104da6359555992831d8157a58572018887694a", "db9cf095ba2848265146ef451832b93a487409470f401a20fa9252c471ca6950", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "ec75be1b77dfd6c5a7bece46ca8411992eb2e764237c7abbc5ddb08954d03ff7"]
 [values]
 z3_separate_process = true
 solver_cpu_available = true
-chosen_cpu_source = "os_process_tree"
-cross_check_source = "verus_output_json"
+chosen_cpu_source = "cgroup-scoped OS executable accumulator"
+cross_check_source = "times-ms.smt.total"
+observed_z3_process_counts = ["1", "1", "1", "1"]
+os_z3_cpu_us = ["48335", "44184", "44584", "43701"]
+verus_reported_smt_ms = ["64", "59", "60", "59"]
+comparison = "OS CPU and Verus SMT wall time are distinct measures; both were available"

@@ -89,7 +89,7 @@ def build_command(
     if not _bool(settings, "auto_recommends_check"):
         command.append("--no-auto-recommends-check")
     _bool(settings, "output_json", True)
-    command.extend(("--output-json", "--smt-option", f"smt.random_seed={seed}"))
+    command.extend(("--time", "--output-json", "--smt-option", f"smt.random_seed={seed}"))
     if mode.archive_queries:
         query_switch = shlex.split(mode.query_log_switch)
         transcript_switch = shlex.split(mode.transcript_switch)

@@ -1,12 +1,20 @@
 item = "N"
-status = "unconfirmed"
-tool_version = "pilot-to-pin"
-image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
-evidence_artifact_hashes = []
+status = "confirmed"
+tool_version = "0.2026.12.06.d8ac11a"
+image_digest = "localhost/verus-toolchain@sha256:95c27b694e2194526597ec9fd2f43354856f843d7813b9d55cf2d20a8a506311"
+evidence_artifact_hashes = ["25436ddb11d3041151389317fc5795a2bff91881804105f094f7c63435ce95e3", "29976b70b3ff8d3a61ca433a00e4d17ad14c48cde1b9e9f3bd8bf284e716a0f1", "33bf4c177aaf8ded4d1cffdc0649270a04402891d82cac8b4585eb520dcf6355", "425dd10059972071be360b446672c824b1facdbbe4c414507df3c8d8f4b815f8", "432f0c388c68268056096ff642b92b733beec59790125ccc99831d9c21a55cef", "497bdb8a5291d2f8e98544e33253597e786766a369771e4d76ac0479e5241fef", "5223794aa6b91743c21d23607e04b2ba3f10788c05ca556f99a071d6dc07128c", "5c17dfcc2a8f1f30d9e96df6a9825a5030ade046d560332c19de74d93d591a18", "79900058e794e076a9601add73810b57cfcc7790fab6f5ca8f1d9fdb38ceef8d", "7f51b4fb44dbc72708fac0a474600c2e9d8af4ce3a8b8f1680330454f6a8d68f", "a5fad855338c33613a0858bf4221be5e9f7eae7dd1ba24ddbbba19c1c1e76605", "af255d9de3897953a4f799792be6b7237df1827062ac7f30d80f40355eac6306", "b71b72d256106126f452b6c1b41d0c0e6eea5e0e44ba42aab40906726ab67821", "c81fc48a4545602918ed343311e05a7b44bdd384ca49659a57637b90577234f7", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "fd31f2fa58f3beabd9850c891d3dec6a094cca9e42d6d53281822c2b17925055"]
 [values]
 query_log_switch = "--log smt"
 transcript_switch = "--log smt-transcript"
 use_log_all = false
 incremental_script = true
 split_per_check_sat = true
-rlimit_scaling = "pilot-to-confirm"
+split_rule = "active prelude/options/assertions from base and push frames plus one check-sat and exit"
+query_key_form = "<log-stem>#<1-based-check-sat-index>"
+solver_command = "/opt/verus/z3 -smt2 -in"
+rlimit_scaling = "Verus rlimit * 3000000"
+rlimit_per_second_z3 = 3000000
+smt_options_preserved = true
+replayed_query_count = 10
+all_replays_match = true
+replay_results = ["unsat", "unsat", "unsat", "unsat", "unknown", "unsat", "unknown", "unsat", "unknown", "unsat"]

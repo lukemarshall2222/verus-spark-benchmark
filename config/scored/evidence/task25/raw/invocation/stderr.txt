@@ -1,0 +1,28 @@
+error: possible arithmetic underflow/overflow
+  --> verus_confirmation.rs:29:5
+   |
+29 |     value + 1
+   |     ^^^^^^^^^
+
+error: precondition not satisfied
+  --> verus_confirmation.rs:33:5
+   |
+33 |     values[index]
+   |     ^^^^^^^^^^^^^
+   |
+  --> std_specs/vec.rs:55:8
+   |
+   = note: failed precondition
+
+error: precondition not satisfied
+  --> verus_confirmation.rs:37:5
+   |
+37 |     value.unwrap()
+   |     ^^^^^^^^^^^^^^
+   |
+  --> std_specs/option.rs:162:8
+   |
+   = note: failed precondition
+
+error: aborting due to 3 previous errors
+

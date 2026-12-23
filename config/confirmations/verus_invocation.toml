@@ -1,12 +1,20 @@
 item = "verus_invocation"
-status = "unconfirmed"
-tool_version = "pilot-to-pin"
-image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
-evidence_artifact_hashes = []
+status = "confirmed"
+tool_version = "0.2026.12.06.d8ac11a"
+image_digest = "localhost/verus-toolchain@sha256:95c27b694e2194526597ec9fd2f43354856f843d7813b9d55cf2d20a8a506311"
+evidence_artifact_hashes = ["17988d57f629f2a007f4f6c0e0f06e60d04329530e9792a65a0690b5f362e187", "17f65e3614502f6c4216ea1ccf99917bc8ad0bd764513ff72a37f0ead0dca67a", "1ed5a9569b57b8f11214eab150d89be4b31518a0f52fcf895eb9de4a649b6445", "25436ddb11d3041151389317fc5795a2bff91881804105f094f7c63435ce95e3", "29976b70b3ff8d3a61ca433a00e4d17ad14c48cde1b9e9f3bd8bf284e716a0f1", "33bf4c177aaf8ded4d1cffdc0649270a04402891d82cac8b4585eb520dcf6355", "3ce63e770012ad290439336155e0940be6dc66cf871d98b26b7cb06dfc23c279", "425dd10059972071be360b446672c824b1facdbbe4c414507df3c8d8f4b815f8", "432f0c388c68268056096ff642b92b733beec59790125ccc99831d9c21a55cef", "497bdb8a5291d2f8e98544e33253597e786766a369771e4d76ac0479e5241fef", "4e4e894111f332b2705f825570b5f28333233a6a146312e1b55df37cf9d1686d", "5223794aa6b91743c21d23607e04b2ba3f10788c05ca556f99a071d6dc07128c", "59b022fba9359a8c7005e8b4a55980d84e41755d7fe6e61b5ac4a72409abf4e5", "5c17dfcc2a8f1f30d9e96df6a9825a5030ade046d560332c19de74d93d591a18", "64fe412f966ecad52511c4c1f3282d83d75f2dc7711d56b323050460bec0d745", "79900058e794e076a9601add73810b57cfcc7790fab6f5ca8f1d9fdb38ceef8d", "7f51b4fb44dbc72708fac0a474600c2e9d8af4ce3a8b8f1680330454f6a8d68f", "a5fad855338c33613a0858bf4221be5e9f7eae7dd1ba24ddbbba19c1c1e76605", "af255d9de3897953a4f799792be6b7237df1827062ac7f30d80f40355eac6306", "b71b72d256106126f452b6c1b41d0c0e6eea5e0e44ba42aab40906726ab67821", "c81fc48a4545602918ed343311e05a7b44bdd384ca49659a57637b90577234f7", "d3ee2d2d86a3f4947fd0e3e3a5843d5f8665784555cce8accc630f40d3fd57b7", "d7c7bad1583cf1ed29e7d033553dbe15dc5003ca89af967a742c3d5453907533", "d7cf817c165d0163463a5e77d104da6359555992831d8157a58572018887694a", "db9cf095ba2848265146ef451832b93a487409470f401a20fa9252c471ca6950", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "e430681d3844a528d440bdcb4e57c981ff9724b9da799696c3851c4f04da09ed", "ec75be1b77dfd6c5a7bece46ca8411992eb2e764237c7abbc5ddb08954d03ff7", "f07a8ebf77a06491ee8f9d65200268820442cb886af2d959b344bcf88c153ccd", "fd31f2fa58f3beabd9850c891d3dec6a094cca9e42d6d53281822c2b17925055"]
 [values]
 thread_switch = "--num-threads"
+declared_confirmation_threads = 1
 rlimit_switch = "--rlimit"
-multiple_errors = 0
+rlimit_per_second_z3 = 3000000
+multiple_errors = 8
 auto_recommends_check = false
+timing_switch = "--time"
 structured_output_switch = "--output-json"
 seed_switch = "--smt-option smt.random_seed=N"
+solver_version_change_switch = "-V no-solver-version-check"
+num_threads_1_required_for_aggregate_solver_cpu = false
+aggregate_solver_cpu_reason = "OS executable accounting sums every Z3 child"
+explicit_command = "verus verus_confirmation.rs --num-threads 1 --rlimit 10 --multiple-errors 8 --no-auto-recommends-check --time --output-json --smt-option smt.random_seed=7 --log smt --log smt-transcript --log-dir verus-logs"
+json_top_level_keys = ["func-details", "times-ms", "verification-results", "verus"]

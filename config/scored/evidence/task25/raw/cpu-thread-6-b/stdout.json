@@ -1,0 +1,3219 @@
+{
+  "func-details": {
+    "verus_cpu_probe::load_029": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_040": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_167": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_069": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_024": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_017": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_131": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_087": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_201": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::function::axiom_fn_mut_call_opens_invariants": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_190": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_086": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_207": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_229": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_039": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_238": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_015": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_125": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_223": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_074": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_094": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_076": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_107": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_228": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_153": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_080": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_041": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_067": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_118": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_152": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_179": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_183": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_006": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_004": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_174": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_019": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_056": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_192": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_209": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_239": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_128": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_114": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_010": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_187": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_098": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_234": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_155": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_212": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_048": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_095": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_157": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_196": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_159": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_078": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_182": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_070": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_142": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_000": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_053": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_145": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_012": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_050": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_103": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_115": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_150": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_151": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_061": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_063": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_113": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_210": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_160": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_233": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_036": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_185": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_083": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_186": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::function::axiom_fn_mut_call_ensures": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_232": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_137": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_135": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_073": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_195": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_136": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_122": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_046": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_102": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_211": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_091": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_109": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_097": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_023": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_020": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_085": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_108": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_231": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_164": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_237": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_147": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_042": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_173": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_217": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_149": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_055": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_090": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_077": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_184": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_126": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_043": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_170": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_178": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_193": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_198": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_120": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_005": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_222": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_082": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_158": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_014": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_220": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_064": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_045": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_148": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_127": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_216": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_079": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_093": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_057": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_141": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_225": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_165": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_106": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_018": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_099": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::function::axiom_fn_mut_call_requires": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_235": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_130": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_205": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_038": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_140": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_101": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_060": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_154": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_008": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_181": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_213": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_199": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_208": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_206": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_034": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_180": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_116": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_007": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_059": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_081": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_162": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_215": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_138": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_084": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_100": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_088": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_065": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_117": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_054": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_119": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_044": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_156": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_175": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_028": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_161": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_176": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_221": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_058": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_166": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_032": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_068": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_121": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_027": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_163": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_011": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_021": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_171": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_009": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_022": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_092": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_112": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_227": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_110": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_124": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_202": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_226": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_025": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_052": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_132": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_172": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_026": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_049": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_071": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_096": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_062": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_075": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_001": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_072": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_031": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_037": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_089": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_194": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_200": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_230": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_168": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_002": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_016": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_051": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_143": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_236": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_111": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_219": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_224": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_197": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_146": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_134": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_003": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_030": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_139": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_203": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_169": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_188": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_104": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_204": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_105": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_033": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_177": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_214": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_189": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_066": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_047": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_133": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_191": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_218": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_129": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_144": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_013": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_035": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_cpu_probe::load_123": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    }
+  },
+  "verification-results": {
+    "encountered-error": false,
+    "encountered-vir-error": false,
+    "success": true,
+    "verified": 240,
+    "errors": 0,
+    "is-verifying-entire-crate": true
+  },
+  "times-ms": {
+    "verus-build": {
+      "profile": "release",
+      "version": "0.2026.12.06.d8ac11a"
+    },
+    "num-threads": 1,
+    "total": 592,
+    "estimated-cpu-time": 592,
+    "rust": {
+      "total": 83,
+      "init-and-types": 35,
+      "trait-conflicts": 13,
+      "compile": 34
+    },
+    "verification": {
+      "total": 429,
+      "vir": {
+        "total": 219,
+        "hir": 0,
+        "import": 145,
+        "rust-to-vir": 35
+      }
+    },
+    "total-verify": 199,
+    "total-verify-module-times": [
+      {
+        "module": "",
+        "time": 199
+      }
+    ],
+    "air": {
+      "total": 122,
+      "module-times": [
+        {
+          "module": "",
+          "time": 122
+        }
+      ]
+    },
+    "smt": {
+      "total": 59,
+      "smt-init": 25,
+      "rlimit-init": 3360,
+      "smt-init-module-times": [
+        {
+          "module": "",
+          "time": 25,
+          "time-micros": 25285,
+          "rlimit": 3360
+        }
+      ],
+      "smt-run": 34,
+      "rlimit-run": 51561,
+      "smt-run-module-times": [
+        {
+          "module": "",
+          "time": 34,
+          "time-micros": 34343,
+          "rlimit": 51561,
+          "function-breakdown": [
+            {
+              "function": "verus_cpu_probe::load_134",
+              "def-path": "load_134",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 140,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_103",
+              "def-path": "load_103",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 140,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_174",
+              "def-path": "load_174",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 145,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_020",
+              "def-path": "load_020",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 132,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_047",
+              "def-path": "load_047",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 130,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_079",
+              "def-path": "load_079",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_238",
+              "def-path": "load_238",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 140,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_095",
+              "def-path": "load_095",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 150,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_147",
+              "def-path": "load_147",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 136,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_074",
+              "def-path": "load_074",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_040",
+              "def-path": "load_040",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 129,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_236",
+              "def-path": "load_236",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 160,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_133",
+              "def-path": "load_133",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 133,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_112",
+              "def-path": "load_112",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 138,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_006",
+              "def-path": "load_006",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 145,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_001",
+              "def-path": "load_001",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 183,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_169",
+              "def-path": "load_169",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_030",
+              "def-path": "load_030",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_207",
+              "def-path": "load_207",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 143,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_152",
+              "def-path": "load_152",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 136,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_026",
+              "def-path": "load_026",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 171,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_071",
+              "def-path": "load_071",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_136",
+              "def-path": "load_136",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 154,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_066",
+              "def-path": "load_066",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 144,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_107",
+              "def-path": "load_107",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 138,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_153",
+              "def-path": "load_153",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 161,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_058",
+              "def-path": "load_058",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_082",
+              "def-path": "load_082",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 192,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_154",
+              "def-path": "load_154",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_064",
+              "def-path": "load_064",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_028",
+              "def-path": "load_028",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 142,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_157",
+              "def-path": "load_157",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_016",
+              "def-path": "load_016",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 133,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_031",
+              "def-path": "load_031",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 127,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_051",
+              "def-path": "load_051",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 137,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_201",
+              "def-path": "load_201",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 130,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_044",
+              "def-path": "load_044",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_084",
+              "def-path": "load_084",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 135,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_192",
+              "def-path": "load_192",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_011",
+              "def-path": "load_011",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 127,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_224",
+              "def-path": "load_224",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 139,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_092",
+              "def-path": "load_092",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 167,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_128",
+              "def-path": "load_128",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 199,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_097",
+              "def-path": "load_097",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 124,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_205",
+              "def-path": "load_205",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 151,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_212",
+              "def-path": "load_212",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 134,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_218",
+              "def-path": "load_218",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 135,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_225",
+              "def-path": "load_225",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 199,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_228",
+              "def-path": "load_228",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 135,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_232",
+              "def-path": "load_232",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 139,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_072",
+              "def-path": "load_072",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 169,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_033",
+              "def-path": "load_033",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 153,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_158",
+              "def-path": "load_158",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 147,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_135",
+              "def-path": "load_135",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_173",
+              "def-path": "load_173",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 140,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_090",
+              "def-path": "load_090",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_210",
+              "def-path": "load_210",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 167,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_061",
+              "def-path": "load_061",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_217",
+              "def-path": "load_217",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 177,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_233",
+              "def-path": "load_233",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 172,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_234",
+              "def-path": "load_234",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 139,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_057",
+              "def-path": "load_057",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_000",
+              "def-path": "load_000",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 209,
+              "rlimit": 176,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_081",
+              "def-path": "load_081",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_146",
+              "def-path": "load_146",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 169,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_062",
+              "def-path": "load_062",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_216",
+              "def-path": "load_216",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 137,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_075",
+              "def-path": "load_075",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 148,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_170",
+              "def-path": "load_170",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_038",
+              "def-path": "load_038",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_063",
+              "def-path": "load_063",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 145,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_162",
+              "def-path": "load_162",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 168,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_208",
+              "def-path": "load_208",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 143,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_159",
+              "def-path": "load_159",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 159,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_088",
+              "def-path": "load_088",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 135,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_053",
+              "def-path": "load_053",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 129,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_110",
+              "def-path": "load_110",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 174,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_115",
+              "def-path": "load_115",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 134,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_043",
+              "def-path": "load_043",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_145",
+              "def-path": "load_145",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 149,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_042",
+              "def-path": "load_042",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_167",
+              "def-path": "load_167",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_175",
+              "def-path": "load_175",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 163,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_143",
+              "def-path": "load_143",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 181,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_056",
+              "def-path": "load_056",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 162,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_022",
+              "def-path": "load_022",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 146,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_130",
+              "def-path": "load_130",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 139,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_036",
+              "def-path": "load_036",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 175,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_109",
+              "def-path": "load_109",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 140,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_176",
+              "def-path": "load_176",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_065",
+              "def-path": "load_065",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_087",
+              "def-path": "load_087",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_195",
+              "def-path": "load_195",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 165,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_203",
+              "def-path": "load_203",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 147,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_091",
+              "def-path": "load_091",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_184",
+              "def-path": "load_184",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 136,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_144",
+              "def-path": "load_144",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_226",
+              "def-path": "load_226",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 142,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_013",
+              "def-path": "load_013",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 127,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_052",
+              "def-path": "load_052",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_140",
+              "def-path": "load_140",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 170,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_098",
+              "def-path": "load_098",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 146,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_227",
+              "def-path": "load_227",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_025",
+              "def-path": "load_025",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 162,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_015",
+              "def-path": "load_015",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 140,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_198",
+              "def-path": "load_198",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 148,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_078",
+              "def-path": "load_078",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 138,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_002",
+              "def-path": "load_002",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 162,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_199",
+              "def-path": "load_199",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 124,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_206",
+              "def-path": "load_206",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 167,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_123",
+              "def-path": "load_123",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_054",
+              "def-path": "load_054",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_018",
+              "def-path": "load_018",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_050",
+              "def-path": "load_050",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_125",
+              "def-path": "load_125",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 124,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_037",
+              "def-path": "load_037",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_014",
+              "def-path": "load_014",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 135,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_137",
+              "def-path": "load_137",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 133,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_067",
+              "def-path": "load_067",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 124,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_076",
+              "def-path": "load_076",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 130,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_093",
+              "def-path": "load_093",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 123,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_119",
+              "def-path": "load_119",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 132,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_186",
+              "def-path": "load_186",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 150,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_117",
+              "def-path": "load_117",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 156,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_039",
+              "def-path": "load_039",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 149,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_155",
+              "def-path": "load_155",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 127,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_017",
+              "def-path": "load_017",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 134,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_086",
+              "def-path": "load_086",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_010",
+              "def-path": "load_010",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 143,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_080",
+              "def-path": "load_080",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 134,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_161",
+              "def-path": "load_161",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 130,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_070",
+              "def-path": "load_070",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_101",
+              "def-path": "load_101",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 140,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_005",
+              "def-path": "load_005",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 170,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_141",
+              "def-path": "load_141",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 132,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_068",
+              "def-path": "load_068",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_027",
+              "def-path": "load_027",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_089",
+              "def-path": "load_089",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 154,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_187",
+              "def-path": "load_187",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_165",
+              "def-path": "load_165",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 154,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_124",
+              "def-path": "load_124",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 167,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_041",
+              "def-path": "load_041",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 138,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_151",
+              "def-path": "load_151",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_197",
+              "def-path": "load_197",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 133,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_230",
+              "def-path": "load_230",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 139,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_142",
+              "def-path": "load_142",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_019",
+              "def-path": "load_019",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 176,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_100",
+              "def-path": "load_100",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 129,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_219",
+              "def-path": "load_219",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 135,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_132",
+              "def-path": "load_132",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 159,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_008",
+              "def-path": "load_008",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 208,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_150",
+              "def-path": "load_150",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_004",
+              "def-path": "load_004",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 187,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_126",
+              "def-path": "load_126",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 138,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_172",
+              "def-path": "load_172",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 130,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_204",
+              "def-path": "load_204",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 136,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_023",
+              "def-path": "load_023",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 127,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_222",
+              "def-path": "load_222",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 138,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_024",
+              "def-path": "load_024",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 151,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_149",
+              "def-path": "load_149",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 150,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_049",
+              "def-path": "load_049",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_200",
+              "def-path": "load_200",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_178",
+              "def-path": "load_178",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 161,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_048",
+              "def-path": "load_048",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 132,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_085",
+              "def-path": "load_085",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 159,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_168",
+              "def-path": "load_168",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 129,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_105",
+              "def-path": "load_105",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 158,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_211",
+              "def-path": "load_211",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 143,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_003",
+              "def-path": "load_003",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 199,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_104",
+              "def-path": "load_104",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 145,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_007",
+              "def-path": "load_007",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 148,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_114",
+              "def-path": "load_114",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 133,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_223",
+              "def-path": "load_223",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 145,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_083",
+              "def-path": "load_083",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 129,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_214",
+              "def-path": "load_214",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 130,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_094",
+              "def-path": "load_094",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 124,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_188",
+              "def-path": "load_188",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 138,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_189",
+              "def-path": "load_189",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_129",
+              "def-path": "load_129",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 155,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_220",
+              "def-path": "load_220",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 136,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_239",
+              "def-path": "load_239",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_029",
+              "def-path": "load_029",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 169,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_163",
+              "def-path": "load_163",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_059",
+              "def-path": "load_059",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 169,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_148",
+              "def-path": "load_148",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_180",
+              "def-path": "load_180",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_106",
+              "def-path": "load_106",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 159,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_181",
+              "def-path": "load_181",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 127,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_213",
+              "def-path": "load_213",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 150,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_131",
+              "def-path": "load_131",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 138,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_139",
+              "def-path": "load_139",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_099",
+              "def-path": "load_099",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 124,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_193",
+              "def-path": "load_193",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_120",
+              "def-path": "load_120",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 152,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_046",
+              "def-path": "load_046",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 173,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_122",
+              "def-path": "load_122",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 165,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_160",
+              "def-path": "load_160",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 139,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_182",
+              "def-path": "load_182",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_138",
+              "def-path": "load_138",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 150,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_229",
+              "def-path": "load_229",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 163,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_164",
+              "def-path": "load_164",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 136,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_209",
+              "def-path": "load_209",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 134,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_034",
+              "def-path": "load_034",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_116",
+              "def-path": "load_116",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_077",
+              "def-path": "load_077",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 124,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_183",
+              "def-path": "load_183",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 127,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_045",
+              "def-path": "load_045",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_009",
+              "def-path": "load_009",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 139,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_032",
+              "def-path": "load_032",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_177",
+              "def-path": "load_177",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 163,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_035",
+              "def-path": "load_035",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 149,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_102",
+              "def-path": "load_102",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 139,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_237",
+              "def-path": "load_237",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 129,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_127",
+              "def-path": "load_127",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 133,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_113",
+              "def-path": "load_113",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 138,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_202",
+              "def-path": "load_202",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 190,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_060",
+              "def-path": "load_060",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 152,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_012",
+              "def-path": "load_012",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 175,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_096",
+              "def-path": "load_096",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 124,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_118",
+              "def-path": "load_118",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 134,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_121",
+              "def-path": "load_121",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 217,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_231",
+              "def-path": "load_231",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 145,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_021",
+              "def-path": "load_021",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 125,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_235",
+              "def-path": "load_235",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 130,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_055",
+              "def-path": "load_055",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 130,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_185",
+              "def-path": "load_185",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 187,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_166",
+              "def-path": "load_166",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_171",
+              "def-path": "load_171",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_073",
+              "def-path": "load_073",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 126,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_108",
+              "def-path": "load_108",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 131,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_156",
+              "def-path": "load_156",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 151,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_196",
+              "def-path": "load_196",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 129,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_194",
+              "def-path": "load_194",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 146,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_221",
+              "def-path": "load_221",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 207,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_191",
+              "def-path": "load_191",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 132,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_215",
+              "def-path": "load_215",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 145,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_069",
+              "def-path": "load_069",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 171,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_190",
+              "def-path": "load_190",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 133,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_111",
+              "def-path": "load_111",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 144,
+              "rlimit": 215,
+              "success": true
+            },
+            {
+              "function": "verus_cpu_probe::load_179",
+              "def-path": "load_179",
+              "mode:": "proof",
+              "time": 0,
+              "time-micros": 128,
+              "rlimit": 215,
+              "success": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "verus": {
+    "profile": "release",
+    "version": "0.2026.12.06.d8ac11a",
+    "platform": {
+      "os": "linux",
+      "arch": "aarch64"
+    },
+    "toolchain": "1.100.1-aarch64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)",
+    "commit": "d8ac11accc6e2977d3f2b528d81cca437b47f18f"
+  }
+}

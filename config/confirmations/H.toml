@@ -1,9 +1,13 @@
 item = "H"
-status = "unconfirmed"
-tool_version = "pilot-to-pin"
-image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
-evidence_artifact_hashes = []
+status = "confirmed"
+tool_version = "0.2026.12.06.d8ac11a"
+image_digest = "localhost/verus-toolchain@sha256:95c27b694e2194526597ec9fd2f43354856f843d7813b9d55cf2d20a8a506311"
+evidence_artifact_hashes = ["29976b70b3ff8d3a61ca433a00e4d17ad14c48cde1b9e9f3bd8bf284e716a0f1", "64fe412f966ecad52511c4c1f3282d83d75f2dc7711d56b323050460bec0d745", "f07a8ebf77a06491ee8f9d65200268820442cb886af2d959b344bcf88c153ccd"]
 [values]
 per_assertion_results = false
 runtime_check_counts_available = false
+tested_runtime_checks = ["overflow", "bounds", "unwrap"]
+multiple_errors = 8
+observed_function_level_failures = ["verus_confirmation::bounds_probe", "verus_confirmation::overflow_probe", "verus_confirmation::unwrap_probe"]
+proved_assertion_inventory = false
 fallback = "fully_proved_function_rate"

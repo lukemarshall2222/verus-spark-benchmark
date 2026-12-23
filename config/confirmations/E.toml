@@ -1,11 +1,18 @@
 item = "E"
-status = "unconfirmed"
-tool_version = "pilot-to-pin"
-image_digest = "verus-toolchain@sha256:0000000000000000000000000000000000000000000000000000000000000000"
-evidence_artifact_hashes = []
+status = "confirmed"
+tool_version = "0.2026.12.06.d8ac11a"
+image_digest = "localhost/verus-toolchain@sha256:95c27b694e2194526597ec9fd2f43354856f843d7813b9d55cf2d20a8a506311"
+evidence_artifact_hashes = ["29976b70b3ff8d3a61ca433a00e4d17ad14c48cde1b9e9f3bd8bf284e716a0f1", "64fe412f966ecad52511c4c1f3282d83d75f2dc7711d56b323050460bec0d745", "e430681d3844a528d440bdcb4e57c981ff9724b9da799696c3851c4f04da09ed", "f07a8ebf77a06491ee8f9d65200268820442cb886af2d959b344bcf88c153ccd"]
 [values]
-summary_line = "verification results:: N verified, M errors"
+summary_line = "not emitted with --output-json; verification-results is authoritative"
 structured_output = true
 function_details = true
-function_path_form = "pilot-to-confirm"
+function_success_source = "times-ms.smt.smt-run-module-times[].function-breakdown[]"
+function_path_form = "crate::module::function; impl paths use impl&%N::item"
+goal_attribution = "function-breakdown function plus source-span enclosing function"
 module_level_node_required = false
+module_level_obligations_outside_functions = false
+module_constant_attribution = "function-breakdown spec item"
+entry_points = ["verus_confirmation::entry_increment", "verus_confirmation::entry_uses_helper"]
+verified_functions = 4
+error_functions = 3

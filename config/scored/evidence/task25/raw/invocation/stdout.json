@@ -1,0 +1,298 @@
+{
+  "func-details": {
+    "verus_confirmation::entry_uses_helper": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::std_specs::option::impl&%0::arrow_0": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "core::option::impl&%0::unwrap": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_confirmation::helper_identity": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%2::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_confirmation::bounds_probe": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::seq::lemma_seq_index_decreases": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::seq::Seq::len": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%32::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_confirmation::unwrap_probe": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::function::axiom_fn_mut_call_ensures": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_confirmation::MODULE_CONSTANT": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%4::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::function::axiom_fn_mut_call_opens_invariants": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::std_specs::vec::spec_vec_len": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::std_specs::vec::vec_index": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%14::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%18::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%22::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::function::axiom_fn_mut_call_requires": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%6::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%0::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::seq::impl&%2::spec_index": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::View::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::std_specs::vec::axiom_vec_decreases_to_view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::seq::lemma_seq_ext_equal": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::seq::lemma_seq_ext_equal_deep": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::std_specs::option::spec_unwrap": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%28::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::seq::Seq::index": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%20::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::std_specs::vec::axiom_vec_has_resolved": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::std_specs::option::OptionAdditionalFns::arrow_0": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_confirmation::entry_increment": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::view::impl&%8::view": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "verus_confirmation::overflow_probe": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    },
+    "vstd::std_specs::vec::axiom_spec_len": {
+      "obligation_proof_notes": [],
+      "failed_proof_notes": []
+    }
+  },
+  "verification-results": {
+    "encountered-error": true,
+    "encountered-vir-error": false,
+    "success": false,
+    "verified": 4,
+    "errors": 3,
+    "is-verifying-entire-crate": true
+  },
+  "times-ms": {
+    "verus-build": {
+      "profile": "release",
+      "version": "0.2026.12.06.d8ac11a"
+    },
+    "num-threads": 1,
+    "total": 399,
+    "estimated-cpu-time": 399,
+    "rust": {
+      "total": 26,
+      "init-and-types": 10,
+      "trait-conflicts": 15,
+      "compile": 0
+    },
+    "verification": {
+      "total": 299,
+      "vir": {
+        "total": 239,
+        "hir": 0,
+        "import": 163,
+        "rust-to-vir": 33
+      }
+    },
+    "total-verify": 51,
+    "total-verify-module-times": [
+      {
+        "module": "",
+        "time": 51
+      }
+    ],
+    "air": {
+      "total": 35,
+      "module-times": [
+        {
+          "module": "",
+          "time": 35
+        }
+      ]
+    },
+    "smt": {
+      "total": 4,
+      "smt-init": 1,
+      "rlimit-init": 129,
+      "smt-init-module-times": [
+        {
+          "module": "",
+          "time": 1,
+          "time-micros": 1417,
+          "rlimit": 129
+        }
+      ],
+      "smt-run": 3,
+      "rlimit-run": 6500,
+      "smt-run-module-times": [
+        {
+          "module": "",
+          "time": 3,
+          "time-micros": 3304,
+          "rlimit": 6500,
+          "function-breakdown": [
+            {
+              "function": "verus_confirmation::overflow_probe",
+              "def-path": "overflow_probe",
+              "mode:": "exec",
+              "time": 0,
+              "time-micros": 902,
+              "rlimit": 1511,
+              "success": false
+            },
+            {
+              "function": "verus_confirmation::MODULE_CONSTANT",
+              "def-path": "MODULE_CONSTANT",
+              "mode:": "spec",
+              "time": 0,
+              "time-micros": 147,
+              "rlimit": 2,
+              "success": true
+            },
+            {
+              "function": "verus_confirmation::bounds_probe",
+              "def-path": "bounds_probe",
+              "mode:": "exec",
+              "time": 0,
+              "time-micros": 700,
+              "rlimit": 1727,
+              "success": false
+            },
+            {
+              "function": "verus_confirmation::entry_increment",
+              "def-path": "entry_increment",
+              "mode:": "exec",
+              "time": 0,
+              "time-micros": 480,
+              "rlimit": 1495,
+              "success": true
+            },
+            {
+              "function": "verus_confirmation::helper_identity",
+              "def-path": "helper_identity",
+              "mode:": "exec",
+              "time": 0,
+              "time-micros": 198,
+              "rlimit": 2,
+              "success": true
+            },
+            {
+              "function": "verus_confirmation::unwrap_probe",
+              "def-path": "unwrap_probe",
+              "mode:": "exec",
+              "time": 0,
+              "time-micros": 642,
+              "rlimit": 1485,
+              "success": false
+            },
+            {
+              "function": "verus_confirmation::entry_uses_helper",
+              "def-path": "entry_uses_helper",
+              "mode:": "exec",
+              "time": 0,
+              "time-micros": 230,
+              "rlimit": 278,
+              "success": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "verus": {
+    "profile": "release",
+    "version": "0.2026.12.06.d8ac11a",
+    "platform": {
+      "os": "linux",
+      "arch": "aarch64"
+    },
+    "toolchain": "1.100.1-aarch64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)",
+    "commit": "d8ac11accc6e2977d3f2b528d81cca437b47f18f"
+  }
+}

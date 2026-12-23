@@ -99,10 +99,20 @@ DEFINITIONS = (
         "tool",
         "verus-toolchain",
         "images/verus/Containerfile",
-        ("VERUS_BASE", "VERUS_VERSION", "VERUSFMT_VERSION"),
+        (
+            "VERUS_BASE",
+            "VERUS_VERSION",
+            "VERUSFMT_VERSION",
+            "RUST_VERSION",
+            "CARGO_VERSION",
+            "Z3_VERSION",
+            "VERUS_ARCHIVE_SHA256",
+            "VERUSFMT_ARCHIVE_SHA256",
+        ),
         {
-            "tool": ("verus", "--version"),
+            "tool": ("sh", "-c", "verus --version | sed -n '2p'"),
             "compiler": ("rustc", "--version"),
+            "cargo": ("cargo", "--version"),
             "formatter": ("verusfmt", "--version"),
             "parser": ("verus-syn-helper", "--version"),
             "solver": ("z3", "--version"),
@@ -278,12 +288,14 @@ def _base_digest(arguments: Mapping[str, str], definition: ImageDefinition) -> s
 def _input_closure(root: Path, definition: ImageDefinition, arguments: Mapping[str, str]) -> str:
     digest = hashlib.sha256()
     paths = [root / definition.containerfile]
-    if definition.key == "spark":
+    if definition.key in {"spark", "verus"}:
         paths.extend(
             path
             for path in (root / "src/harness").rglob("*")
             if path.is_file() and "__pycache__" not in path.parts
         )
+    if definition.key == "verus":
+        paths.append(root / "tests/fixtures/verus_confirmation.rs")
     if definition.key in {"verus", "verus_parser"}:
         paths.extend(
             path

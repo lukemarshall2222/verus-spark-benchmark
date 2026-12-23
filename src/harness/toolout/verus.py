@@ -82,6 +82,29 @@ def _function_counts(name: str, details: Mapping[str, object]) -> VerusFunctionR
     return VerusFunctionResult(name, verified, errors)
 
 
+def _function_breakdown(raw: Mapping[str, object]) -> tuple[Mapping[str, object], ...]:
+    times = _mapping(raw.get("times-ms", raw.get("times_ms", {})))
+    smt = _mapping(times.get("smt", {}))
+    module_times = smt.get("smt-run-module-times", smt.get("smt_run_module_times", ()))
+    if not isinstance(module_times, Sequence) or isinstance(module_times, (str, bytes)):
+        return ()
+    result: list[Mapping[str, object]] = []
+    for module in module_times:
+        breakdown = _mapping(module).get("function-breakdown", ())
+        if not isinstance(breakdown, Sequence) or isinstance(breakdown, (str, bytes)):
+            continue
+        result.extend(item for item in breakdown if isinstance(item, Mapping))
+    return tuple(result)
+
+
+def _breakdown_smt_ms(item: Mapping[str, object]) -> int | None:
+    micros = item.get("time-micros", item.get("time_micros"))
+    if isinstance(micros, int) and not isinstance(micros, bool):
+        return (micros + 999) // 1000
+    value = item.get("time")
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
 def _obligations(details: Mapping[str, object]) -> Sequence[object]:
     for key in ("obligations", "proof-obligations", "proof_obligations", "assertions", "results"):
         value = details.get(key)
@@ -97,6 +120,13 @@ def _smt_time(details: Mapping[str, object]) -> int | None:
         if isinstance(value, int) and not isinstance(value, bool):
             return value
     return None
+
+
+def _total_smt_ms(raw: Mapping[str, object]) -> int | None:
+    times = _mapping(raw.get("times-ms", raw.get("times_ms", {})))
+    smt = _mapping(times.get("smt", {}))
+    value = smt.get("total")
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
 
 
 def _summary_counts(stdout: bytes | str) -> tuple[int, int] | None:
@@ -136,29 +166,53 @@ def parse_verus(
     per_function_smt: dict[str, int] = {}
     per_assertion = h_values.get("per_assertion_results") is True
 
-    for function_name, raw_details in sorted(details_raw.items(), key=lambda item: str(item[0])):
-        name = str(function_name)
-        details = _mapping(raw_details)
-        function_results.append(_function_counts(name, details))
-        if (smt_ms := _smt_time(details)) is not None:
-            per_function_smt[name] = smt_ms
-        if not per_assertion:
-            continue
-        for raw_obligation in _obligations(details):
-            if not isinstance(raw_obligation, Mapping):
-                continue
-            status = (
-                _string(raw_obligation.get("status", raw_obligation.get("result", "unknown")))
-                or "unknown"
+    breakdown = _function_breakdown(raw)
+    breakdown_by_name = {
+        str(item.get("function")): item
+        for item in breakdown
+        if isinstance(item.get("function"), str) and item.get("function")
+    }
+    if breakdown_by_name:
+        for name, item in sorted(breakdown_by_name.items()):
+            success = item.get("success")
+            if not isinstance(success, bool):
+                raise ValueError(f"Verus function breakdown omitted success for {name}")
+            function_results.append(
+                VerusFunctionResult(name, 1 if success else 0, 0 if success else 1)
             )
-            file, line = _location(raw_obligation)
-            check_kind = _string(
-                raw_obligation.get(
-                    "check-kind", raw_obligation.get("check_kind", raw_obligation.get("kind"))
+            if (smt_ms := _breakdown_smt_ms(item)) is not None:
+                per_function_smt[name] = smt_ms
+    else:
+        for function_name, raw_details in sorted(
+            details_raw.items(), key=lambda item: str(item[0])
+        ):
+            name = str(function_name)
+            details = _mapping(raw_details)
+            function_results.append(_function_counts(name, details))
+            if (smt_ms := _smt_time(details)) is not None:
+                per_function_smt[name] = smt_ms
+
+    if per_assertion:
+        for function_name, raw_details in sorted(
+            details_raw.items(), key=lambda item: str(item[0])
+        ):
+            name = str(function_name)
+            details = _mapping(raw_details)
+            for raw_obligation in _obligations(details):
+                if not isinstance(raw_obligation, Mapping):
+                    continue
+                status = (
+                    _string(raw_obligation.get("status", raw_obligation.get("result", "unknown")))
+                    or "unknown"
                 )
-            )
-            goals.append(ReportedGoal("verus", status, file, line, name, check_kind))
-            statistics.append(GoalStatistics("z3", None, _smt_time(raw_obligation)))
+                file, line = _location(raw_obligation)
+                check_kind = _string(
+                    raw_obligation.get(
+                        "check-kind", raw_obligation.get("check_kind", raw_obligation.get("kind"))
+                    )
+                )
+                goals.append(ReportedGoal("verus", status, file, line, name, check_kind))
+                statistics.append(GoalStatistics("z3", None, _smt_time(raw_obligation)))
 
     verification = _mapping(raw.get("verification-results", raw.get("verification_results", {})))
     json_counts = (_int(verification.get("verified")), _int(verification.get("errors")))
@@ -177,13 +231,16 @@ def parse_verus(
         if e_values.get("function_details") is True
         else frozenset()
     )
+    total_smt_ms = _total_smt_ms(raw)
     return ParsedToolOutput(
         tool="verus",
         goals=tuple(goals),
         goal_statistics=tuple(statistics),
         analyzed_units=AnalyzedUnits(analyzed, {}),
         function_results=tuple(function_results),
-        tool_reported_solver_ms={"z3": sum(per_function_smt.values())},
+        tool_reported_solver_ms={
+            "z3": total_smt_ms if total_smt_ms is not None else sum(per_function_smt.values())
+        },
         per_function_smt_ms=per_function_smt,
         summary_cross_check=stdout_counts or json_counts,
     )

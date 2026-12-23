@@ -1,18 +1,51 @@
 # syntax=docker/dockerfile:1
-# VERUS_BASE must be an already-present OCI reference pinned by sha256 digest.
+# VERUS_BASE must be an already-present native ARM64 Rust image pinned by digest.
 ARG VERUS_BASE
 FROM ${VERUS_BASE} AS helper-build
 COPY tools/verus_syn_helper /build/verus_syn_helper
 WORKDIR /build/verus_syn_helper
 RUN cargo build --release --locked --offline
 
+FROM ${VERUS_BASE} AS formatter-build
+ARG VERUSFMT_ARCHIVE_SHA256
+RUN --mount=type=secret,id=verusfmt_closure,required=true \
+    printf '%s  %s\n' "${VERUSFMT_ARCHIVE_SHA256}" /run/secrets/verusfmt_closure | sha256sum --check --strict \
+ && mkdir -p /build/verusfmt \
+ && tar --extract --gzip --file=/run/secrets/verusfmt_closure --directory=/build/verusfmt --no-same-owner
+WORKDIR /build/verusfmt
+RUN cargo build --release --locked --offline
+
 FROM ${VERUS_BASE}
 ARG VERUS_VERSION
 ARG VERUSFMT_VERSION
+ARG RUST_VERSION
+ARG CARGO_VERSION
+ARG Z3_VERSION
+ARG VERUS_ARCHIVE_SHA256
+RUN --mount=type=secret,id=verus_closure,required=true \
+    printf '%s  %s\n' "${VERUS_ARCHIVE_SHA256}" /run/secrets/verus_closure | sha256sum --check --strict \
+ && mkdir -p /opt/verus \
+ && tar --extract --gzip --file=/run/secrets/verus_closure --directory=/opt --no-same-owner
+COPY --from=formatter-build /build/verusfmt/target/release/verusfmt /usr/local/bin/verusfmt
+COPY --from=helper-build /build/verus_syn_helper/target/release/verus-syn-helper /usr/local/bin/verus-syn-helper
+COPY src/harness /opt/harness/src/harness
+COPY tests/fixtures/verus_confirmation.rs /opt/harness/fixtures/verus_confirmation.rs
+ENV PATH="/opt/verus:${PATH}" \
+    PYTHONPATH="/opt/harness/src"
 RUN test -n "${VERUS_VERSION}" && verus --version | grep -F "${VERUS_VERSION}" \
  && test -n "${VERUSFMT_VERSION}" && verusfmt --version | grep -F "${VERUSFMT_VERSION}" \
- && command -v rustc >/dev/null && command -v z3 >/dev/null
-COPY --from=helper-build /build/verus_syn_helper/target/release/verus-syn-helper /usr/local/bin/verus-syn-helper
-RUN verus-syn-helper --help >/dev/null 2>&1 || test "$?" -eq 2
+ && test -n "${RUST_VERSION}" && rustc --version | grep -F "${RUST_VERSION}" \
+ && test -n "${CARGO_VERSION}" && cargo --version | grep -F "${CARGO_VERSION}" \
+ && test -n "${Z3_VERSION}" && z3 --version | grep -F "${Z3_VERSION}" \
+ && verus-syn-helper --version \
+ && test "$(uname -m)" = "aarch64" \
+ && grep -F "\"toolchain\": \"${RUST_VERSION}-aarch64-unknown-linux-gnu" /opt/verus/version.json \
+ && for executable in /opt/verus/verus /opt/verus/rust_verify /opt/verus/cargo-verus /opt/verus/z3 /usr/local/bin/verusfmt /usr/local/bin/verus-syn-helper; do \
+      ldd "${executable}" | tee /tmp/ldd.out; ! grep -F 'not found' /tmp/ldd.out; \
+    done \
+ && rm /tmp/ldd.out
 LABEL org.opencontainers.image.title="Verus benchmark toolchain" \
-      org.verus-spark-benchmark.network="disabled-at-runtime"
+      org.verus-spark-benchmark.network="disabled-at-runtime" \
+      org.verus-spark-benchmark.verus.version="${VERUS_VERSION}" \
+      org.verus-spark-benchmark.verusfmt.version="${VERUSFMT_VERSION}" \
+      org.verus-spark-benchmark.z3.version="${Z3_VERSION}"
