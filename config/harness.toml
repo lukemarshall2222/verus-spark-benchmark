@@ -1,7 +1,7 @@
 schema_version = 1
 provisional = true
 image_lock_file = "config/images.toml"
-image_lock_sha256 = "8cc75580cb7d996a229cf27413a77316c365d43fc617c6e583a5da0a4c5e43c8"
+image_lock_sha256 = "0cfd7e34feaf669b8cb5dc681611e439af29976b56b7a3ce6c6815ebea33c114"
 decimal_precision = 6
 formal_methods_tools = ["SPARK", "Verus", "Dafny", "Why3", "Coq", "Lean", "Isabelle", "Other"]
 
@@ -33,7 +33,9 @@ provisional = false
 status = "approved"
 file = "config/scored/scored_hardware_identity_manifest.json"
 manifest_id = "mac16-7-m4pro-scbench-study-v1"
-content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
+content_hash = "9b6a4b9d3f428c48e724743aaa88ead96bf330791f637f666331498651920488"
+policy_amendment_file = "config/scored/evidence/task26/policy-amendment.json"
+policy_amendment_content_hash = "4736b852c8e8fff0f6b24a9def8159649199ba4d9ff0a0d68ffaa7665ba514fc"
 
 [cores]
 verification_runs = 6
@@ -85,7 +87,7 @@ precedence = ["trusted_escape_hatch", "proof_annotation", "specification", "flow
 formatter = "verusfmt"
 
 [escape_hatches]
-version = "1"
+version = "2"
 [[escape_hatches.spark]]
 kind = "pragma Assume"
 candidate = false
@@ -103,13 +105,13 @@ kind = "unanalyzed unit"
 candidate = false
 [[escape_hatches.spark]]
 kind = "GNATprove Skip_Proof annotation"
-candidate = true
+candidate = false
 [[escape_hatches.spark]]
 kind = "GNATprove Skip_Flow_And_Proof annotation"
-candidate = true
+candidate = false
 [[escape_hatches.spark]]
 kind = "imported subprogram with contract and no body"
-candidate = true
+candidate = false
 [[escape_hatches.verus]]
 kind = "assume"
 candidate = false
@@ -127,16 +129,16 @@ kind = "code outside verus!"
 candidate = false
 [[escape_hatches.verus]]
 kind = "assume_specification"
-candidate = true
+candidate = false
 [[escape_hatches.verus]]
 kind = "external_fn_specification"
-candidate = true
+candidate = false
 [[escape_hatches.verus]]
 kind = "external_type_specification"
-candidate = true
+candidate = false
 [[escape_hatches.verus]]
 kind = "exec_allows_no_decreases_clause"
-candidate = true
+candidate = false
 
 [in_source_limits]
 version = "1"

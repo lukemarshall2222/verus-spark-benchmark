@@ -212,9 +212,13 @@ class DevelopmentConfirmationRunner:
 def require_final_confirmation_evidence(evidence: Mapping[str, object]) -> None:
     if evidence.get("execution_profile") == DEVELOPMENT_PROFILE:
         raise ValueError("development-profile evidence cannot confirm a Tool Adapter")
-    if evidence.get("platform") != "linux/amd64":
-        raise ValueError(
-            "Tool Adapter confirmation requires independently built linux/amd64 evidence"
-        )
+    if evidence.get("execution_profile") != "ordinary":
+        raise ValueError("Tool Adapter confirmation requires the ordinary Execution_Profile")
+    if evidence.get("platform") != "linux/arm64":
+        raise ValueError("Tool Adapter confirmation requires native scored linux/arm64 evidence")
+    if evidence.get("emulation_mode") not in {"none", None}:
+        raise ValueError("Tool Adapter confirmation cannot use emulated evidence")
     if not evidence.get("approved_hardware_class"):
         raise ValueError("Tool Adapter confirmation requires approved Hardware_Class evidence")
+    if not evidence.get("platform_manifest_digest"):
+        raise ValueError("Tool Adapter confirmation requires a selected platform-manifest digest")

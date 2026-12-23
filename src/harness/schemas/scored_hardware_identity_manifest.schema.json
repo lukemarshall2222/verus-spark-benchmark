@@ -4,9 +4,9 @@
   "title": "Scored Hardware Identity Manifest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "manifest_id", "controller", "podman", "guest", "allocation", "cgroup", "cpusets", "power_thermal_load_policy", "oci_platform", "image", "reviewed_by", "content_hash"],
+  "required": ["schema_version", "manifest_id", "controller", "podman", "guest", "allocation", "cgroup", "cpusets", "power_thermal_load_policy", "controller_load_policies", "load_policy_selection", "policy_amendment", "oci_platform", "image", "reviewed_by", "content_hash"],
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {"const": 2},
     "manifest_id": {"type": "string", "minLength": 1},
     "controller": {"type": "object", "minProperties": 7},
     "podman": {"type": "object", "minProperties": 4},
@@ -41,9 +41,56 @@
       }
     },
     "power_thermal_load_policy": {"type": "object", "minProperties": 5},
+    "controller_load_policies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ordinary-scored", "functional-adapter-confirmation"],
+      "properties": {
+        "ordinary-scored": {"$ref": "#/$defs/loadPolicy"},
+        "functional-adapter-confirmation": {"$ref": "#/$defs/loadPolicy"}
+      }
+    },
+    "load_policy_selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verification", "participant", "mutation", "performance", "maintenance", "reproduction", "Headline_Result", "functional_adapter_confirmation"],
+      "properties": {
+        "verification": {"const": "ordinary-scored"},
+        "participant": {"const": "ordinary-scored"},
+        "mutation": {"const": "ordinary-scored"},
+        "performance": {"const": "ordinary-scored"},
+        "maintenance": {"const": "ordinary-scored"},
+        "reproduction": {"const": "ordinary-scored"},
+        "Headline_Result": {"const": "ordinary-scored"},
+        "functional_adapter_confirmation": {"const": "functional-adapter-confirmation"}
+      }
+    },
+    "policy_amendment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason", "reviewer", "timestamp", "prior_content_hash"],
+      "properties": {
+        "reason": {"type": "string", "minLength": 1},
+        "reviewer": {"type": "string", "minLength": 1},
+        "timestamp": {"type": "string", "format": "date-time"},
+        "prior_content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
     "oci_platform": {"const": "linux/arm64"},
     "image": {"type": "object", "minProperties": 5},
     "reviewed_by": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
     "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {
+    "loadPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maximum_load_1m", "maximum_load_5m", "scope"],
+      "properties": {
+        "maximum_load_1m": {"type": "string", "pattern": "^[0-9]+\\.[0-9]{2}$"},
+        "maximum_load_5m": {"type": "string", "pattern": "^[0-9]+\\.[0-9]{2}$"},
+        "scope": {"type": "string", "minLength": 1}
+      }
+    }
   }
 }

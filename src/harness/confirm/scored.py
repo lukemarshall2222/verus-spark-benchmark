@@ -12,7 +12,10 @@ from typing import Any, cast
 
 from harness.development.platforms import load_image_locks
 from harness.worker.comparability import classify_scored
-from harness.worker.hardware_manifest import load_hardware_manifest
+from harness.worker.hardware_manifest import (
+    FUNCTIONAL_ADAPTER_CONFIRMATION,
+    load_hardware_manifest,
+)
 from harness.worker.provider import ScoredWorkerProvider
 
 
@@ -71,7 +74,13 @@ def run_confirmations(
     provider = ScoredWorkerProvider(machine_name)
     controller = provider.inspect_controller()
     guest = provider.inspect_guest()
-    classification = classify_scored(controller, guest, manifest, lock)
+    classification = classify_scored(
+        controller,
+        guest,
+        manifest,
+        lock,
+        run_purpose=FUNCTIONAL_ADAPTER_CONFIRMATION,
+    )
     if not classification.exact_match:
         mismatch = [item.as_dict() for item in classification.mismatches]
         raise ConfirmationError(

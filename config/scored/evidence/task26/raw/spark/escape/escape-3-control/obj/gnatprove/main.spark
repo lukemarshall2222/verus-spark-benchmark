@@ -1,0 +1,69 @@
+{
+  "assumptions": [
+    {
+      "assumptions": [
+        {
+          "arg": 2,
+          "predicate": "CLAIM_EFFECTS"
+        }
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_EFFECTS"
+      }
+    }
+  ],
+  "entities": {
+    " 1": {
+      "name": "Main",
+      "sloc": [
+        {
+          "column": 11,
+          "file": "main.adb",
+          "line": 2
+        }
+      ]
+    },
+    " 2": {
+      "name": "Trusted.False_Claim",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "trusted.ads",
+          "line": 2
+        }
+      ]
+    }
+  },
+  "flow": [
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 2.91000003926456E-04
+    },
+    "global": {
+      "flow analysis": 9.50000030570664E-05,
+      "globals (advanced)": 9.99999974737875E-05,
+      "globals (basic)": 1.38999996124767E-04,
+      "init_why_sections": 2.30999998166226E-04,
+      "marking": 4.19999996665865E-05,
+      "properties (advanced)": 2.20000001718290E-05,
+      "translation of standard": 2.08100001327693E-03
+    }
+  },
+  "warn_error": [
+  ]
+}

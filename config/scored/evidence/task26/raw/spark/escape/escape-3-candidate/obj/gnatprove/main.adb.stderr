@@ -1,0 +1,20 @@
+ high: all paths in "Main" raise exceptions or do not terminate normally
+--> main.adb:2:11
+    2 |    procedure Main with SPARK_Mode is
+      |              ^~~~
+
+ warning: no Global contract available for "False_Claim" [assumed-global-null]
+--> main.adb:4:11
+    4 |       Trusted.False_Claim;
+      |       ~~~~~~~^~~~~~~~~~~~
+      + assuming "False_Claim" has no effect on global items
+
+ warning: no Always_Terminates aspect available for "False_Claim" [assumed-always-terminates]
+--> main.adb:4:11
+    4 |       Trusted.False_Claim;
+      |       ~~~~~~~^~~~~~~~~~~~
+      + assuming "False_Claim" always terminates
+
+ info: assertion proved (CVC5: 1 VC in max 0.0 seconds and 1 step)
+--> main.adb:5:04
+

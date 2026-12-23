@@ -1,0 +1,84 @@
+{
+  "assumptions": [
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_EFFECTS"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_AORTE"
+      }
+    }
+  ],
+  "entities": {
+    " 1": {
+      "name": "Main",
+      "sloc": [
+        {
+          "column": 11,
+          "file": "main.adb",
+          "line": 1
+        }
+      ]
+    }
+  },
+  "flow": [
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+    {
+      "check_col": 56,
+      "check_file": "main.adb",
+      "check_line": 1,
+      "check_tree": {
+      },
+      "col": 56,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 1,
+      "message": {
+        "text": "assertion proved (Trivial)"
+      },
+      "msg_id": 0,
+      "rule": "VC_ASSERT",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 2.18999994103797E-04
+    },
+    "global": {
+      "flow analysis": 1.30999993416481E-04,
+      "globals (advanced)": 1.01999998150859E-04,
+      "globals (basic)": 1.48999999510124E-04,
+      "init_why_sections": 2.22000002395362E-04,
+      "marking": 9.30000023799948E-05,
+      "properties (advanced)": 1.99999994947575E-05,
+      "translation of standard": 8.87000001966953E-04
+    }
+  },
+  "warn_error": [
+  ]
+}

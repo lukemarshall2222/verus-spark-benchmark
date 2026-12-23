@@ -1,0 +1,19 @@
+version = "2"
+tool = "verus"
+confirmation = "J"
+
+[[kinds]]
+kind = "assume_specification"
+confirmed = true
+
+[[kinds]]
+kind = "exec_allows_no_decreases_clause"
+confirmed = true
+
+[[kinds]]
+kind = "external_fn_specification"
+confirmed = true
+
+[[kinds]]
+kind = "external_type_specification"
+confirmed = true

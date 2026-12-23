@@ -40,12 +40,14 @@
         },
         {
           "type": "object", "additionalProperties": false,
-          "required": ["status", "file", "manifest_id", "content_hash"],
+          "required": ["status", "file", "manifest_id", "content_hash", "policy_amendment_file", "policy_amendment_content_hash"],
           "properties": {
             "status": {"const": "approved"},
             "file": {"type": "string", "pattern": "^config/[A-Za-z0-9_./-]+\\.json$"},
             "manifest_id": {"type": "string", "minLength": 1},
-            "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            "content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "policy_amendment_file": {"type": "string", "pattern": "^config/[A-Za-z0-9_./-]+\\.json$"},
+            "policy_amendment_content_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
           }
         }
       ]

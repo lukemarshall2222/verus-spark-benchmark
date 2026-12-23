@@ -72,6 +72,7 @@ def classify_scored(
     *,
     cpuset_role: str = "verification",
     benchmark_process_os: str = "linux",
+    run_purpose: str = "verification",
 ) -> ScoredClassification:
     missing: list[str] = []
     mismatches: list[IdentityMismatch] = []
@@ -112,6 +113,11 @@ def classify_scored(
             IdentityMismatch("worker.fixed_cpuset", expected_cpuset, guest.effective_cpuset)
         )
     policy = manifest.power_thermal_load_policy
+    try:
+        _load_policy_id, load_policy = manifest.load_policy(run_purpose)
+    except ValueError:
+        load_policy = {}
+        missing.append(f"hardware_manifest.load_policy_selection.{run_purpose}")
     if bool(policy.get("ac_power_required")) and not controller.ac_power:
         mismatches.append(IdentityMismatch("controller.ac_power", True, controller.ac_power))
     for field, expected, actual in (
@@ -138,12 +144,12 @@ def classify_scored(
         (
             "controller.load_observation.one_minute",
             controller.load_1m,
-            policy.get("maximum_load_1m"),
+            load_policy.get("maximum_load_1m"),
         ),
         (
             "controller.load_observation.five_minutes",
             controller.load_5m,
-            policy.get("maximum_load_5m"),
+            load_policy.get("maximum_load_5m"),
         ),
     ):
         try:
@@ -244,6 +250,18 @@ def compare_run_record(
     }
     _compare_mapping("oci_platform_identity", expected_identity, identity, missing, mismatches)
     policy = manifest.power_thermal_load_policy
+    run_purpose = str(run.get("run_purpose", "verification"))
+    try:
+        selected_load_policy, load_policy = manifest.load_policy(run_purpose)
+    except ValueError:
+        selected_load_policy = ""
+        load_policy = {}
+        missing.append(f"hardware_manifest.load_policy_selection.{run_purpose}")
+    recorded_policy = run.get("controller_load_policy")
+    if recorded_policy is not None and recorded_policy != selected_load_policy:
+        mismatches.append(
+            IdentityMismatch("controller_load_policy", selected_load_policy, recorded_policy)
+        )
     checks = (
         ("execution_profile", "ordinary", run.get("execution_profile")),
         ("timing_comparability", "benchmark-comparable", run.get("timing_comparability")),
@@ -271,8 +289,8 @@ def compare_run_record(
     load = controller.get("load_observation")
     load_map = load if isinstance(load, Mapping) else {}
     for key, limit in (
-        ("one_minute", policy.get("maximum_load_1m")),
-        ("five_minutes", policy.get("maximum_load_5m")),
+        ("one_minute", load_policy.get("maximum_load_1m")),
+        ("five_minutes", load_policy.get("maximum_load_5m")),
     ):
         actual = load_map.get(key)
         field = f"controller.load_observation.{key}"

@@ -1,0 +1,14 @@
+version = "2"
+tool = "spark"
+confirmation = "K"
+[observed]
+success = 0
+unproved = 1
+tool_error = 1
+checks_as_errors_off_unproved = 0
+[mapping]
+"0" = "success"
+"1" = "unproved"
+[classification]
+unproved_and_tool_error_distinct = false
+tool_error_disambiguation = "parse Tool output when statuses collide"

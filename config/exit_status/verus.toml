@@ -1,0 +1,13 @@
+version = "2"
+tool = "verus"
+confirmation = "K"
+[observed]
+success = 0
+unproved = 1
+tool_error = 1
+[mapping]
+"0" = "success"
+"1" = "unproved"
+[classification]
+unproved_and_tool_error_distinct = false
+tool_error_disambiguation = "parse Tool output when statuses collide"

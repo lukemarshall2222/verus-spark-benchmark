@@ -1,0 +1,11 @@
+ warning: subprogram "False_Claim" has no effect
+--> trusted.ads:2:14
+    2 |       procedure False_Claim with Post => False;
+      |                 ^~~~~~~~~~~
+
+ medium: postcondition might fail
+--> trusted.ads:2:39
+    2 |       procedure False_Claim with Post => False;
+      |                                          ^~~~~
+      + provers gave up before completing the proof
+

@@ -23,8 +23,15 @@ def _git(repo: Path, *args: str) -> str:
     return result.stdout.strip()
 
 
-def _committed_config(tmp_path: Path) -> tuple[GitRepository, str]:
+def _committed_config(
+    tmp_path: Path, *, unconfirmed_item: str | None = None
+) -> tuple[GitRepository, str]:
     shutil.copytree(PROJECT_ROOT / "config", tmp_path / "config")
+    if unconfirmed_item is not None:
+        confirmation = tmp_path / "config" / "confirmations" / f"{unconfirmed_item}.toml"
+        confirmation.write_text(
+            confirmation.read_text().replace('status = "confirmed"', 'status = "unconfirmed"')
+        )
     _git(tmp_path, "init", "-q")
     _git(
         tmp_path,
@@ -74,7 +81,7 @@ def test_load_config_ignores_working_tree_edits(tmp_path: Path) -> None:
 
 
 def test_required_confirmation_must_be_confirmed(tmp_path: Path) -> None:
-    repo, commit = _committed_config(tmp_path)
+    repo, commit = _committed_config(tmp_path, unconfirmed_item="I")
     config = load_config(repo, commit)
 
     with pytest.raises(UnconfirmedError, match="I"):

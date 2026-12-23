@@ -135,7 +135,7 @@ def test_acceptance_records_hashes_and_retrievable_version() -> None:
     assert result.manifest["translation_hashes"]["spark"]
 
 
-def _approval_config(*, omit_default: bool = False) -> Config:
+def _approval_config(*, omit_default: bool = False, unconfirmed_item: str | None = None) -> Config:
     _, repo = valid_task()
     base = config_for(repo)
     raw = copy.deepcopy(dict(base.raw))
@@ -146,7 +146,7 @@ def _approval_config(*, omit_default: bool = False) -> Config:
     confirmations = {
         key: Confirmation(
             value.item,
-            "confirmed",
+            "unconfirmed" if key == unconfirmed_item else "confirmed",
             value.tool_version,
             value.image_digest,
             ("0" * 64,),
@@ -169,8 +169,11 @@ def _approval_config(*, omit_default: bool = False) -> Config:
     )
 
 
-def test_config_approval_blocks_unconfirmed_items() -> None:
+def test_config_approval_blocks_unconfirmed_items(monkeypatch: pytest.MonkeyPatch) -> None:
     _, repo = valid_task()
+    monkeypatch.setattr(
+        approval, "load_config", lambda _repo, _commit: _approval_config(unconfirmed_item="I")
+    )
     result = approval.approve(repo, repo.commit, "config", current_from=1)
     assert isinstance(result, approval.ApprovalRejected)
     assert any(error.field.startswith("confirmations.") for error in result.errors)

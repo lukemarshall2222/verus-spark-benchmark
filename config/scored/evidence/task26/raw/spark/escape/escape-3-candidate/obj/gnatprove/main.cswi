@@ -1,0 +1,9 @@
+20261223053657
+-c
+-x
+ada
+-gnatA
+-gnat2022
+-gnata
+-gnatc
+-gnates=/tmp/task26-spark-_lk4kvm1/escape/escape-3-candidate/obj/gnatprove/dc0ea751.tmp

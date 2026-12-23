@@ -1,0 +1,15 @@
+version = "2"
+tool = "spark"
+confirmation = "J"
+
+[[kinds]]
+kind = "GNATprove Skip_Flow_And_Proof annotation"
+confirmed = true
+
+[[kinds]]
+kind = "GNATprove Skip_Proof annotation"
+confirmed = true
+
+[[kinds]]
+kind = "imported subprogram with contract and no body"
+confirmed = true

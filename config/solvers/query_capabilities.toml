@@ -1,0 +1,18 @@
+version = "2"
+confirmation = "P"
+
+[solvers.altergo]
+query_format = "polymorphic-smtlib2"
+seed_support = false
+
+[solvers.cvc5]
+query_format = "smtlib2"
+seed_support = true
+
+[solvers.verus_z3]
+query_format = "smtlib2"
+seed_support = true
+
+[solvers.z3]
+query_format = "smtlib2"
+seed_support = true

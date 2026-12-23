@@ -1,0 +1,1 @@
+bad.adb:3:58: error: writable actual for "X" overlaps with actual for "Y"

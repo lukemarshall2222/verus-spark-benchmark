@@ -1,0 +1,9 @@
+20261223053700
+-c
+-x
+ada
+-gnatA
+-gnat2022
+-gnata
+-gnatc
+-gnates=/tmp/task26-spark-_lk4kvm1/exit/exit-unproved/obj/gnatprove/8e7cec89.tmp

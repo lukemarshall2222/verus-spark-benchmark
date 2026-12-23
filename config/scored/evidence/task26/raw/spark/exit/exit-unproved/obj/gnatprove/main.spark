@@ -1,0 +1,118 @@
+{
+  "assumptions": [
+  ],
+  "entities": {
+    " 1": {
+      "name": "Main",
+      "sloc": [
+        {
+          "column": 11,
+          "file": "main.adb",
+          "line": 1
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "check_tree": {
+      },
+      "col": 11,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 1,
+      "message": {
+        "text": "all paths in \"Main\" raise exceptions or do not terminate normally"
+      },
+      "msg_id": 0,
+      "rule": "MISSING_RETURN",
+      "severity": "high",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+    {
+      "check_col": 41,
+      "check_file": "main.adb",
+      "check_line": 1,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Unknown\n(sat)",
+              "steps": 1,
+              "time": 6.69900000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 41,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "prover",
+      "line": 1,
+      "message": {
+        "text": "assertion might fail"
+      },
+      "msg_id": 1,
+      "rule": "VC_ASSERT",
+      "severity": "medium",
+      "unproved_status": {
+        "status": "gave_up"
+      }
+    }
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 1.72999993083067E-04,
+      "gnatwhy3.init": 2.13553994894028E-01,
+      "gnatwhy3.register_vcs": 1.80999006261118E-04,
+      "gnatwhy3.run_vcs": 1.99900000552589E-06,
+      "gnatwhy3.save_session": 2.26000003749505E-04,
+      "gnatwhy3.schedule_vcs": 1.77099904976785E-03,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 1.18998999823816E-04,
+      "gnatwhy3.transformations.detect_polymorphism": 9.00000031833770E-06,
+      "gnatwhy3.transformations.discriminate_if_poly": 0.00000000000000E+00,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 1.80000006366754E-05,
+      "gnatwhy3.transformations.eliminate_builtin": 8.80000006873161E-05,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 2.09989993891213E-05,
+      "gnatwhy3.transformations.eliminate_epsilon": 1.42000004416332E-04,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 1.89990005310392E-05,
+      "gnatwhy3.transformations.eliminate_inductive": 1.80000006366754E-05,
+      "gnatwhy3.transformations.eliminate_literal": 1.99990008695750E-05,
+      "gnatwhy3.transformations.eliminate_projections_sums": 3.99989985453431E-05,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 9.99000008050643E-07,
+      "gnatwhy3.transformations.inline_trivial": 7.22998986020684E-04,
+      "gnatwhy3.transformations.remove_unused": 5.70000011066440E-05,
+      "gnatwhy3.transformations.simplify_formula": 1.80000006366754E-05,
+      "gnatwhy3.transformations.split_goal_wp_conj": 1.17000003228895E-04
+    },
+    "global": {
+      "flow analysis": 1.92000006791204E-04,
+      "globals (advanced)": 1.00999997812323E-04,
+      "globals (basic)": 1.57999995280989E-04,
+      "init_why_sections": 2.55999999353662E-04,
+      "marking": 5.29999997525010E-05,
+      "properties (advanced)": 1.99999994947575E-05,
+      "translation of standard": 9.05000022612512E-04
+    }
+  },
+  "warn_error": [
+  ]
+}

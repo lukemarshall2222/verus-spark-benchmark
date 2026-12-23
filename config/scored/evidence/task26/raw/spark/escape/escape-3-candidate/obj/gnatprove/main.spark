@@ -1,0 +1,193 @@
+{
+  "assumptions": [
+    {
+      "assumptions": [
+        {
+          "arg": 2,
+          "predicate": "CLAIM_POST"
+        },
+        {
+          "arg": 2,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 2,
+          "predicate": "CLAIM_AORTE"
+        }
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_AORTE"
+      }
+    }
+  ],
+  "entities": {
+    " 1": {
+      "name": "Main",
+      "sloc": [
+        {
+          "column": 11,
+          "file": "main.adb",
+          "line": 2
+        }
+      ]
+    },
+    " 2": {
+      "name": "Trusted.False_Claim",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "trusted.ads",
+          "line": 2
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "check_tree": {
+      },
+      "col": 11,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 2,
+      "message": {
+        "text": "all paths in \"Main\" raise exceptions or do not terminate normally"
+      },
+      "msg_id": 0,
+      "rule": "MISSING_RETURN",
+      "severity": "high",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+    {
+      "check_col": 4,
+      "check_file": "main.adb",
+      "check_line": 5,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 5.71900000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 4,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "prover",
+      "line": 5,
+      "message": {
+        "text": "assertion proved (CVC5: 1 VC in max 0.0 seconds and 1 step)"
+      },
+      "msg_id": 1,
+      "rule": "VC_ASSERT",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 1,
+          "max_steps": 1,
+          "max_time": 5.71900000795722E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 2.03000003239140E-04,
+      "gnatwhy3.init": 2.16691002249718E-01,
+      "gnatwhy3.register_vcs": 4.18998999521136E-04,
+      "gnatwhy3.run_vcs": 1.99900000552589E-06,
+      "gnatwhy3.save_session": 3.75000003259629E-04,
+      "gnatwhy3.schedule_vcs": 1.73000001814216E-03,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 1.20999000500888E-04,
+      "gnatwhy3.transformations.detect_polymorphism": 7.99900044512469E-06,
+      "gnatwhy3.transformations.discriminate_if_poly": 0.00000000000000E+00,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 1.70000002981396E-05,
+      "gnatwhy3.transformations.eliminate_builtin": 8.70000003487803E-05,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 1.99990008695750E-05,
+      "gnatwhy3.transformations.eliminate_epsilon": 1.59989995154319E-05,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 1.80000006366754E-05,
+      "gnatwhy3.transformations.eliminate_inductive": 1.59989995154319E-05,
+      "gnatwhy3.transformations.eliminate_literal": 1.89990005310392E-05,
+      "gnatwhy3.transformations.eliminate_projections_sums": 3.70000016118865E-05,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 0.00000000000000E+00,
+      "gnatwhy3.transformations.inline_trivial": 8.47999006509781E-04,
+      "gnatwhy3.transformations.remove_unused": 1.69000006280839E-04,
+      "gnatwhy3.transformations.simplify_formula": 1.70000002981396E-05,
+      "gnatwhy3.transformations.split_goal_wp_conj": 2.49000004259869E-04
+    },
+    "global": {
+      "flow analysis": 1.38000003062189E-04,
+      "globals (advanced)": 1.40999996801838E-04,
+      "globals (basic)": 1.65999997989275E-04,
+      "init_why_sections": 3.42999992426485E-04,
+      "marking": 1.06999999843538E-04,
+      "properties (advanced)": 2.90000007225899E-05,
+      "translation of standard": 9.23999992664903E-04
+    }
+  },
+  "warn_error": [
+    {
+      "check_tree": {
+      },
+      "col": 11,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 4,
+      "message": {
+        "arguments": [
+          "False_Claim"
+        ],
+        "text": "no Global contract available for {0} [assumed-global-null]"
+      },
+      "rule": "assumed-global-null",
+      "severity": "warning",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 11,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 4,
+      "message": {
+        "arguments": [
+          "False_Claim"
+        ],
+        "text": "no Always_Terminates aspect available for {0} [assumed-always-terminates]"
+      },
+      "rule": "assumed-always-terminates",
+      "severity": "warning",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ]
+}

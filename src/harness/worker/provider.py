@@ -368,10 +368,12 @@ class ScoredWorkerProvider:
             )
         if not argv or not cpuset:
             raise ValueError("scored image execution requires argv and a fixed cpuset")
+        interactive = ("--interactive",) if stdin is not None else ()
         result = self._invoke_scored(
             (
                 "run",
                 "--rm",
+                *interactive,
                 "--network=none",
                 "--platform",
                 "linux/arm64",

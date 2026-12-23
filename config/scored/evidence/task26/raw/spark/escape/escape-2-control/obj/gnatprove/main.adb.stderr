@@ -1,0 +1,11 @@
+ high: all paths in "Main" raise exceptions or do not terminate normally
+--> main.adb:1:11
+    1 |    procedure Main with SPARK_Mode is
+      |              ^~~~
+
+ medium: assertion might fail
+--> main.adb:3:04
+    3 |       pragma Assert (False);
+      |       ^~~~~~~~~~~~~~~~~~~~
+      + provers gave up before completing the proof
+

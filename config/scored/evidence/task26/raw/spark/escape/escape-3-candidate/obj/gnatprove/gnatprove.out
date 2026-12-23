@@ -1,0 +1,46 @@
+date               : 2026-12-23T05:36:57Z
+gnatprove version  : FSF 16.2.0
+host               : Linux 64 bits
+command line       : gnatprove -Pfixture.gpr -U -f -k --mode=all --prover=cvc5 --steps=100000 --timeout=10 --memlimit=1024 --proof=per_check:lazy --counterexamples=off --proof-warnings=off -j6 --output-header --report=statistics --checks-as-errors=on
+ Proof_Switches attribute:
+
+
+=========================
+Summary of SPARK analysis
+=========================
+
+--------------------------------------------------------------------------------
+SPARK Analysis results        Total      Flow     Provers   Justified   Unproved
+--------------------------------------------------------------------------------
+Data Dependencies                 .         .           .           .          .
+Flow Dependencies                 .         .           .           .          .
+Initialization                    .         .           .           .          .
+Non-Aliasing                      .         .           .           .          .
+Run-time Checks                   .         .           .           .          .
+Assertions                        1         .    1 (CVC5)           .          .
+Functional Contracts              .         .           .           .          .
+LSP Verification                  .         .           .           .          .
+Termination                       .         .           .           .          .
+Concurrency                       .         .           .           .          .
+--------------------------------------------------------------------------------
+Total                             1         .    1 (100%)           .          .
+
+
+max steps used for successful proof: 1
+
+============================
+Most difficult proved checks
+============================
+
+No check found with max time greater than 1 second
+
+========================
+Detailed analysis report
+========================
+
+Analyzed 2 units
+in unit main, 1 subprograms and packages out of 1 analyzed
+  Main at main.adb:2 flow analyzed (0 errors, 1 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+in unit trusted, 1 subprograms and packages out of 2 analyzed
+  Trusted at trusted.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Trusted.False_Claim at trusted.ads:2 skipped; body is SPARK_Mode => Off

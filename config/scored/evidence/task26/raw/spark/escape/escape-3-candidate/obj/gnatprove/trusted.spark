@@ -1,0 +1,58 @@
+{
+  "assumptions": [
+  ],
+  "entities": {
+    " 1": {
+      "name": "Trusted",
+      "sloc": [
+        {
+          "column": 9,
+          "file": "trusted.ads",
+          "line": 1
+        }
+      ]
+    },
+    " 2": {
+      "name": "Trusted.False_Claim",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "trusted.ads",
+          "line": 2
+        }
+      ]
+    }
+  },
+  "flow": [
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all",
+    " 2": "spec"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 2": {
+      "gnat2why.vc_generation": 1.23999998322688E-04
+    },
+    "global": {
+      "flow analysis": 1.16000002890360E-04,
+      "globals (advanced)": 6.90000015310943E-05,
+      "globals (basic)": 8.09999983175658E-05,
+      "init_why_sections": 3.72000009519979E-04,
+      "marking": 3.40000005962793E-05,
+      "properties (advanced)": 1.10000000859145E-05,
+      "translation of standard": 1.49199995212257E-03
+    }
+  },
+  "warn_error": [
+  ]
+}

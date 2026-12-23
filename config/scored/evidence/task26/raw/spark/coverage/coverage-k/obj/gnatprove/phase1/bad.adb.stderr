@@ -1,0 +1,5 @@
+ error: writable actual for "X" overlaps with actual for "Y"
+--> bad.adb:3:58
+    3 |    procedure Also_Broken is A : Integer := 0; begin Broken (A, A); end Also_Broken;
+      |                                                             ^
+

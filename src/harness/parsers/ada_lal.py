@@ -286,7 +286,7 @@ def _elements(
             qualified = _qualified_name(node)
             lowered = _text(node).casefold()
             if "function" in lowered and (
-                "ghost" in lowered or "expressionfunction" in class_name.casefold()
+                "ghost" in lowered or "exprfunction" in class_name.casefold()
             ):
                 kind = "spec_function"
             else:

@@ -1,0 +1,101 @@
+schema_version = 1
+task = "26"
+status = "confirmed"
+recorded_at = "2026-12-23T05:37:13Z"
+execution_profile = "ordinary"
+timing_comparability = "benchmark-comparable"
+timing_use = "functional-adapter-confirmation-only"
+confirmation_timing_is_benchmark_timing = false
+run_purpose = "functional_adapter_confirmation"
+controller_load_policy = "functional-adapter-confirmation"
+controller_load_maximum_1m = "32.00"
+controller_load_maximum_5m = "32.00"
+ordinary_scored_load_maximum_1m = "8.00"
+ordinary_scored_load_maximum_5m = "8.00"
+platform = "linux/arm64"
+podman_connection = "scbench-study-root"
+hardware_manifest_id = "mac16-7-m4pro-scbench-study-v1"
+old_hardware_manifest_content_hash = "b9934994b1ffcb067403dc682a0d959a95fbd2fb025cb977797fdec6103fc590"
+hardware_manifest_content_hash = "9b6a4b9d3f428c48e724743aaa88ead96bf330791f637f666331498651920488"
+policy_amendment_content_hash = "4736b852c8e8fff0f6b24a9def8159649199ba4d9ff0a0d68ffaa7665ba514fc"
+confirmation_evidence_sha256 = "780429f9beb35c9e4a22cb0265dc8149d4a1ae8e84cb9f84a978105a0f9f7b83"
+raw_artifact_count = 278
+
+[hardware_observation]
+controller_load_1m = "21.97"
+controller_load_5m = "24.53"
+controller_load_15m = "26.80"
+fixed_cpuset = "0-5"
+network = "none"
+architecture = "arm64"
+emulation = "none"
+
+[images.spark]
+platform_manifest_digest = "sha256:8a55e8bc3ed314f4a1c749e64513a331333873136c956c7beafe18a7b655f047"
+
+[images.verus]
+platform_manifest_digest = "sha256:95c27b694e2194526597ec9fd2f43354856f843d7813b9d55cf2d20a8a506311"
+
+[versions]
+gnatprove = "FSF 16.2.0"
+gnatformat = "26.0 (20260415)"
+libadalang = "26.0.0"
+verus = "0.2026.12.06.d8ac11a"
+verusfmt = "0.7.5"
+verus_syn = "0.0.0-2026-12-06-0432"
+
+[confirmations.I]
+status = "confirmed"
+spark_checked_files = 12
+verus_checked_files = 9
+repeatable = true
+idempotent = true
+
+[confirmations.J]
+status = "confirmed"
+spark_confirmed_candidates = 3
+verus_confirmed_candidates = 4
+escape_hatch_list_version = "2"
+
+[confirmations.K]
+status = "confirmed"
+spark_success = 0
+spark_unproved_checks_as_errors_off = 0
+spark_unproved_checks_as_errors_on = 1
+spark_tool_error = 1
+verus_success = 0
+verus_unproved = 1
+verus_tool_error = 1
+output_parsing_required_for_error_disambiguation = true
+exit_status_map_version = "2"
+
+[confirmations.L]
+status = "confirmed"
+qualified_names_unique = true
+complete_semantics = true
+comments_and_whitespace_invariant = true
+ada_case_folded = true
+semantic_changes_detected = true
+
+[confirmations.M]
+status = "confirmed"
+verus_outside_occurrences = 1
+verus_zero_goal_unit_covered = true
+spark_mode_off_span_excluded = true
+spark_incomplete_subprogram_occurrences = 2
+spark_k_continues_other_units = false
+spark_zero_goal_unit_covered = false
+observed_deviation = "GNATprove -k stopped during Global-contract generation for the ownership-error unit; no other unit was analyzed and no .spark/SARIF cross-check artifact was emitted."
+
+[confirmations.P]
+status = "confirmed"
+spark_primary_solvers = ["cvc5", "z3", "altergo"]
+cvc5_query_format = "smtlib2"
+cvc5_seed_support = true
+z3_query_format = "smtlib2"
+z3_seed_support = true
+altergo_query_format = "polymorphic-smtlib2"
+altergo_seed_support = false
+verus_z3_query_format = "smtlib2"
+verus_z3_seed_support = true
+query_capabilities_version = "2"
