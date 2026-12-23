@@ -723,25 +723,25 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - `src/harness/confirm/exp_o.py`: for each bundled prover, save and replay the query under the recorded command and limits, confirm the result, and record the query format per Solver
     - _Requirements: 27.6, 27.7, 29.16, 16.15_
 
-- [ ] 25. Run the confirmation experiments for the Verus adapter
+- [x] 25. Run the confirmation experiments for the Verus adapter
   - All sub-tasks require an independently built and locked Verus native `linux/arm64` scored image, selected by platform-manifest digest, and an exact match to the approved Apple Silicon macOS controller plus Podman/libkrun Linux ARM64 Scored_Hardware_Identity_Manifest (markers `container`, `hardware_class`). They depend on 24.1–24.3 and the complete Verus closure. Development-profile artifacts remain unscored and cannot set a confirmation to `confirmed`.
-  - [ ] 25.1 Confirm the Verus invocation
+  - [x] 25.1 Confirm the Verus invocation
     - `src/harness/confirm/exp_verus_invocation.py`: record the effective settings, the rlimit scaling constant, and the `--output-json` schema from a fixture, and whether `--num-threads 1` is needed for reproducible per-Solver timing
     - _Requirements: 6.4, 6.7_
 
-  - [ ] 25.2 Confirm item E: function granularity and goal attribution
+  - [x] 25.2 Confirm item E: function granularity and goal attribution
     - `src/harness/confirm/exp_e.py`: record the per-function success mapping and function-path form; on the module-level fixture, record whether any obligation is reported outside `func-details` functions and set the module-level call-graph node flag
     - _Requirements: 11.21, 11.22, 11.24_
 
-  - [ ] 25.3 Confirm item G: Verus Z3 as a separate process
+  - [x] 25.3 Confirm item G: Verus Z3 as a separate process
     - `src/harness/confirm/exp_g.py`: measure the Z3 child's CPU through 20.2 and 20.3, compare it with Verus's reported SMT time, and record availability and the chosen source
     - _Requirements: 13.6, 13.12_
 
-  - [ ] 25.4 Confirm item H: per-assertion results for Runtime_Check_Goals
+  - [x] 25.4 Confirm item H: per-assertion results for Runtime_Check_Goals
     - `src/harness/confirm/exp_h.py`: on the overflow, bounds, and unwrap fixture under `--output-json --multiple-errors=<n>`, record whether every runtime-check obligation is enumerable with a status, and set the availability flag
     - _Requirements: 18.12, 18.13_
 
-  - [ ] 25.5 Confirm item N: Verus query capture, splitting, and replay
+  - [x] 25.5 Confirm item N: Verus query capture, splitting, and replay
     - `src/harness/confirm/exp_n.py`: capture `--log smt`, split per `check-sat` with 18.6, replay each query with 18.7 under the same limits, confirm the results match Verus's, and record the split rule, option set, and rlimit scaling
     - _Requirements: 27.4, 27.5, 35.3_
 

@@ -1441,6 +1441,53 @@
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1797978046006
       }
+    ],
+    "25. Run the confirmation experiments for the Verus adapter": [
+      {
+        "executionId": "5fd9393f-de11-444a-80d9-75172455182c",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797990649244
+      },
+      {
+        "executionId": "5fd9393f-de11-444a-80d9-75172455182c",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797998478196
+      }
+    ],
+    "25.1 Confirm the Verus invocation": [
+      {
+        "executionId": "5fd9393f-de11-444a-80d9-75172455182c",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797998476776
+      }
+    ],
+    "25.2 Confirm item E: function granularity and goal attribution": [
+      {
+        "executionId": "5fd9393f-de11-444a-80d9-75172455182c",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797998477081
+      }
+    ],
+    "25.3 Confirm item G: Verus Z3 as a separate process": [
+      {
+        "executionId": "5fd9393f-de11-444a-80d9-75172455182c",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797998477451
+      }
+    ],
+    "25.4 Confirm item H: per-assertion results for Runtime_Check_Goals": [
+      {
+        "executionId": "5fd9393f-de11-444a-80d9-75172455182c",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797998477789
+      }
+    ],
+    "25.5 Confirm item N: Verus query capture, splitting, and replay": [
+      {
+        "executionId": "5fd9393f-de11-444a-80d9-75172455182c",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1797998478141
+      }
     ]
   }
 }
