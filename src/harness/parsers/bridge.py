@@ -266,6 +266,9 @@ class _Bridge:
                 str(value["role"]),
                 _span(cast(Mapping[str, object], value["span"])),
                 str(value["qualified_name"]),
+                cast(int | None, value.get("first_column")),
+                cast(int | None, value.get("last_column")),
+                cast(str | None, value.get("protection_reason")),
             )
             for value in cast(Sequence[Mapping[str, object]], raw["bindings"])
         )
@@ -295,6 +298,13 @@ class _Bridge:
                     for edge in cast(Sequence[Mapping[str, object]], value["dependencies"])
                 ),
                 tuple(str(item) for item in cast(Sequence[object], value["fixed_positions"])),
+                {
+                    str(name): _span(span)
+                    for name, span in cast(
+                        Mapping[str, Mapping[str, object]],
+                        value.get("declaration_spans", {}),
+                    ).items()
+                },
             )
             for value in cast(Sequence[Mapping[str, object]], raw["regions"])
         )

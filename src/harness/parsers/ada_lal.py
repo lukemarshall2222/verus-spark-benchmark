@@ -67,6 +67,11 @@ def _column(value: Any) -> int:
     return int(raw or 1)
 
 
+def _end_column(value: Any) -> int:
+    raw = getattr(getattr(getattr(value, "sloc_range", None), "end", None), "column", 1)
+    return int(raw or 1)
+
+
 def _span(file: str, value: Any) -> dict[str, object]:
     return {
         "file": file,
@@ -489,43 +494,105 @@ def _bindings(nodes: Sequence[_Node]) -> list[dict[str, object]]:
         name = _text(node)
         if not name:
             continue
-        result.append(
-            {
-                "binding_id": qualified,
-                "name": name,
-                "role": role,
-                "span": _span(item.file, node),
-                "qualified_name": qualified,
-            }
+        protection_reason: str | None = None
+        owner = _nearest(
+            node, lambda value: any(part in _class_name(value) for part in ("Decl", "Body"))
         )
+        if owner is not None and "overriding" in _text(owner).casefold():
+            protection_reason = "Ada overriding of a primitive"
+        record: dict[str, object] = {
+            "binding_id": qualified,
+            "name": name,
+            "role": role,
+            "span": _span(item.file, node),
+            "qualified_name": qualified,
+            "first_column": _column(node),
+            "last_column": _end_column(node),
+        }
+        if protection_reason is not None:
+            record["protection_reason"] = protection_reason
+        result.append(record)
     return result
 
 
+def _is_region_node(node: Any) -> bool:
+    return any(
+        part in _class_name(node) for part in ("DeclarativePart", "PublicPart", "PrivatePart")
+    )
+
+
+def _declaration_owner(node: Any) -> Any | None:
+    current = node
+    while current is not None:
+        class_name = _class_name(current)
+        if any(
+            part in class_name
+            for part in (
+                "BasicDecl",
+                "SubpDecl",
+                "TypeDecl",
+                "ObjectDecl",
+                "PackageDecl",
+                "ExprFunction",
+            )
+        ):
+            return current
+        current = getattr(current, "parent", None)
+    return None
+
+
 def _regions(nodes: Sequence[_Node]) -> list[dict[str, object]]:
-    bindings = _bindings(nodes)
     result: list[dict[str, object]] = []
     for item in nodes:
-        node = item.value
-        if not any(
-            part in _class_name(node) for part in ("DeclarativePart", "PublicPart", "PrivatePart")
-        ):
+        region = item.value
+        if not _is_region_node(region):
             continue
-        first, last = _line(node, "start"), _line(node, "end")
-        declarations = [
-            str(binding["qualified_name"])
-            for binding in bindings
-            if binding["role"] == "declaration"
-            and isinstance(binding["span"], dict)
-            and first <= int(binding["span"]["first_line"]) <= last
-        ]
-        unique = tuple(dict.fromkeys(declarations))
+        owners: dict[str, Any] = {}
+        for candidate in nodes:
+            if candidate.file != item.file:
+                continue
+            owner = _declaration_owner(candidate.value)
+            if owner is None or _nearest(owner, _is_region_node) is not region:
+                continue
+            name = _qualified_name(owner)
+            owners.setdefault(name, owner)
+        declarations = tuple(
+            name
+            for name, _owner in sorted(
+                owners.items(), key=lambda value: (_line(value[1], "start"), _column(value[1]))
+            )
+        )
+        if not declarations:
+            continue
+        owner_names = {id(owner): name for name, owner in owners.items()}
+        dependencies: set[tuple[str, str]] = set()
+        for candidate in nodes:
+            if candidate.file != item.file:
+                continue
+            owner = _declaration_owner(candidate.value)
+            declaration = owner_names.get(id(owner)) if owner is not None else None
+            if declaration is None:
+                continue
+            referenced = _referenced_decl(candidate.value)
+            referenced_owner = _declaration_owner(referenced) if referenced is not None else None
+            depends_on = (
+                owner_names.get(id(referenced_owner)) if referenced_owner is not None else None
+            )
+            if depends_on is not None and depends_on != declaration:
+                dependencies.add((declaration, depends_on))
         result.append(
             {
-                "region_id": f"{item.file}:{first}:{last}",
-                "span": _span(item.file, node),
-                "declarations": list(unique),
-                "dependencies": [],
+                "region_id": f"{item.file}:{_line(region, 'start')}:{_line(region, 'end')}",
+                "span": _span(item.file, region),
+                "declarations": list(declarations),
+                "dependencies": [
+                    {"declaration": declaration, "depends_on": depends_on}
+                    for declaration, depends_on in sorted(dependencies)
+                ],
                 "fixed_positions": [],
+                "declaration_spans": {
+                    name: _span(item.file, owners[name]) for name in declarations
+                },
             }
         )
     return result

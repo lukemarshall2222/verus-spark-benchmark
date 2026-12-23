@@ -170,7 +170,10 @@
         "name": {"type": "string", "minLength": 1},
         "role": {"enum": ["declaration", "reference"]},
         "span": {"$ref": "#/$defs/span"},
-        "qualified_name": {"type": "string", "minLength": 1}
+        "qualified_name": {"type": "string", "minLength": 1},
+        "first_column": {"type": "integer", "minimum": 1},
+        "last_column": {"type": "integer", "minimum": 1},
+        "protection_reason": {"type": "string", "minLength": 1}
       }
     },
     "region": {
@@ -182,7 +185,11 @@
         "span": {"$ref": "#/$defs/span"},
         "declarations": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
         "dependencies": {"type": "array", "items": {"$ref": "#/$defs/dependency"}},
-        "fixed_positions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+        "fixed_positions": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "declaration_spans": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/$defs/span"}
+        }
       }
     },
     "dependency": {

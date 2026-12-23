@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
 from harness.spec.elements import SourceSpan, SpecElement
@@ -45,13 +45,21 @@ class ParserConstruct:
 
 @dataclass(frozen=True, slots=True)
 class ParserBinding:
-    """A declaration or reference and its stable declaration identity."""
+    """A declaration or reference and its stable declaration identity.
+
+    Mutation helpers require the one-based first column to make a binding-aware
+    edit. Older helpers may omit it; the mutation engine then accepts only an
+    unambiguous identifier occurrence on that source line.
+    """
 
     binding_id: str
     name: str
     role: str
     span: SourceSpan
     qualified_name: str
+    first_column: int | None = None
+    last_column: int | None = None
+    protection_reason: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,6 +71,7 @@ class ParserRegion:
     declarations: tuple[str, ...]
     dependencies: tuple[tuple[str, str], ...]
     fixed_positions: tuple[str, ...] = ()
+    declaration_spans: Mapping[str, SourceSpan] = field(default_factory=dict)
 
 
 class SpecElementExtractor(Protocol):

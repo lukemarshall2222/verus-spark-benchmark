@@ -124,7 +124,7 @@ def _source_family(family: str) -> bool:
 
 
 def _proved_result(result: str) -> bool:
-    return result.lower() in {"proved", "valid", "sat_proved", "success"}
+    return result.lower() in {"unsat", "proved", "valid", "sat_proved", "success"}
 
 
 def query_goal_decisions(run: MutatedRun) -> tuple[GoalDecision, ...]:
