@@ -1553,6 +1553,58 @@
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1798004344782
       }
+    ],
+    "27. Checkpoint - Ensure all tests pass, including the final scored native Linux ARM64 and Hardware_Class suites": [
+      {
+        "executionId": "cedecf49-5f9c-49d7-9ddb-0d2d9ae14a25",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798036176846
+      },
+      {
+        "executionId": "cedecf49-5f9c-49d7-9ddb-0d2d9ae14a25",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798036606916
+      }
+    ],
+    "28. Implement the Scheduler": [
+      {
+        "executionId": "cedecf49-5f9c-49d7-9ddb-0d2d9ae14a25",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798036613688
+      },
+      {
+        "executionId": "cedecf49-5f9c-49d7-9ddb-0d2d9ae14a25",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798037701478
+      }
+    ],
+    "28.1 Implement jobs, priorities, and the live queue": [
+      {
+        "executionId": "cedecf49-5f9c-49d7-9ddb-0d2d9ae14a25",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798037700673
+      }
+    ],
+    "28.2 Implement the capacity model and backpressure": [
+      {
+        "executionId": "cedecf49-5f9c-49d7-9ddb-0d2d9ae14a25",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798037700879
+      }
+    ],
+    "28.3 Implement the scored-VM worker": [
+      {
+        "executionId": "cedecf49-5f9c-49d7-9ddb-0d2d9ae14a25",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798037701074
+      }
+    ],
+    "28.4 Write unit tests for the Scheduler": [
+      {
+        "executionId": "cedecf49-5f9c-49d7-9ddb-0d2d9ae14a25",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798037701374
+      }
     ]
   }
 }

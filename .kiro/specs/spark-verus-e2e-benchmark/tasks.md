@@ -771,24 +771,24 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - `src/harness/confirm/exp_p.py`: for each Solver in the SPARK Primary set and for Verus's Z3, record the query format and whether it accepts a seed, using the results of 24.10 and 25.5
     - _Requirements: 27.7, 27.8, 27.13, 29.16_
 
-- [ ] 27. Checkpoint - Ensure all tests pass, including the final scored native Linux ARM64 and Hardware_Class suites
+- [x] 27. Checkpoint - Ensure all tests pass, including the final scored native Linux ARM64 and Hardware_Class suites
   - Ensure all tests pass, ask the user if questions arise. Task 23 development evidence remains unscored and unconfirmed. Tasks 24–26 must use independently built native `linux/arm64` scored image locks and the approved, reviewed Apple Silicon macOS controller plus Podman/libkrun Linux ARM64 Scored_Hardware_Identity_Manifest. Only exact-matching ordinary-profile results may set confirmations to `status = "confirmed"`; incomplete licensed or external closures remain explicit blockers.
 
-- [ ] 28. Implement the Scheduler
-  - [ ] 28.1 Implement jobs, priorities, and the live queue
+- [x] 28. Implement the Scheduler
+  - [x] 28.1 Implement jobs, priorities, and the live queue
     - `src/harness/scheduler/jobs.py` and `scheduler.py`: job kinds and priorities 1 to 6 from the design (scored runs and Pre_Repair runs; Z3_Only re-runs; query archiving, Mutated_Runs, then Solver_Version_Change runs; Performance_Batches; Change_Request application; reproductions); `enqueue`, `next_for_host`, `start`, `complete`, `abandon`, each updating the queue row and appending one JobEvent with the produced record on finish or the reason on abandon; `depends_on` ordering (the Requirement 31.12 Verification_Run before the Pre_Repair run)
     - Capacity rules: one timed measurement job in the scored VM; a Performance_Batch reserves the VM; every dispatch requires an exact approved hardware-manifest match, AC power, passing thermal/load checks, guest cgroup v2, and the declared fixed cpuset; Participant invocations use the guest but are not timed measurements; retain the existing no-retry policy for scored measurements.
     - _Requirements: 8.9, 31.1, 31.12, 32.6_
 
-  - [ ] 28.2 Implement the capacity model and backpressure
+  - [x] 28.2 Implement the capacity model and backpressure
     - `src/harness/scheduler/capacity.py::capacity(cfg)`: run counts and scored-VM hours from the configured terms, including thermal/load-policy pauses, and queue-depth thresholds that preserve commit throughput with one timed job in the VM
     - _Requirements: 9.11, 10.1_
 
-  - [ ] 28.3 Implement the scored-VM worker
+  - [x] 28.3 Implement the scored-VM worker
     - `src/harness/scheduler/worker.py::run_worker(vm)`: verify the approved manifest and scored-VM reservation, reserve the next job, dispatch it to the Runner, and complete or abandon it with the produced record
     - _Requirements: 8.1, 8.13_
 
-  - [ ] 28.4 Write unit tests for the Scheduler
+  - [x] 28.4 Write unit tests for the Scheduler
     - Priority order, scored-VM exclusivity for batches, one timed job in the VM, manifest-check refusal, thermal/load pause behavior, retry policy, JobEvent history, and the design's worked capacity example (about 823 VM-hours with A1–A12)
     - _Requirements: 31.1, 32.6_
 
