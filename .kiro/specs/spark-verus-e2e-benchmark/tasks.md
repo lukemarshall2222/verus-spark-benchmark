@@ -792,40 +792,40 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - Priority order, scored-VM exclusivity for batches, one timed job in the VM, manifest-check refusal, thermal/load pause behavior, retry policy, JobEvent history, and the design's worked capacity example (about 823 VM-hours with A1–A12)
     - _Requirements: 31.1, 32.6_
 
-- [ ] 29. Implement the mutation engine
-  - [ ] 29.1 Implement scope-aware identifier renaming
+- [x] 29. Implement the mutation engine
+  - [x] 29.1 Implement scope-aware identifier renaming
     - `src/harness/mutation/source_rename.py::mutate_rename(solution, resolver, seed)`: renamable set from the resolver's bindings, excluding names referenced by Test_Drivers or Build_Files, compilation-unit and package names bound to file names, and names whose binding crosses the Solution_Version boundary (vstd, Ada/SPARK libraries, library trait impl methods, overridings of library primitives); seeded draw; fresh names avoid every visible name, including Ada case-insensitive collisions, overload sets, and hiding; the map applies to declarations and every reference, including Specification_Elements; empty set → `MutationNotRun("no renamable declaration")`
     - _Requirements: 27.3, 27.11, 27.14, 27.18, 28.2_
 
-  - [ ] 29.2 Implement dependency-respecting declaration reordering
+  - [x] 29.2 Implement dependency-respecting declaration reordering
     - `src/harness/mutation/source_reorder.py::mutate_reorder(solution, regions, seed)`: Ada legal orders are topological orders of each declarative region's dependency graph; Rust/Verus orders are any item order within a module except `macro_rules!` positions; seeded randomized topological sort redrawn while equal to the original; no second legal order → `MutationNotRun("no second legal order")`; permutation recorded
     - _Requirements: 27.3, 27.11, 27.14, 27.18_
 
-  - [ ] 29.3 Write property test for renaming invertibility
+  - [x] 29.3 Write property test for renaming invertibility
     - **Property 20: Identifier renaming is invertible and binding-preserving**
     - **Validates: Requirements 28.2, 27.14**
     - `tests/property/test_p20_renaming.py` (markers `libadalang`, `verus_helper`): generated fixture Solutions run through the real resolver in-process; the inverse map restores the original token sequence and the binding graphs agree under the map
 
-  - [ ] 29.4 Implement Query_Mutations
+  - [x] 29.4 Implement Query_Mutations
     - `src/harness/mutation/query.py`: symbol renaming, assertion shuffling, and Solver seed change applied to all saved queries of the base run in one Mutated_Run, using Mariposa's query rewriting vendored at a pinned commit; applicability per Solver from confirmations O and P (non-SMT-LIB format excludes renaming and shuffling; no seed excludes seed change); excluded Solvers recorded per Proof_Goal; a missing confirmation fact or missing saved queries → MutationNotRun with the reason
     - _Requirements: 27.4, 27.5, 27.7, 27.8, 27.13, 27.14, 27.18_
 
-  - [ ] 29.5 Write property test for mutation regeneration determinism
+  - [x] 29.5 Write property test for mutation regeneration determinism
     - **Property 19: Mutation regeneration determinism**
     - **Validates: Requirements 27.14**
     - `tests/property/test_p19_mutation_regen.py`: regenerate from recorded parameters and compare bytes with the archived mutant for generated sources and SMT-LIB queries
 
-  - [ ] 29.6 Implement Mutated_Run execution
+  - [x] 29.6 Implement Mutated_Run execution
     - `src/harness/mutation/mutated_run.py`: candidate base run is the Primary_Condition Verification_Run on the Reference_Solution_Version, used only when its newest Gate_Decision is Eligible and fully verified; configured counts per kind; Primary_Condition with the base image, settings, and hardware; Mutation family, kind, and parameters recorded; mutated sources and queries archived
     - Source_Mutations compile and run the base Test_Vectors before the Tool; a compile or Test_Vector failure discards the run with its reason and ends it without the Tool; otherwise semantics preservation is recorded as passed
     - Query_Mutations send each goal's mutated query to every applicable Solver of the base Solver set within base limits, recording Solver and version per query and Solvers without a saved query; a seed-change batch includes one default-seed re-run to exactly the same Solvers; Solver_Version_Change runs use the alternate-Solver image, one run per alternate version; Query and Solver_Version_Change runs are semantics-preserving by construction
     - _Requirements: 5.2, 7.2, 27.1, 27.2, 27.5, 27.6, 27.9, 27.10, 27.11, 27.12, 27.15, 27.16, 27.17, 27.19, 27.20, 28.1, 28.3, 28.4, 28.5, 28.6_
 
-  - [ ] 29.7 Write integration tests for Source_Mutations
+  - [x] 29.7 Write integration tests for Source_Mutations
     - Markers `container`, `hardware_class`: the compile and Test_Vector semantics-preservation path on fixture Tasks, a deliberately broken mutant discarded without running the Tool, and scope-aware renaming on the overloaded Ada fixture
     - _Requirements: 28.1, 28.3, 28.4, 28.2_
 
-  - [ ] 29.8 Write unit tests for the mutation engine
+  - [x] 29.8 Write unit tests for the mutation engine
     - Each MutationNotRun reason recorded as a MutationNotRunRecord and never counted as a discard; default-seed re-run Solver set equals the seed-change Solver set
     - _Requirements: 27.18, 27.19_
 

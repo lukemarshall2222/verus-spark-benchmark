@@ -116,6 +116,14 @@
     "17.5 Write property test for re-derivation determinism": {
       "status": "passed",
       "lastRunTimestamp": 1797909885527
+    },
+    "29.5 Write property test for mutation regeneration determinism": {
+      "status": "passed",
+      "lastRunTimestamp": 1798039111865
+    },
+    "29.3 Write property test for renaming invertibility": {
+      "status": "passed",
+      "lastRunTimestamp": 1798039092969
     }
   },
   "executionHistory": {
@@ -1604,6 +1612,74 @@
         "executionId": "cedecf49-5f9c-49d7-9ddb-0d2d9ae14a25",
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1798037701374
+      }
+    ],
+    "29. Implement the mutation engine": [
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798038735236
+      },
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798039529152
+      }
+    ],
+    "29.1 Implement scope-aware identifier renaming": [
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798039526548
+      }
+    ],
+    "29.2 Implement dependency-respecting declaration reordering": [
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798039526898
+      }
+    ],
+    "29.3 Write property test for renaming invertibility": [
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798039527137
+      }
+    ],
+    "29.4 Implement Query_Mutations": [
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798039527450
+      }
+    ],
+    "29.5 Write property test for mutation regeneration determinism": [
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798039527733
+      }
+    ],
+    "29.6 Implement Mutated_Run execution": [
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798039527991
+      }
+    ],
+    "29.7 Write integration tests for Source_Mutations": [
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798039528265
+      }
+    ],
+    "29.8 Write unit tests for the mutation engine": [
+      {
+        "executionId": "2b6a2b9d-dc08-4d53-9131-2e45d03b0dcf",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798039529084
       }
     ]
   }
