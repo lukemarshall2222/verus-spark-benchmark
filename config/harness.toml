@@ -319,13 +319,36 @@ exclude_user_assertions = true
 
 [capacity_model]
 commits_per_solution = 20
+expert_participants_per_tool = 2
+novice_tasks_per_participant = 8
+expert_tasks_per_participant = 12
+spark_solution_fraction = "0.5"
+reference_solution_fraction = "0.5"
+distinct_tasks = 45
+track5_tasks = 38
+high_configuration_tasks = 38
+maintenance_tasks = 8
+change_requests_per_task = 3
+repair_commits_per_request = 5
+performance_inputs_per_task = 3
+high_performance_configurations = 4
+low_performance_configurations = 3
 verification_minutes = "10"
 z3_only_minutes = "8"
 test_vector_minutes = "1"
 performance_launch_minutes = "0.2"
+performance_build_minutes = "1"
 source_discard_rate = "0.05"
 query_discard_rate = "0.01"
+thermal_load_pause_fraction = "0.10"
+reservable_hosts = 1
+calendar_weeks = 12
+calendar_days_per_week = 7
+calendar_hours_per_day = "20"
+queue_buffer_hours = "4"
+queue_resume_fraction = "0.5"
 reference_solutions = 0
+terms_source = "provisional"
 provisional = true
 
 [parsers.spark]

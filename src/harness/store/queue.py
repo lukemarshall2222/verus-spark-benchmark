@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import cast
 
@@ -49,8 +49,14 @@ class SchedulerJob:
 class JobQueue:
     """Mutate operational queue rows only beside an immutable JobEvent append."""
 
-    def __init__(self, service: ResultsStoreService) -> None:
+    def __init__(
+        self,
+        service: ResultsStoreService,
+        *,
+        now_ms: Callable[[], int] | None = None,
+    ) -> None:
         self._service = service
+        self._now_ms = now_ms or service._now_ms
 
     @staticmethod
     def _authorize(auth: AuthContext) -> None:
@@ -99,7 +105,7 @@ class JobQueue:
             "job_kind": job_kind,
             "priority": priority,
             "event": event,
-            "time": self._service._now_ms(),
+            "time": self._now_ms(),
         }
         if host is not None:
             value["host"] = host
@@ -121,11 +127,16 @@ class JobQueue:
         host_affinity: str | None = None,
         exclusive: bool = False,
         retries_allowed: int = 0,
+        retries_used: int = 0,
         job_id: str | None = None,
     ) -> str:
         self._authorize(auth)
+        if retries_allowed < 0 or retries_used < 0 or retries_used > retries_allowed:
+            raise ValueError("invalid retry counters")
         identifier = job_id or str(uuid7())
-        enqueued_at = self._service._now_ms()
+        if identifier in depends_on:
+            raise QueueStateError("a job cannot depend on itself")
+        enqueued_at = self._now_ms()
         normalized_references = decode(encode(references or {}))
         if not isinstance(normalized_references, dict):
             raise TypeError("references must be an object")
@@ -136,12 +147,22 @@ class JobQueue:
             event="enqueued",
         )
         with self._service._storage.transaction() as connection:
+            if depends_on:
+                placeholders = ",".join("?" for _ in depends_on)
+                rows = connection.execute(
+                    f"SELECT job_id FROM job_queue WHERE job_id IN ({placeholders})",
+                    depends_on,
+                ).fetchall()
+                known = {cast(str, row["job_id"]) for row in rows}
+                missing = tuple(dependency for dependency in depends_on if dependency not in known)
+                if missing:
+                    raise QueueStateError("unknown job dependencies: " + ", ".join(missing))
             connection.execute(
                 """INSERT INTO job_queue
                    (job_id, job_kind, priority, timed, host_affinity, exclusive_job,
                     references_json, depends_on_json, enqueued_at, state, reserved_host,
                     retries_allowed, retries_used)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', NULL, ?, 0)""",
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', NULL, ?, ?)""",
                 (
                     identifier,
                     job_kind,
@@ -153,6 +174,7 @@ class JobQueue:
                     encode(list(depends_on)),
                     enqueued_at,
                     retries_allowed,
+                    retries_used,
                 ),
             )
             stored = self._service._append_in_transaction(connection, event)
@@ -204,26 +226,66 @@ class JobQueue:
         self._service._notify((stored,))
 
     def next_for_host(self, auth: AuthContext, host: str) -> SchedulerJob | None:
+        """Return the highest-priority dispatchable job without mutating it."""
+
         self._authorize(auth)
         with self._service._storage.read() as connection:
+            active_timed = connection.execute(
+                """SELECT 1 FROM job_queue
+                   WHERE timed = 1 AND state IN ('reserved', 'running')
+                     AND reserved_host = ? LIMIT 1""",
+                (host,),
+            ).fetchone()
             rows = connection.execute(
                 """SELECT * FROM job_queue
                    WHERE state = 'pending' AND (host_affinity IS NULL OR host_affinity = ?)
-                   ORDER BY priority DESC, enqueued_at, job_id""",
+                   ORDER BY priority ASC,
+                     CASE job_kind
+                       WHEN 'query_archiving_verification' THEN 0
+                       WHEN 'source_mutation' THEN 1
+                       WHEN 'query_mutation' THEN 1
+                       WHEN 'solver_version_change' THEN 2
+                       ELSE 0
+                     END ASC,
+                     enqueued_at ASC, job_id ASC""",
                 (host,),
             )
             for row in rows:
+                if bool(row["timed"]) and active_timed is not None:
+                    continue
                 dependencies = decode(row["depends_on_json"])
-                if not isinstance(dependencies, list):
+                if not isinstance(dependencies, list) or not all(
+                    isinstance(item, str) for item in dependencies
+                ):
                     raise TypeError("invalid queue dependencies")
-                incomplete = connection.execute(
-                    """SELECT COUNT(*) FROM job_queue
-                       WHERE job_id IN (SELECT value FROM json_each(?)) AND state != 'done'""",
-                    (row["depends_on_json"],),
-                ).fetchone()[0]
-                if incomplete == 0:
-                    return self._job_from_row(row)
+                if dependencies:
+                    placeholders = ",".join("?" for _ in dependencies)
+                    states = connection.execute(
+                        f"SELECT job_id, state FROM job_queue WHERE job_id IN ({placeholders})",
+                        tuple(dependencies),
+                    ).fetchall()
+                    if len(states) != len(dependencies) or any(
+                        state["state"] != "done" for state in states
+                    ):
+                        continue
+                return self._job_from_row(row)
         return None
+
+    def pending_count(self, auth: AuthContext) -> int:
+        self._authorize(auth)
+        with self._service._storage.read() as connection:
+            value = connection.execute(
+                "SELECT COUNT(*) FROM job_queue WHERE state = 'pending'"
+            ).fetchone()[0]
+        return cast(int, value)
+
+    def events(self, auth: AuthContext, job_id: str) -> tuple[Mapping[str, CanonicalValue], ...]:
+        self._authorize(auth)
+        return tuple(
+            event
+            for event in self._service.query(record_type="job_event")
+            if event.get("job_id") == job_id
+        )
 
     def get(self, auth: AuthContext, job_id: str) -> SchedulerJob:
         self._authorize(auth)
