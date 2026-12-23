@@ -1500,6 +1500,58 @@
         "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
         "timestamp": 1797999374088,
         "error": "Task 26 remains not_started because the scored Hardware_Class load precondition failed: the approved maximum load is 8.00; observed controller/guest load averages were 19.68/14.62 on the first attempt and 28.00/22.92 on the second attempt. Items I, J, K, L, M, and P remain unconfirmed, and no evidence commit was created."
+      },
+      {
+        "executionId": "e381cee4-01b6-4884-bff0-8eb7a0b51fbe",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798001809575
+      },
+      {
+        "executionId": "e381cee4-01b6-4884-bff0-8eb7a0b51fbe",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798004344834
+      }
+    ],
+    "26.1 Confirm item I: formatter determinism, with the Corpus_Freeze check": [
+      {
+        "executionId": "e381cee4-01b6-4884-bff0-8eb7a0b51fbe",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798004343043
+      }
+    ],
+    "26.2 Confirm item J: candidate Escape_Hatch constructs": [
+      {
+        "executionId": "e381cee4-01b6-4884-bff0-8eb7a0b51fbe",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798004343266
+      }
+    ],
+    "26.3 Confirm item K: exit-status probing": [
+      {
+        "executionId": "e381cee4-01b6-4884-bff0-8eb7a0b51fbe",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798004343538
+      }
+    ],
+    "26.4 Confirm item L: specification-element parsers": [
+      {
+        "executionId": "e381cee4-01b6-4884-bff0-8eb7a0b51fbe",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798004343807
+      }
+    ],
+    "26.5 Confirm item M: analysis-coverage reading": [
+      {
+        "executionId": "e381cee4-01b6-4884-bff0-8eb7a0b51fbe",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798004344083
+      }
+    ],
+    "26.6 Confirm item P: Solver query formats and seed support": [
+      {
+        "executionId": "e381cee4-01b6-4884-bff0-8eb7a0b51fbe",
+        "chatSessionId": "sess_e8281e28-0e43-4411-a32d-6ca4f40d30c4",
+        "timestamp": 1798004344782
       }
     ]
   }

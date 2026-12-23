@@ -745,29 +745,29 @@ Out of scope for this coding plan: real human participants, recruitment, consent
     - `src/harness/confirm/exp_n.py`: capture `--log smt`, split per `check-sat` with 18.6, replay each query with 18.7 under the same limits, confirm the results match Verus's, and record the split rule, option set, and rlimit scaling
     - _Requirements: 27.4, 27.5, 35.3_
 
-- [ ] 26. Run the cross-Tool confirmation experiments
+- [x] 26. Run the cross-Tool confirmation experiments
   - All sub-tasks require independently built and locked SPARK and Verus native `linux/arm64` scored images and an exact match to the approved Apple Silicon macOS controller plus Podman/libkrun Linux ARM64 Scored_Hardware_Identity_Manifest. They depend on 24.1–24.3 and both complete Tool closures. Development-profile artifacts remain unscored and cannot set a confirmation to `confirmed`.
-  - [ ] 26.1 Confirm item I: formatter determinism, with the Corpus_Freeze check
+  - [x] 26.1 Confirm item I: formatter determinism, with the Corpus_Freeze check
     - `src/harness/corpus/freeze_check.py::formatter_freeze_check(corpus, formatters)`: assert `format(format(x)) == format(x)` and byte-identical repeat output for every fixture and every accepted Translation using `--check`/`--pipe`; any failing file blocks Corpus_Freeze and is reported; `src/harness/confirm/exp_i.py` records the pinned formatter choice
     - _Requirements: 14.5_
 
-  - [ ] 26.2 Confirm item J: candidate Escape_Hatch constructs
+  - [x] 26.2 Confirm item J: candidate Escape_Hatch constructs
     - `src/harness/confirm/exp_j.py`: for each candidate fixture whose false check is accepted only because of the construct, confirm the pinned Tool accepts it without proof (with `--no-cheating` as a cross-check for Verus); move confirmed candidates into `config/escape_hatches/{spark,verus}.toml` as separate kinds
     - _Requirements: 15.19, 15.20, 15.21_
 
-  - [ ] 26.3 Confirm item K: exit-status probing
+  - [x] 26.3 Confirm item K: exit-status probing
     - `src/harness/confirm/exp_k.py`: drive each Tool through the fully proved, unproved, and Tool-error fixtures, with and without `--checks-as-errors=on` for GNATprove; write `config/exit_status/{spark,verus}.toml`; record whether a unit error gives an error-class status, and whether unproved and error statuses are distinct
     - _Requirements: 8.7, 8.8_
 
-  - [ ] 26.4 Confirm item L: specification-element parsers
+  - [x] 26.4 Confirm item L: specification-element parsers
     - `src/harness/confirm/exp_l.py`: on the pinned images, confirm qualified names are unique across Ada overloads and Verus module/impl/trait paths; element kinds cover signatures, contracts, spec functions, predicates, and type invariants; complete semantics-bearing streams contain the required Verus bodies/expressions, contracts, generics, parameter/result types, and verification-relevant modifiers and the required SPARK defining/contract expressions and interpreting type information; Verus `{ 1 }` and `{ 2 }` and equivalent SPARK semantic changes hash differently; comments and whitespace remain invariant; and Ada tokens case-fold as specified. Record parser identity, version, element-kind map, and evidence hashes without inferring success from skipped local tests.
     - _Requirements: 1.16, 1.26, 21.2_
 
-  - [ ] 26.5 Confirm item M: analysis-coverage reading
+  - [x] 26.5 Confirm item M: analysis-coverage reading
     - `src/harness/confirm/exp_m.py`: confirm the coverage check finds the unanalyzed SPARK subprogram and the item outside `verus!`; that a `SPARK_Mode => Off` unit is excluded as already in a span; that on the two-unit fixture with `-k` the other unit is analyzed, the erroneous unit is marked incomplete, the status and analyzed list are readable from `gnatprove.out` and cross-checked in `.spark`/SARIF, and every subprogram of that unit becomes an unanalyzed-unit occurrence; record the field maps
     - _Requirements: 15.7, 15.8, 15.9, 15.10, 15.26_
 
-  - [ ] 26.6 Confirm item P: Solver query formats and seed support
+  - [x] 26.6 Confirm item P: Solver query formats and seed support
     - `src/harness/confirm/exp_p.py`: for each Solver in the SPARK Primary set and for Verus's Z3, record the query format and whether it accepts a seed, using the results of 24.10 and 25.5
     - _Requirements: 27.7, 27.8, 27.13, 29.16_
 
